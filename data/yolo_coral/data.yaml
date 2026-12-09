@@ -1,0 +1,5 @@
+path: D:/blue-coral-guardian/CODE/data/yolo_coral
+train: images/train
+val: images/val
+nc: 1
+names: ['coral']

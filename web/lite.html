@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#00695c" />
+<title>蓝珊 · 珊瑚卫士（网页版）</title>
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🪸</span>
+    <div>
+      <div class="title">蓝珊 · 珊瑚卫士</div>
+      <div class="sub">珊瑚白化监测识别 · 网页版</div>
+    </div>
+  </div>
+  <div class="status" id="svcStatus" title="AI 服务状态">检测中…</div>
+</header>
+
+<main>
+  <!-- ① 输入区 -->
+  <section class="card">
+    <h2>1 · 上传珊瑚照片</h2>
+    <div class="uploader" id="dropZone" style="position:relative">
+      <div id="previewWrap" class="preview-wrap hidden">
+        <img id="preview" alt="预览" />
+        <button class="link-btn" id="clearImg" type="button">换一张</button>
+      </div>
+      <div id="pickWrap" class="pick-wrap" style="position:relative">
+        <!-- 原生透明 input 覆盖整个区域：点击即触发系统选图/拍照，不依赖 JS，兼容内嵌预览 -->
+        <input type="file" id="fileInput" accept="image/*"
+               style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:3;font-size:0" />
+        <div class="pick-icon">📷</div>
+        <div class="pick-text">点这里选择照片 / 拍照</div>
+        <div class="pick-hint">支持手机相册、电脑文件；也可拖动图片到这里</div>
+      </div>
+    </div>
+    <div class="row gap">
+      <button class="ghost-btn" id="sampleBtn" type="button">示例图片</button>
+      <span class="muted" id="sampleHint"></span>
+    </div>
+  </section>
+
+  <!-- ② 点位与年份 -->
+  <section class="card">
+    <h2>2 · 选择点位与年份</h2>
+    <div class="label">点位（可手动输入经纬度或用定位，不限海域）</div>
+    <div class="chips" id="siteChips"></div>
+    <button class="ghost-btn" id="geoBtn" type="button">📍 用我的位置</button>
+    <div class="muted" id="siteMsg"></div>
+
+    <div class="label" style="margin-top:14px">年份</div>
+    <div class="chips" id="yearChips"></div>
+    <div class="row gap" style="margin-top:8px">
+      <select id="yearSelect" class="select"></select>
+      <span class="muted" id="yearMsg"></span>
+    </div>
+
+    <div class="label" style="margin-top:14px">国标评估参数（参考值，可按项目实际修改）</div>
+    <div class="row gap" style="align-items:center;flex-wrap:wrap">
+      <label class="muted" style="font-size:12px">目标珊瑚覆盖率
+        <input id="targetCover" class="select" type="number" min="0" max="100" step="1" value="60" style="width:70px;margin-left:4px" />%
+      </label>
+      <label class="muted" style="font-size:12px">修复前基线
+        <input id="baselineCover" class="select" type="number" min="0" max="100" step="1" value="20" style="width:70px;margin-left:4px" />%
+      </label>
+    </div>
+    <div class="muted" style="font-size:11px;margin-top:4px">
+      国标三级评估需要「目标值」与「修复前基线」才能算恢复率；这里给的是通用量级参考，
+      正式评估请填项目监测方案的真实值。
+    </div>
+  </section>
+
+  <button class="primary-btn" id="goBtn" type="button">开始评估</button>
+  <div id="stateMsg" class="state-msg hidden"></div>
+
+  <div id="results" class="hidden">
+    <!-- 质量闸门 -->
+    <section class="card" id="qualityCard">
+      <h2>拍摄质量闸门</h2>
+      <div class="badge-row"><span id="qBadge" class="badge"></span><span id="qMsg" class="muted"></span></div>
+    </section>
+
+    <!-- 覆盖率 -->
+    <section class="card">
+      <h2>礁区覆盖评估（区域尺度）</h2>
+      <div class="bars" id="coverBars"></div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-v" id="kpiCoral">–</div><div class="kpi-k">珊瑚总覆盖</div></div>
+        <div class="kpi"><div class="kpi-v" id="kpiBleachShare">–</div><div class="kpi-k">占珊瑚的白化比例</div></div>
+      </div>
+    </section>
+
+    <!-- 白化状态 -->
+    <section class="card" id="bleachCard">
+      <h2>白化状态评估（整图）</h2>
+      <div class="big" id="bleachLabel">–</div>
+      <div class="confbar"><div class="confill" id="bleachConf"></div></div>
+      <div class="muted" id="bleachConfText"></div>
+      <div id="consensusBox" class="hidden"></div>
+      <div class="probs" id="bleachProbs"></div>
+    </section>
+
+    <!-- 珊瑚属 -->
+    <section class="card" id="genusCard">
+      <h2>主要珊瑚属</h2>
+      <div class="big" id="genusTop">–</div>
+      <div class="list" id="genusList"></div>
+    </section>
+
+    <!-- 珊瑚种类（属 → 具体种类，图鉴关联） -->
+    <section class="card" id="speciesCard">
+      <h2>珊瑚种类（属级判断 → 种类明细）</h2>
+      <div class="muted" style="font-size:12px;line-height:1.6">
+        AI 给出<b>属级</b>判断（BioCLIP 2 零样本），下列为该属在图鉴库中的<b>具体种类</b>信息
+        （中文名 / 拉丁名 / 白化风险 / 形态）。种级最终确认须专家按骨骼形态复核。
+      </div>
+      <div id="speciesList" style="margin-top:10px"></div>
+    </section>
+
+    <!-- 全图多目标识别（硬/软珊瑚 + 鱼类 + 底栖动物，彩色框 + 中文种名） -->
+    <section class="card" id="multiCard">
+      <h2>全图多目标识别（珊瑚 · 鱼类 · 底栖动物）</h2>
+      <div class="muted" style="font-size:12px;line-height:1.6">
+        一张图里的<b>多种目标</b>分别检出：硬珊瑚/软珊瑚用不同颜色框区分，鱼类与底栖动物逐框标注
+        <b>中文名</b>；珊瑚框内接种级探针细分（如「硬珊瑚 · 鹿角珊瑚」）。
+      </div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-v" id="kpiMultiCount">–</div><div class="kpi-k">检出目标数</div></div>
+        <div class="kpi"><div class="kpi-v" id="kpiMultiMs">–</div><div class="kpi-k">检测耗时</div></div>
+      </div>
+      <div class="muted" id="multiSummary" style="font-size:13px;line-height:1.7;margin-top:8px"></div>
+      <img id="multiAnnotated" alt="多目标标注图" style="display:none;width:100%;margin-top:10px;border-radius:10px;border:1px solid #e3eaf2" />
+      <div id="multiList" style="margin-top:10px;font-size:13px;line-height:1.9"></div>
+    </section>
+
+    <!-- 个体计数 -->
+    <section class="card" id="countCard">
+      <h2>珊瑚个体计数与位置（附加能力）</h2>
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-v" id="kpiCount">–</div><div class="kpi-k">检出个体数</div></div>
+        <div class="kpi"><div class="kpi-v" id="kpiCountMs">–</div><div class="kpi-k">耗时</div></div>
+      </div>
+      <div class="muted" id="countNote">珊瑚掩膜距离变换逐株计数：每个峰值框出一株个体，分枝/丛生连片按株径拆分。</div>
+      <img id="countOverlay" alt="个体标注框" style="display:none;width:100%;margin-top:10px;border-radius:10px;border:1px solid #e3eaf2"
+           title="红框 = 检出的珊瑚个体，黄字 = 该框株数">
+      <div class="muted" style="font-size:11px;margin-top:6px">红框 = 检出的珊瑚个体（一株一框），黄字 = 序号。</div>
+    </section>
+
+    <!-- 环境数据 -->
+    <section class="card" id="climateCard">
+      <h2>环境数据 · 海表热压力</h2>
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-v" id="kpiBaa">–</div><div class="kpi-k">当年官方白化预警等级</div></div>
+        <div class="kpi"><div class="kpi-v" id="kpiDhw">–</div><div class="kpi-k">DHW 峰值（°C-weeks）</div></div>
+      </div>
+      <div class="muted" id="climateNote"></div>
+    </section>
+
+    <!-- 综合研判 -->
+    <section class="card" id="restCard">
+      <h2>综合研判（保护与恢复优先级）</h2>
+      <div class="scores" id="restScores"></div>
+      <div class="advice" id="restAdvice"></div>
+      <details class="report">
+        <summary>中文保育评估报告</summary>
+        <pre id="reportCn"></pre>
+      </details>
+      <details class="report">
+        <summary>English Conservation Report</summary>
+        <pre id="reportEn"></pre>
+      </details>
+    </section>
+
+    <!-- 国标 GB/T 45025-2024 研判（新） -->
+    <section class="card" id="gbCard">
+      <h2>国标研判 · GB/T 45025-2024</h2>
+      <div class="muted" style="font-size:12px;line-height:1.6" id="gbRole"></div>
+
+      <details class="report" id="gbWorkflowWrap">
+        <summary>① 国标研判流程（AI vs 人工职责）</summary>
+        <div id="gbWorkflow" style="font-size:12px;line-height:1.7"></div>
+      </details>
+
+      <div style="margin-top:10px">
+        <div class="label">② 指标体系逐项评估（恢复率 / 修复率）</div>
+        <div id="gbIndicators" style="font-size:12px;line-height:1.6"></div>
+      </div>
+
+      <div style="margin-top:10px">
+        <div class="label">③ 气候韧性（NOAA 热压力胁迫）</div>
+        <div id="gbClimate" style="font-size:12px;line-height:1.7"></div>
+      </div>
+
+      <div style="margin-top:10px">
+        <div class="label">④ 修复优先级（气候耦合打分）</div>
+        <div id="gbPriority" style="font-size:12px;line-height:1.7"></div>
+      </div>
+
+      <details class="report" id="gbBenthosWrap">
+        <summary>⑤ 珊瑚属的伴生底栖生物（知识关联，非识别）</summary>
+        <div id="gbBenthos" style="font-size:12px;line-height:1.7"></div>
+      </details>
+    </section>
+
+    <!-- Agent 调度研判（新） -->
+    <section class="card" id="agentCard">
+      <h2>🤖 Agent 自主研判</h2>
+      <div class="muted" style="font-size:12px;line-height:1.6">
+        Agent 会自主规划并依次调用「质量闸门 → 分割 → 白化 → 属种 → 国标 → 气候 → 修复优先级」工具，全程留痕。
+      </div>
+      <div class="row gap" style="margin-top:10px;align-items:flex-end">
+        <div style="flex:1">
+          <div class="label">给 Agent 的问题</div>
+          <input id="agentQuestion" class="select" style="width:100%" value="识别白化、珊瑚种类，按国标评估修复优先级和气候韧性" />
+        </div>
+        <button class="ghost-btn" id="agentBtn" type="button">▶ 运行 Agent</button>
+      </div>
+      <div class="muted" id="agentMsg" style="font-size:12px;margin-top:6px">上传图片后可点「运行 Agent」</div>
+      <div id="agentAnswer" style="font-size:13px;line-height:1.7;margin-top:10px"></div>
+      <details class="report" id="agentTraceWrap" style="margin-top:8px">
+        <summary>查看 Agent 执行轨迹（thought → action → observation）</summary>
+        <div id="agentTrace" style="font-size:12px;line-height:1.7"></div>
+      </details>
+      <div class="muted" id="agentTools" style="font-size:11px;margin-top:8px"></div>
+    </section>
+
+    <!-- 报告下载（独立醒目卡片） -->
+    <section class="card" id="reportCard">
+      <h2>📄 中英文报告下载</h2>
+      <div class="muted" style="font-size:12px;line-height:1.6">
+        完成识别后点这里生成报告：中文 / English，各含网页版（手机直接看）与 PDF。
+        报告含覆盖率、白化、珊瑚属、国标研判、气候韧性、修复优先级与行动建议。
+      </div>
+      <div class="dl-grid">
+        <button type="button" class="dl-btn" id="dlZhHtml" disabled>中文 · 网页版</button>
+        <button type="button" class="dl-btn" id="dlZhPdf" disabled>中文 · PDF</button>
+        <button type="button" class="dl-btn" id="dlEnHtml" disabled>English · Web</button>
+        <button type="button" class="dl-btn" id="dlEnPdf" disabled>English · PDF</button>
+      </div>
+      <div class="row gap" style="margin-top:8px">
+        <button type="button" class="ghost-btn" id="genReportBtn" disabled>生成报告</button>
+        <span class="muted" id="reportDlMsg" style="font-size:12px">先完成一次识别</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>口径与免责</h2>
+      <div class="muted" id="disclaimer"></div>
+      <div class="muted" id="meta"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <span id="footVer"></span> · 网页版由本地 AI 服务托管（同一套接口，与小程序结果一致）
+</footer>
+
+<script src="./app.js?v=20261201d"></script>
+</body>
+</html>

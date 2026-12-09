@@ -1,0 +1,103 @@
+{
+  "updatedAt": "2026-12-09T15:05:00",
+  "bleachingModel": {
+    "name": "NOAA-PIFSC-ESD 二分类微调（ViT）",
+    "dataset": "NMFS-OSI/NOAA-PIFSC-ESD-Coral-Bleaching-Dataset",
+    "split": {
+      "train": 7289,
+      "val": 1562,
+      "test": 1560
+    },
+    "test": {
+      "accuracy": 0.9,
+      "precision": 0.8746,
+      "recall": 0.8567,
+      "f1": 0.8655,
+      "n": 1560
+    },
+    "baseline": {
+      "accuracy": 0.863,
+      "f1": 0.811,
+      "recall": 0.78
+    },
+    "note": "测试集由保存的最佳权重重载后评测，与交付权重一致"
+  },
+  "segmentation": {
+    "name": "SegFormer-B2 底栖语义分割",
+    "classes": 40,
+    "miouModelCard": 0.548,
+    "note": "覆盖率为逐像素分割口径；mIoU 为原论文公布值（CoralScapes 验证集），未在本机重测"
+  },
+  "thermalCoverage": {
+    "sites": 54,
+    "regions": [
+      "南海",
+      "珊瑚金三角",
+      "其他印太",
+      "加勒比海",
+      "东太平洋",
+      "南太平洋",
+      "西印度洋",
+      "红海",
+      "波斯湾"
+    ],
+    "years": "1985–2026（42 年官方档案：HotSpot 逐日按 CRW 定义精确重算 DHW，与官方逐日 DHW 完全一致）",
+    "note": "NOAA CRW 官方 HotSpot/BAA 逐日（coastwatch.noaa.gov）+ 服务启动后每 6 小时自动拉取最新；已在全球官方 2026 数据上逐日校准（误差 0.00）"
+  },
+  "speciesEval": {
+    "species": 952,
+    "images": 46852,
+    "probeTop1": 0.686,
+    "probeTop3": 0.81,
+    "genusTop1": 0.778,
+    "singleViewTop1": 0.6639,
+    "method": "v17 端到端种级识别：MobileNetV3-Small 在 952 类 / 46,852 张统一索引语料上端到端微调 30 轮，CE + SubCenter-ArcFace（K=3, s=30, m=0.35）+ MixUp(α=0.2) + SWA；320px 输入",
+    "coverage": "952 种级覆盖 187 属；图鉴 1,127 种 / 201 属；含海葵/类珊瑚/纽扣等非造礁类群",
+    "split": "按图片哈希无泄漏 80/10/10 切分；留出测试集 4,764 张（952 类）",
+    "updatedAt": "2026-12-09T15:05:00",
+    "architecture": "端到端分类头直接输出种级概率（SubCenter-ArcFace 度量学习增强近缘种区分）；属级结论由种级候选聚合；BioCLIP 三路融合保留为回退路径",
+    "honestNote": "无泄漏口径（4,764 张留出图、8 视角 TTA）：种级 top1 68.6% / top3 81.0% / 属级 77.8%；迭代曲线 v13 36.5% → v14 60.0% → v15 63.2% → v16 67.4% → v17 68.6%；误差结构：常见种 top1≈64.6%、中频≈56.8%、稀有种（<10 张）≈38.4%，77% 错误为跨属混淆；距保育级 75% 目标仍受稀有种样本量制约",
+    "trained": "local-20261209-v17-arcface-e2e"
+  },
+  "speciesTTA": {
+    "method": "多视角测试时增强（原图 + 0.85x/0.70x 中心裁切及各自水平翻转，最多8视角嵌入平均）",
+    "appliedAtInference": true,
+    "noRetrainNeeded": true,
+    "abTest": {
+      "evalImages": 4764,
+      "probeCoveredSpecies": 952,
+      "singleViewTop1": 0.6639,
+      "multiViewTop1": 0.686,
+      "gain": 0.0221,
+      "note": "v17 无泄漏测试集实测：单视角 top1 66.39% → 8 视角 TTA 68.60%（+2.21 个百分点），top3 81.0%"
+    }
+  },
+  "catalogDetail": {
+    "updatedAt": "2026-11-30T01:10:00",
+    "totalItems": 1127,
+    "detailFieldsCompleted": 1127,
+    "backfilledFields": 15340,
+    "taxonomyCorrected": 269,
+    "note": "902 条 iNaturalist 扩充条目详情字段整批回填（属级通性模板）；72 条海葵/纽扣误标造礁已纠正为 reefBuilding=0，详情字段空值归零"
+  },
+  "faunaEval": {
+    "updatedAt": "2026-12-01T01:10:00",
+    "species": 141,
+    "images": 2192,
+    "groups": {
+      "礁栖鱼类": 89,
+      "底栖动物": 52
+    },
+    "probeTop1": 0.412,
+    "probeTop3": 0.516,
+    "fishTop1": 0.405,
+    "fishTop3": 0.515,
+    "benthosTop1": 0.423,
+    "benthosTop3": 0.518,
+    "genusTop1": 0.431,
+    "split": "按图片对切分（原图/翻转同split），无泄漏",
+    "method": "第13轮：新增9类礁栖动物（鲸鲨/蝠鲼/石斑/海鳝等）语料纳入，141类无泄漏评测",
+    "coverage": "89 类礁栖鱼类（小丑鱼/吊类/蝶鱼/神仙/隆头/炮弹/河豚/石斑/鲸鲨/蝠鲼等）+ 52 类底栖动物（海胆/海星/海参/砗磲/清洁虾/海蛇等）",
+    "trained": "local-20261130-fauna-v1"
+  }
+}

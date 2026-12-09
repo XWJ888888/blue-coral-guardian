@@ -1,0 +1,42 @@
+# ============================================================
+# 蓝珊 · 珊瑚卫士 — 一键上云（docker compose）
+# 用法：把 CODE/、MODELS/、deploy/ 放同一目录，然后 docker compose up -d
+# ============================================================
+services:
+  blue-coral:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    image: blue-coral-guardian:latest
+    container_name: blue-coral
+    restart: unless-stopped
+    # GPU 直通：需要宿主机装好 NVIDIA Container Toolkit
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    # 大模型权重 / 气候数据 / 缓存：从宿主机挂载，不进镜像（镜像因此只有代码+依赖）
+    volumes:
+      - ./MODELS:/app/MODELS:ro
+      - ./CODE/data:/app/data
+      - ./hf-cache:/app/hf
+    ports:
+      - "80:80"
+      # - "443:443"  # HTTPS 时取消注释并挂载证书
+    environment:
+      - HF_HOME=/app/hf
+      - CORAL_BLEACH_TRAINED_DIR=/app/MODELS/noaa-bleach-trained
+      - TZ=Asia/Shanghai
+      # 可选：接入多模态大模型做自然语言解读
+      # - CORAL_LLM_BASE=https://your-llm-api/v1
+      # - CORAL_LLM_KEY=sk-xxxx
+    shm_size: "2gb"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 120s

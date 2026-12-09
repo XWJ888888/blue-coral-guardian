@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>pending</title></head><body>
+<iframe id="f" src="/#/knowledge" style="width:390px;height:844px;border:0"></iframe>
+<pre id="out">pending</pre>
+<script>
+function report(t){ document.getElementById('out').textContent=t; document.title=t; }
+setTimeout(function(){
+  try{
+    var w=document.getElementById('f').contentWindow, d=w.document, r=[];
+    w.__chatOpen();
+    var panel=d.getElementById('cmPanel');
+    r.push('panelExists='+!!panel);
+    r.push('panelHTML='+(panel?panel.innerHTML.substring(0,900).replace(/</g,'&lt;'):'-'));
+    report(r.join(' | '));
+  }catch(e){ report('FAIL:'+(e&&e.message)); }
+},5000);
+</script></body></html>

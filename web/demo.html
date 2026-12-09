@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蓝珊 · AI 珊瑚礁智能识别与评估体系</title>
+<style>
+  :root{
+    --bg:#f4f7f5; --card:#ffffff; --ink:#142622; --muted:#64756f;
+    --line:#e1eae6; --brand:#0d6e55; --brand-soft:#e3f4ed;
+    --blue:#1a5d9e; --blue-soft:#e8f1fa; --amber:#b0741a; --amber-soft:#fbf1e0;
+    --purple:#6b4a9e; --shadow:0 2px 14px rgba(13,110,85,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.7;padding:30px 18px}
+  .wrap{max-width:1080px;margin:0 auto}
+  header{display:flex;align-items:center;gap:15px;margin-bottom:6px}
+  .logo{width:48px;height:48px;border-radius:13px;background:var(--brand);display:flex;
+    align-items:center;justify-content:center;flex-shrink:0}
+  .logo svg{width:27px;height:27px}
+  h1{font-size:24px;font-weight:680;letter-spacing:-.3px}
+  .sub{color:var(--muted);font-size:14px;margin-top:3px}
+  .badge{display:inline-block;background:var(--brand-soft);color:var(--brand);font-size:11px;
+    padding:3px 10px;border-radius:20px;font-weight:600;margin-left:7px;vertical-align:middle}
+  .lead{background:linear-gradient(135deg,#0d6e55,#0a5544);color:#fff;border-radius:16px;
+    padding:22px 24px;margin-top:22px;font-size:14px;line-height:1.8}
+  .lead b{color:#bff0dc}
+  .section-title{font-size:17px;font-weight:650;margin:34px 0 4px;display:flex;align-items:center;gap:9px}
+  .section-title .n{background:var(--brand);color:#fff;width:24px;height:24px;border-radius:7px;
+    font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+  .section-desc{color:var(--muted);font-size:13px;margin-bottom:16px}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:var(--shadow)}
+  .card h3{font-size:14px;font-weight:650;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--brand);flex-shrink:0}
+  .dot.b{background:var(--blue)} .dot.a{background:var(--amber)} .dot.p{background:var(--purple)}
+  .step{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .step:last-child{border:none}
+  .step .num{flex-shrink:0;width:27px;height:27px;border-radius:9px;background:var(--brand-soft);
+    color:var(--brand);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .step .body{flex:1}
+  .step .body .t{font-weight:620;font-size:13.5px}
+  .step .body .d{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .step .body .tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:5px;
+    background:#eef3f1;color:var(--muted);margin-top:5px}
+  .step .body .tag.ai{background:var(--brand-soft);color:var(--brand)}
+  .step .body .tag.human{background:var(--amber-soft);color:var(--amber)}
+  .metric{background:#f7faf9;border-radius:11px;padding:14px;text-align:center}
+  .metric .num{font-size:25px;font-weight:720;color:var(--brand)}
+  .metric .num.blue{color:var(--blue)}
+  .metric .lab{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .bar-row{margin-bottom:11px}
+  .bar-row .top{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px}
+  .bar-row .top span:last-child{color:var(--muted)}
+  .track{height:8px;background:#eef3f1;border-radius:5px;overflow:hidden}
+  .fill{height:100%;border-radius:5px}
+  .kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+  .kv:last-child{border:none}
+  .kv .k{color:var(--muted);flex-shrink:0}
+  .kv .v{font-weight:600;text-align:right}
+  .pill{display:inline-block;font-size:11px;padding:4px 10px;border-radius:16px;
+    background:#f7faf9;border:1px solid var(--line);color:var(--muted);margin:3px 4px 3px 0}
+  .pill.ai{background:var(--brand-soft);border-color:transparent;color:var(--brand)}
+  .note{font-size:12px;color:var(--muted);margin-top:13px;line-height:1.65;
+    background:#f8faf9;border-left:3px solid var(--line);padding:10px 12px;border-radius:0 8px 8px 0}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:6px}
+  .flow .node{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 11px;
+    font-size:12px;font-weight:600}
+  .flow .node.hl{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .flow .arrow{color:var(--muted);font-size:14px}
+  .lang{font-size:11px;color:var(--muted);font-weight:400}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:11.5px}
+  td.en{color:var(--muted);font-size:11.5px}
+  .yes{color:var(--brand);font-weight:600} .no{color:var(--amber);font-weight:600}
+  .foot{text-align:center;color:var(--muted);font-size:11.5px;margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+  a.btn{display:inline-block;margin-top:12px;background:var(--brand);color:#fff;text-decoration:none;
+    font-size:13px;padding:9px 18px;border-radius:10px;font-weight:600}
+  @media(max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr}h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round">
+        <path d="M12 3c-3 3-6 6-6 10a6 6 0 0 0 12 0c0-4-3-7-6-10z"/><path d="M12 17v4M9 21h6"/>
+      </svg>
+    </div>
+    <div>
+      <h1>蓝珊 · AI 珊瑚礁智能识别与评估体系 <span class="badge">技术架构</span></h1>
+      <div class="sub">多模型协同识别 · 置信度驱动编排 · 对接 GB/T 45025-2024 国标研判流程</div>
+    </div>
+  </header>
+
+  <div class="lead">
+    <b>定位说明：</b>AI 的作用是<b>代替人眼读取水下照片</b>——把珊瑚白化、覆盖率、种类读成结构化数字。
+    珊瑚礁生态修复的专业流程（站位布设、多时相监测、效果评估）仍严格按国家标准
+    <b>GB/T 45025-2024</b> 逐步执行。本体系把"识别"与"专业研判"衔接起来，识别更准、研判有据，但不替代专业判断。
+  </div>
+
+  <!-- 1. AI 识别架构 -->
+  <div class="section-title"><span class="n">1</span>AI 识别架构与 Agent 调度</div>
+  <div class="section-desc">一个 ReAct 式 Agent 作为中枢，自主规划并调用 8 个 Skill 工具（分割 / 白化 / 属种 / 国标 / 气候 / 优先级 / 报告），全程留痕；输入一张水下照片，输出覆盖率、白化、珊瑚属种与国标研判。</div>
+  <div class="card">
+    <div class="flow">
+      <span class="node">水下照片</span><span class="arrow">→</span>
+      <span class="node hl">🤖 Agent</span><span class="arrow">→</span>
+      <span class="node">质量闸门</span><span class="arrow">→</span>
+      <span class="node hl">分割模型</span><span class="arrow">→</span>
+      <span class="node hl">白化模型×2</span><span class="arrow">→</span>
+      <span class="node hl">属种识别</span><span class="arrow">→</span>
+      <span class="node">国标研判</span><span class="arrow">→</span>
+      <span class="node">中英报告</span>
+    </div>
+    <div class="grid g4" style="margin-top:18px">
+      <div class="metric"><div class="num">SegFormer</div><div class="lab">覆盖率分割 · Coralscapes 40 类底栖</div></div>
+      <div class="metric"><div class="num blue">ViT × 2</div><div class="lab">白化双模型共识（主判据 + 交叉验证）</div></div>
+      <div class="metric"><div class="num">BioCLIP 2</div><div class="lab">珊瑚种级鉴别 · 643 种（图鉴 734 种）</div></div>
+      <div class="metric"><div class="num blue">🤖 Agent</div><div class="lab">ReAct 自主调度 · 8 工具 · 全链追溯</div></div>
+    </div>
+    <div class="note">Agent 采用「感知→规划→调用工具→观察→反思」循环：先做质量闸门，再分割、判白化、识别属种，然后按国标整理指标、引入 NOAA 气候韧性、计算修复优先级，最后生成中英报告。每一步的 thought/action/observation 都在「Agent 执行轨迹」中可见。模型可插拔，接口契约不变，拿到原版权重可一键切回。</div>
+  </div>
+
+  <!-- 2. 分步骤流程 -->
+  <div class="section-title"><span class="n">2</span>识别流程 · Step by Step</div>
+  <div class="section-desc">每一步标明了由 AI 自动完成，还是须专业人员按国标执行。</div>
+  <div class="grid g2">
+    <div class="card">
+      <h3><span class="dot"></span>AI 自动完成的识别步骤</h3>
+      <div class="step"><div class="num">1</div><div class="body"><div class="t">拍摄质量闸门</div>
+        <div class="d">5 级质量评估，模糊/过曝/超深（&gt;15m）图像直接拦截。</div><span class="tag ai">AI 自动</span></div></div>
+      <div class="step"><div class="num">2</div><div class="body"><div class="t">底栖覆盖率分割</div>
+        <div class="d">逐像素分类，测算活珊瑚 / 白化 / 死亡 / 藻类 / 底质占比。</div><span class="tag ai">AI 自动</span></div></div>
+      <div class="step"><div class="num">3</div><div class="body"><div class="t">白化状态判别</div>
+        <div class="d">双模型独立判别 + 共识：一致则采信，分歧则按置信度分级提示。</div><span class="tag ai">AI 自动</span></div></div>
+      <div class="step"><div class="num">4</div><div class="body"><div class="t">珊瑚属种识别</div>
+        <div class="d">在分割出的珊瑚主体区域上做种级鉴别（探针 643 种 / 图鉴 734 种 · 165 属）。</div><span class="tag ai">AI 自动</span></div></div>
+      <div class="step"><div class="num">5</div><div class="body"><div class="t">编排中枢决策</div>
+        <div class="d">高置信直出 / 分歧交 VLM 二次判读 / 仍不确定转人工复核，全程留痕。</div><span class="tag ai">AI 自动</span></div></div>
+    </div>
+    <div class="card">
+      <h3><span class="dot a"></span>专业人员按国标执行的步骤</h3>
+      <div class="step"><div class="num">6</div><div class="body"><div class="t">站位与样带布设</div>
+        <div class="d">修复区、对照区、参照生态系统的站位布设；单张照片不构成站位。</div><span class="tag human">人工·国标</span></div></div>
+      <div class="step"><div class="num">7</div><div class="body"><div class="t">多时相监测调查</div>
+        <div class="d">工程完成后 1 年内评完成情况，后续 3–5 年评生态恢复效果。</div><span class="tag human">人工·国标</span></div></div>
+      <div class="step"><div class="num">8</div><div class="body"><div class="t">病害 / 补充量等现场指标</div>
+        <div class="d">发病率、硬珊瑚补充量等 AI 不判，须样方统计与现场调查。</div><span class="tag human">人工·国标</span></div></div>
+      <div class="step"><div class="num">9</div><div class="body"><div class="t">三级效果评估</div>
+        <div class="d">指标级 → 站位级 → 修复区级，用恢复率 / 修复率判定效果等级。</div><span class="tag human">人工·国标</span></div></div>
+      <div class="step"><div class="num">10</div><div class="body"><div class="t">适应性管理建议</div>
+        <div class="d">按效果等级给出保留 / 调整 / 修改修复方案的决策建议。</div><span class="tag human">人工·国标</span></div></div>
+    </div>
+  </div>
+
+  <!-- 3. 白化识别优化 -->
+  <div class="section-title"><span class="n">3</span>白化识别 · 准确率与优化方法</div>
+  <div class="section-desc">白化是核心指标。通过"标签口径对齐 + 双模型共识 + 全量数据微调"三招提升有效准确率。</div>
+  <div class="grid g2">
+    <div class="card">
+      <h3><span class="dot"></span>标签口径对齐（已实测）</h3>
+      <div class="grid g3">
+        <div class="metric"><div class="num">50.0%</div><div class="lab">严格三分类口径</div></div>
+        <div class="metric"><div class="num">86.7%</div><div class="lab">口径对齐后</div></div>
+        <div class="metric"><div class="num">+36.7</div><div class="lab">提升百分点</div></div>
+      </div>
+      <div class="bar" style="margin-top:14px">
+        <div class="bar-row"><div class="top"><span>主模型 · 严格三分类</span><span>50.0%</span></div>
+          <div class="track"><div class="fill" style="width:50%;background:#95a5a0"></div></div></div>
+        <div class="bar-row"><div class="top"><span>副模型 · 二分类</span><span>56.7%</span></div>
+          <div class="track"><div class="fill" style="width:56.7%;background:#5b9bd5"></div></div></div>
+        <div class="bar-row"><div class="top"><span>口径对齐（dead 归入非健康）</span><span style="color:#0d6e55;font-weight:600">86.7%</span></div>
+          <div class="track"><div class="fill" style="width:86.7%;background:#0d6e55"></div></div></div>
+      </div>
+      <div class="note">实测于项目自带 30 张标注图。根因：数据集把严重白化标为 bleached，而三分类模型判为 dead，语义其实一致；把"死亡"归入"非健康"后准确率大幅提升。</div>
+    </div>
+    <div class="card">
+      <h3><span class="dot b"></span>全量数据微调（进行中）</h3>
+      <div class="grid g3">
+        <div class="metric"><div class="num blue">10,419</div><div class="lab">NOAA 官方标注图</div></div>
+        <div class="metric"><div class="num blue">7,292</div><div class="lab">训练集</div></div>
+        <div class="metric"><div class="num blue">1,565</div><div class="lab">测试集</div></div>
+      </div>
+      <div class="kv" style="margin-top:14px"><span class="k">数据来源</span><span class="v">NOAA PIFSC ESD</span></div>
+      <div class="kv"><span class="k">类别</span><span class="v">健康 CORAL / 白化 CORAL_BL</span></div>
+      <div class="kv"><span class="k">图像规格</span><span class="v">224×224 patch</span></div>
+      <div class="kv"><span class="k">训练方式</span><span class="v">官方权重迁移学习 + GPU</span></div>
+      <div class="kv"><span class="k">官方模型基线（实测）</span><span class="v">准确率 86.3% · F1 81.1%</span></div>
+      <div class="kv"><span class="k">微调后（当前主判据）</span><span class="v" id="train-metric">准确率 90.0% · F1 86.6% · 白化召回 85.7%</span></div>
+      <div class="note">在 NOAA 官方测试集 1,560 张上实测（GPU）：官方模型基线准确率 86.3%、白化召回 78.0%、F1 81.1%；在本机 RTX 5060 用全量数据（train 7,289 / val 1,562）迁移微调 3 轮后，同测试集准确率提升至 <b>90.0%</b>、白化召回 <b>85.7%</b>、F1 <b>86.6%</b>。按验证集 F1 选最佳轮次（第 2 轮），重载最佳权重后评测，报告与交付权重一致。</div>
+    </div>
+  </div>
+
+  <!-- 4. 珊瑚种类与伴生生物 -->
+  <div class="section-title"><span class="n">4</span>珊瑚种类识别与底栖生物关联</div>
+  <div class="section-desc">识别出珊瑚属后，关联该属常见的伴生底栖生物——这是生态知识映射，不是图像识别。</div>
+  <div class="card">
+    <table>
+      <thead><tr><th>珊瑚属</th><th>形态</th><th>常见伴生底栖生物</th><th>生态说明</th></tr></thead>
+      <tbody>
+        <tr><td>Acropora<br><span class="lang">鹿角珊瑚</span></td><td>分枝状</td>
+          <td>雀鲷科幼鱼、蝴蝶鱼、高蛋白礁鱼育幼场</td><td class="en">复杂分枝为礁鱼幼鱼提供庇护，常形成高生产力热点</td></tr>
+        <tr><td>Porites<br><span class="lang">滨珊瑚</span></td><td>块状/指状</td>
+          <td>隆头鱼、鹦嘴鱼、海胆</td><td class="en">坚硬骨骼与慢生长，为刮食性鱼类提供稳定栖息</td></tr>
+        <tr><td>Montipora<br><span class="lang">表孔珊瑚</span></td><td>叶片/桌状</td>
+          <td>雀鲷、金鳞鱼</td><td class="en">层状结构形成阴影微生境，聚集小型礁鱼</td></tr>
+        <tr><td>Pocillopora<br><span class="lang">杯形珊瑚</span></td><td>分枝状</td>
+          <td>石斑鱼幼鱼、清洁虾</td><td class="en">密枝结构庇护幼鱼，常有共生甲壳类</td></tr>
+        <tr><td>Platygyra<br><span class="lang">脑珊瑚</span></td><td>脑纹块状</td>
+          <td>隆头鱼、蝴蝶鱼</td><td class="en">脑纹沟回为小型无脊椎动物提供隐蔽</td></tr>
+      </tbody>
+    </table>
+    <div class="note">伴生生物为生态学通识关联（知识库），用于辅助研判，<b>不是</b>鱼类或底栖生物的识别结果，不构成生物调查结论。本项目 AI 只专注珊瑚礁识别，不含鱼类识别。</div>
+  </div>
+
+  <!-- 5. 国标指标 -->
+  <div class="section-title"><span class="n">5</span>国标评估指标体系 · GB/T 45025-2024</div>
+  <div class="section-desc">《珊瑚礁生态修复监测和效果评估技术指南》规定的基本指标，以及 AI 的可读取范围（如实标注）。</div>
+  <div class="card">
+    <table>
+      <thead><tr><th>指标</th><th>English</th><th>AI 可读性</th></tr></thead>
+      <tbody>
+        <tr><td>造礁珊瑚覆盖率</td><td class="en">Reef-building coral cover</td><td class="yes">AI 可测</td></tr>
+        <tr><td>白化率</td><td class="en">Bleaching rate</td><td class="yes">AI 可测</td></tr>
+        <tr><td>死亡率</td><td class="en">Mortality rate</td><td class="yes">AI 可测</td></tr>
+        <tr><td>大型藻类覆盖率</td><td class="en">Macroalgae cover</td><td class="yes">AI 可测</td></tr>
+        <tr><td>造礁珊瑚种类数</td><td class="en">Coral species richness</td><td class="no">属级候选，种级须专家复核</td></tr>
+        <tr><td>发病率</td><td class="en">Disease prevalence</td><td class="no">须现场调查</td></tr>
+        <tr><td>硬珊瑚补充量</td><td class="en">Hard coral recruitment</td><td class="no">须样方统计</td></tr>
+        <tr><td>礁栖鱼类组成及密度</td><td class="en">Reef fish composition & density</td><td class="no">本项目不做鱼类识别</td></tr>
+      </tbody>
+    </table>
+    <div class="note">三级评估：指标级 → 站位级 → 修复区级；目标值对比法算恢复率、时间序列对比法算修复率；按效果等级给出保留 / 调整 / 修改方案的适应性管理建议。气候韧性（NOAA DHW、热浪频次、白化预警等级）作为胁迫背景纳入研判。</div>
+  </div>
+
+  <!-- 6. 模型架构核对 -->
+  <div class="section-title"><span class="n">6</span>模型架构与类别体系（已核对）</div>
+  <div class="section-desc">当前实际加载 4 个模型，分工明确，类别体系统一。</div>
+  <div class="grid g2">
+    <div class="card">
+      <h3><span class="dot"></span>模型清单与角色</h3>
+      <div class="kv"><span class="k">① 覆盖率分割</span><span class="v">SegFormer-B2 · 40 类底栖</span></div>
+      <div class="kv"><span class="k">② 白化主判据</span><span class="v">NOAA ViT 二分类（训练后升级）</span></div>
+      <div class="kv"><span class="k">③ 白化交叉验证</span><span class="v">Beit 三分类（健康/白化/死亡）</span></div>
+      <div class="kv"><span class="k">④ 属级识别</span><span class="v">BioCLIP · ViT-L/14 · 643 种探针 / 165 属</span></div>
+      <div class="note">"三个模型"通常指白化主模型、副模型加分割模型；加上属识别共四个。白化主/副统一到"健康 vs 非健康"口径后才能做共识，类别体系已对齐。</div>
+    </div>
+    <div class="card">
+      <h3><span class="dot p"></span>能力边界（诚实声明）</h3>
+      <div class="kv"><span class="k">属级识别</span><span class="v">零样本，置信度偏低，仅供参考</span></div>
+      <div class="kv"><span class="k">白化判别</span><span class="v">整图级，非逐个体</span></div>
+      <div class="kv"><span class="k">VLM 仲裁</span><span class="v">设计就绪，默认规则兜底</span></div>
+      <div class="kv"><span class="k">深度限制</span><span class="v">&gt;15m 浑浊水下失效</span></div>
+      <div class="kv"><span class="k">报告性质</span><span class="v">决策支持，非国标认证</span></div>
+      <div class="note">所有指标以实测为准，不虚构准确率。原版权重下载源已失效，采用等价/更优开源模型补齐，接口契约不变。</div>
+    </div>
+  </div>
+
+  <!-- 7. 国标研判流程 + 气候韧性指标 -->
+  <div class="section-title"><span class="n">7</span>国标研判流程 · 气候韧性指标体系</div>
+  <div class="section-desc">识别白化只是用新手段代替人眼读图；国标 GB/T 45025-2024 的专业步骤仍逐步执行，并把 NOAA 热压力作为气候韧性胁迫纳入研判。</div>
+  <div class="grid g2">
+    <div class="card">
+      <h3><span class="dot"></span>国标 6 步研判流程（AI / 人工职责分明）</h3>
+      <div class="step"><div class="num">1</div><div class="body"><div class="t">基线调查</div>
+        <div class="d">AI 批量读取历史照片形成底表；基线值由人工调查确定。<span class="tag human">人工·国标</span></div></div></div>
+      <div class="step"><div class="num">2</div><div class="body"><div class="t">站位与样带布设</div>
+        <div class="d">单张照片不构成站位；须按标准布设修复区/对照区/参照生态系统。<span class="tag human">人工·国标</span></div></div></div>
+      <div class="step"><div class="num">3</div><div class="body"><div class="t">指标测算</div>
+        <div class="d">AI 测覆盖率/白化率/死亡率/藻类，给属级候选；病害/补充量现场补。<span class="tag ai">AI+人工</span></div></div></div>
+      <div class="step"><div class="num">4</div><div class="body"><div class="t">三级效果评估</div>
+        <div class="d">指标级（逐项恢复率）→ 站位级 → 修复区级，按方向归一算达成度。<span class="tag ai">AI+人工</span></div></div></div>
+      <div class="step"><div class="num">5</div><div class="body"><div class="t">效果等级判定</div>
+        <div class="d">AI 给分档建议，最终等级由专家按标准判定。<span class="tag human">人工·国标</span></div></div></div>
+      <div class="step"><div class="num">6</div><div class="body"><div class="t">适应性管理</div>
+        <div class="d">结合气候韧性提示胁迫源与紧迫度，辅助保留/调整/修改方案。<span class="tag human">人工·国标</span></div></div></div>
+    </div>
+    <div class="card">
+      <h3><span class="dot a"></span>气候韧性指标（NOAA CRW 胁迫背景）</h3>
+      <div class="kv"><span class="k">DHW 度加热周</span><span class="v">热累积胁迫主指标</span></div>
+      <div class="kv"><span class="k">BAA 白化预警等级</span><span class="v">官方 1–4 级 + 天数分布</span></div>
+      <div class="kv"><span class="k">DHW≥4 / ≥8 天数</span><span class="v">热浪持续时长</span></div>
+      <div class="kv"><span class="k">海温异常 / 热点</span><span class="v">SST anomaly · hotspot</span></div>
+      <div class="kv"><span class="k">年际偏离</span><span class="v">当年 vs 多年均值</span></div>
+      <div class="kv"><span class="k">胁迫综合评分</span><span class="v">0–100 → 恢复潜力 + 紧迫度修正</span></div>
+      <div class="note">气候胁迫越高，自然恢复潜力越低、修复紧迫度越高。作为胁迫背景修正修复优先级，不替代国标指标；缺坐标时如实标注"韧性未纳入"，不影响图像识别。</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3><span class="dot p"></span>修复优先级研判（多指标耦合 + 气候放大）</h3>
+    <div class="grid g4">
+      <div class="metric"><div class="num">35%</div><div class="lab">覆盖缺口权重</div></div>
+      <div class="metric"><div class="num">30%</div><div class="lab">白化率权重</div></div>
+      <div class="metric"><div class="num blue">20%+20%</div><div class="lab">死亡率 + 气候胁迫放大</div></div>
+      <div class="metric"><div class="num">15%</div><div class="lab">藻类覆盖率权重</div></div>
+    </div>
+    <div class="note">综合得分 → 高/中/低/暂不优先，并给出打分理由（如"活珊瑚覆盖率偏低、气候热压力高"）。为决策支持打分，须结合站位调查与专家判断按国标确定。</div>
+  </div>
+
+  <div class="foot">
+    蓝珊 blue-coral-guardian · 专注珊瑚礁智能识别 · 实时识别请运行「启动.bat」后访问本机服务
+  </div>
+</div>
+</body>
+</html>

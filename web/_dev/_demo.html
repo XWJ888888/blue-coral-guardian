@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>蓝珊APP · 本地演示入口</title></head>
+<body style="margin:0;font-family:-apple-system,'PingFang SC',sans-serif;background:#eaf1f8;min-height:100vh">
+<div style="max-width:520px;margin:0 auto;padding:20px 16px">
+  <div style="background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 6px 24px rgba(30,95,168,.1)">
+    <div style="font-size:22px;font-weight:800;color:#17497c">蓝珊 CoralGuard · 本地演示</div>
+    <div style="font-size:13px;color:#5C6B7A;margin-top:6px;line-height:1.6">选择身份打开 APP（同一基座，按权限动态加载组件）。每个入口在新标签打开，方便对照。</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">
+      <button onclick="openApp('login')" style="padding:14px;border:0;border-radius:12px;background:#1E5FA8;color:#fff;font-weight:700;cursor:pointer">① 启动页（登录）</button>
+      <button onclick="openApp('index')" style="padding:14px;border:0;border-radius:12px;background:#5C8FC2;color:#fff;font-weight:700;cursor:pointer">② 公众版首页</button>
+      <button onclick="openApp('pro','public')" style="padding:14px;border:0;border-radius:12px;background:#6FA5CE;color:#fff;font-weight:700;cursor:pointer">③ 专业版·权限申请页</button>
+      <button onclick="openApp('pro','pro')" style="padding:14px;border:0;border-radius:12px;background:#17497c;color:#fff;font-weight:700;cursor:pointer">④ 专业版·Agent工作台</button>
+    </div>
+    <div style="font-size:12px;color:#9AA9B7;margin-top:14px;line-height:1.6">演示身份仅存于本机浏览器（localStorage），不写入服务端。工作台的模型架构/版本取自真实服务配置；批量推理为界面演示，实际推理复用公众版同源 /analyze 服务。</div>
+  </div>
+</div>
+<script>
+function openApp(mode,role){
+  try{
+    ['ls_logged','ls_token','ls_user','ls_guest'].forEach(function(k){localStorage.removeItem('coralweb:'+k)});
+    if(role==='pro'){localStorage.setItem('coralweb:ls_logged','true');localStorage.setItem('coralweb:ls_user',JSON.stringify({nickname:'蓝珊研究员',id:'LS-P0021',role:'pro',pro:true}));}
+    else if(role==='public'){localStorage.setItem('coralweb:ls_logged','true');localStorage.setItem('coralweb:ls_user',JSON.stringify({nickname:'蓝珊守护者',id:'LS20260315',role:'public',pro:false}));}
+  }catch(e){}
+  var hash='#/'+mode;
+  if(mode==='pro'&&role==='public') hash+='?apply=1';
+  window.open('../index-mp.html'+hash,'_blank');
+}
+</script></body></html>

@@ -1,0 +1,800 @@
+[
+ {
+  "latin": "Amphiprion ocellaris",
+  "nameCn": "眼斑双锯鱼（公子小丑）",
+  "group": "礁栖鱼类",
+  "family": "雀鲷科"
+ },
+ {
+  "latin": "Amphiprion clarkii",
+  "nameCn": "克氏双锯鱼（咖啡小丑）",
+  "group": "礁栖鱼类",
+  "family": "雀鲷科"
+ },
+ {
+  "latin": "Amphiprion perideraion",
+  "nameCn": "白条双锯鱼（粉红小丑）",
+  "group": "礁栖鱼类",
+  "family": "雀鲷科"
+ },
+ {
+  "latin": "Amphiprion frenatus",
+  "nameCn": "白条双锯鱼（番茄小丑）",
+  "group": "礁栖鱼类",
+  "family": "雀鲷科"
+ },
+ {
+  "latin": "Premnas biaculeatus",
+  "nameCn": "棘颊双锯鱼（透红小丑）",
+  "group": "礁栖鱼类",
+  "family": "雀鲷科"
+ },
+ {
+  "latin": "Zebrasoma veliferum",
+  "nameCn": "大帆倒吊",
+  "group": "礁栖鱼类",
+  "family": "刺尾鱼科"
+ },
+ {
+  "latin": "Zebrasoma flavescens",
+  "nameCn": "黄高鳍刺尾鱼（黄金吊）",
+  "group": "礁栖鱼类",
+  "family": "刺尾鱼科"
+ },
+ {
+  "latin": "Zebrasoma xanthurum",
+  "nameCn": "紫高鳍刺尾鱼（紫吊）",
+  "group": "礁栖鱼类",
+  "family": "刺尾鱼科"
+ },
+ {
+  "latin": "Acanthurus sohal",
+  "nameCn": "红海刺尾鱼（红海吊）",
+  "group": "礁栖鱼类",
+  "family": "刺尾鱼科"
+ },
+ {
+  "latin": "Acanthurus olivaceus",
+  "nameCn": "橙斑刺尾鱼（一字吊）",
+  "group": "礁栖鱼类",
+  "family": "刺尾鱼科"
+ },
+ {
+  "latin": "Acanthurus leucosternon",
+  "nameCn": "白胸刺尾鱼（粉蓝吊）",
+  "group": "礁栖鱼类",
+  "family": "刺尾鱼科"
+ },
+ {
+  "latin": "Acanthurus nigricans",
+  "nameCn": "白面刺尾鱼（金眼镜吊）",
+  "group": "礁栖鱼类",
+  "family": "刺尾鱼科"
+ },
+ {
+  "latin": "Naso lituratus",
+  "nameCn": "橙点前颔鲈（长鼻吊）",
+  "group": "礁栖鱼类",
+  "family": "刺尾鱼科"
+ },
+ {
+  "latin": "Naso vlamingii",
+  "nameCn": "瘤前颔鲈（白面吊）",
+  "group": "礁栖鱼类",
+  "family": "刺尾鱼科"
+ },
+ {
+  "latin": "Ctenochaetus tominiensis",
+  "nameCn": "托氏栉齿刺尾鱼（托米尼吊）",
+  "group": "礁栖鱼类",
+  "family": "刺尾鱼科"
+ },
+ {
+  "latin": "Chaetodon auriga",
+  "nameCn": "人字蝶（扬帆蝶）",
+  "group": "礁栖鱼类",
+  "family": "蝴蝶鱼科"
+ },
+ {
+  "latin": "Chaetodon ephippium",
+  "nameCn": "鞍背蝴蝶鱼（月光蝶）",
+  "group": "礁栖鱼类",
+  "family": "蝴蝶鱼科"
+ },
+ {
+  "latin": "Chaetodon lunula",
+  "nameCn": "月纹蝴蝶鱼（新月蝶）",
+  "group": "礁栖鱼类",
+  "family": "蝴蝶鱼科"
+ },
+ {
+  "latin": "Chaetodon semilarvatus",
+  "nameCn": "金蝴蝶鱼（红海黄金蝶）",
+  "group": "礁栖鱼类",
+  "family": "蝴蝶鱼科"
+ },
+ {
+  "latin": "Chaetodon larvatus",
+  "nameCn": "面罩蝴蝶鱼（红海橙蝶）",
+  "group": "礁栖鱼类",
+  "family": "蝴蝶鱼科"
+ },
+ {
+  "latin": "Heniochus acuminatus",
+  "nameCn": "马夫鱼（关刀鱼）",
+  "group": "礁栖鱼类",
+  "family": "蝴蝶鱼科"
+ },
+ {
+  "latin": "Forcipiger flavissimus",
+  "nameCn": "黄镊口鱼（尖嘴蝶）",
+  "group": "礁栖鱼类",
+  "family": "蝴蝶鱼科"
+ },
+ {
+  "latin": "Zanclus cornutus",
+  "nameCn": "角蝶鱼（神像）",
+  "group": "礁栖鱼类",
+  "family": "角蝶鱼科"
+ },
+ {
+  "latin": "Pomacanthus imperator",
+  "nameCn": "主刺盖鱼（皇帝神仙）",
+  "group": "礁栖鱼类",
+  "family": "刺盖鱼科"
+ },
+ {
+  "latin": "Pomacanthus asfur",
+  "nameCn": "阿拉伯刺盖鱼（阿拉伯神仙）",
+  "group": "礁栖鱼类",
+  "family": "刺盖鱼科"
+ },
+ {
+  "latin": "Pomacanthus semicirculatus",
+  "nameCn": "半月刺盖鱼（蓝纹神仙）",
+  "group": "礁栖鱼类",
+  "family": "刺盖鱼科"
+ },
+ {
+  "latin": "Pygoplites diacanthus",
+  "nameCn": "双棘甲尻鱼（女王神仙）",
+  "group": "礁栖鱼类",
+  "family": "刺盖鱼科"
+ },
+ {
+  "latin": "Centropyge bispinosa",
+  "nameCn": "双棘刺尻鱼（火背仙）",
+  "group": "礁栖鱼类",
+  "family": "刺盖鱼科"
+ },
+ {
+  "latin": "Centropyge heraldi",
+  "nameCn": "赫氏刺尻鱼（黄仙）",
+  "group": "礁栖鱼类",
+  "family": "刺盖鱼科"
+ },
+ {
+  "latin": "Centropyge loriculus",
+  "nameCn": "火焰刺尻鱼（火焰仙）",
+  "group": "礁栖鱼类",
+  "family": "刺盖鱼科"
+ },
+ {
+  "latin": "Genicanthus melanospilos",
+  "nameCn": "黑尾月蝶鱼（蓝点仙）",
+  "group": "礁栖鱼类",
+  "family": "刺盖鱼科"
+ },
+ {
+  "latin": "Chrysiptera cyanea",
+  "nameCn": "蓝豆娘鱼（蓝魔鬼）",
+  "group": "礁栖鱼类",
+  "family": "雀鲷科"
+ },
+ {
+  "latin": "Chromis viridis",
+  "nameCn": "青光鳃鱼（蓝绿雀鲷）",
+  "group": "礁栖鱼类",
+  "family": "雀鲷科"
+ },
+ {
+  "latin": "Dascyllus trimaculatus",
+  "nameCn": "三点白（三点豆娘）",
+  "group": "礁栖鱼类",
+  "family": "雀鲷科"
+ },
+ {
+  "latin": "Abudefduf vaigiensis",
+  "nameCn": "条纹豆娘鱼（军士长）",
+  "group": "礁栖鱼类",
+  "family": "雀鲷科"
+ },
+ {
+  "latin": "Pseudochromis fridmani",
+  "nameCn": "红海草莓（福氏拟雀鲷）",
+  "group": "礁栖鱼类",
+  "family": "拟雀鲷科"
+ },
+ {
+  "latin": "Synchiropus splendidus",
+  "nameCn": "圆鳍连鳍䲗（麒麟鱼/青蛙鱼）",
+  "group": "礁栖鱼类",
+  "family": "䲗科"
+ },
+ {
+  "latin": "Synchiropus picturatus",
+  "nameCn": "彩绘连鳍䲗（绿麒麟）",
+  "group": "礁栖鱼类",
+  "family": "䲗科"
+ },
+ {
+  "latin": "Pterois volitans",
+  "nameCn": "蓑鲉（狮子鱼）",
+  "group": "礁栖鱼类",
+  "family": "鲉科"
+ },
+ {
+  "latin": "Dendrochirus zebra",
+  "nameCn": "斑马短鳍蓑鲉（侏儒狮子鱼）",
+  "group": "礁栖鱼类",
+  "family": "鲉科"
+ },
+ {
+  "latin": "Balistapus undulatus",
+  "nameCn": "波纹钩鳞鲀（黄炮弹）",
+  "group": "礁栖鱼类",
+  "family": "鳞鲀科"
+ },
+ {
+  "latin": "Odonus niger",
+  "nameCn": "红牙板机鲀（蓝齿炮弹）",
+  "group": "礁栖鱼类",
+  "family": "鳞鲀科"
+ },
+ {
+  "latin": "Balistoides viridescens",
+  "nameCn": "绿拟鳞鲀（泰坦炮弹）",
+  "group": "礁栖鱼类",
+  "family": "鳞鲀科"
+ },
+ {
+  "latin": "Rhinecanthus aculeatus",
+  "nameCn": "叉斑锉鳞鲀（鸳鸯炮弹）",
+  "group": "礁栖鱼类",
+  "family": "鳞鲀科"
+ },
+ {
+  "latin": "Cheilinus undulatus",
+  "nameCn": "波纹唇鱼（苏眉）",
+  "group": "礁栖鱼类",
+  "family": "隆头鱼科"
+ },
+ {
+  "latin": "Labroides dimidiatus",
+  "nameCn": "裂唇鱼（清洁鱼/医生鱼）",
+  "group": "礁栖鱼类",
+  "family": "隆头鱼科"
+ },
+ {
+  "latin": "Thalassoma lunare",
+  "nameCn": "月斑隆头鱼（青衣/绿龙）",
+  "group": "礁栖鱼类",
+  "family": "隆头鱼科"
+ },
+ {
+  "latin": "Halichoeres melanurus",
+  "nameCn": "尾斑海猪鱼（黄尾黄龙）",
+  "group": "礁栖鱼类",
+  "family": "隆头鱼科"
+ },
+ {
+  "latin": "Cirrhilabrus rubripinnis",
+  "nameCn": "红鳍丝隆头鱼（红鳍仙子龙）",
+  "group": "礁栖鱼类",
+  "family": "隆头鱼科"
+ },
+ {
+  "latin": "Scarus frenatus",
+  "nameCn": "条腹鹦嘴鱼（五线鹦哥）",
+  "group": "礁栖鱼类",
+  "family": "鹦嘴鱼科"
+ },
+ {
+  "latin": "Chlorurus spilurus",
+  "nameCn": "蓝点鹦嘴鱼",
+  "group": "礁栖鱼类",
+  "family": "鹦嘴鱼科"
+ },
+ {
+  "latin": "Gymnothorax favagineus",
+  "nameCn": "豹纹海鳝（豹纹裸胸鳝）",
+  "group": "礁栖鱼类",
+  "family": "海鳝科"
+ },
+ {
+  "latin": "Gymnothorax undulatus",
+  "nameCn": "波纹裸胸鳝（花海鳝）",
+  "group": "礁栖鱼类",
+  "family": "海鳝科"
+ },
+ {
+  "latin": "Ostracion cubicus",
+  "nameCn": "粒突箱鲀（黄木瓜）",
+  "group": "礁栖鱼类",
+  "family": "箱鲀科"
+ },
+ {
+  "latin": "Lactoria cornuta",
+  "nameCn": "角箱鲀（牛角）",
+  "group": "礁栖鱼类",
+  "family": "箱鲀科"
+ },
+ {
+  "latin": "Arothron hispidus",
+  "nameCn": "纹腹叉鼻鲀（白点河豚）",
+  "group": "礁栖鱼类",
+  "family": "鲀科"
+ },
+ {
+  "latin": "Arothron nigropunctatus",
+  "nameCn": "黑斑叉鼻鲀（狗头）",
+  "group": "礁栖鱼类",
+  "family": "鲀科"
+ },
+ {
+  "latin": "Diodon holocanthus",
+  "nameCn": "六斑刺鲀（刺狗头）",
+  "group": "礁栖鱼类",
+  "family": "刺鲀科"
+ },
+ {
+  "latin": "Canthigaster valentini",
+  "nameCn": "瓦氏尖鼻鲀（四王鲀/黑背白领鲀）",
+  "group": "礁栖鱼类",
+  "family": "鲀科"
+ },
+ {
+  "latin": "Pseudanthias squamipinnis",
+  "nameCn": "尾斑拟花鮨（海金鱼）",
+  "group": "礁栖鱼类",
+  "family": "鮨科"
+ },
+ {
+  "latin": "Cephalopholis miniata",
+  "nameCn": "红九棘鲈（珊瑚石斑）",
+  "group": "礁栖鱼类",
+  "family": "鮨科"
+ },
+ {
+  "latin": "Plectropomus leopardus",
+  "nameCn": "豹纹鳃棘鲈（东星斑）",
+  "group": "礁栖鱼类",
+  "family": "鮨科"
+ },
+ {
+  "latin": "Myripristis murdjan",
+  "nameCn": "赤鳃锯鳞鱼（红金鳞鱼）",
+  "group": "礁栖鱼类",
+  "family": "金鳞鱼科"
+ },
+ {
+  "latin": "Sargocentron rubrum",
+  "nameCn": "红颖棘金鳞鱼（松鼠鱼）",
+  "group": "礁栖鱼类",
+  "family": "金鳞鱼科"
+ },
+ {
+  "latin": "Apogon cyanosoma",
+  "nameCn": "金线天竺鲷（黄金燕）",
+  "group": "礁栖鱼类",
+  "family": "天竺鲷科"
+ },
+ {
+  "latin": "Sphaeramia nematoptera",
+  "nameCn": "珠斑大腹天竺鲷（睡衣鱼）",
+  "group": "礁栖鱼类",
+  "family": "天竺鲷科"
+ },
+ {
+  "latin": "Valenciennea strigata",
+  "nameCn": "蓝头虾虎（射纹丝虾虎鱼）",
+  "group": "礁栖鱼类",
+  "family": "虾虎鱼科"
+ },
+ {
+  "latin": "Cryptocentrus cinctus",
+  "nameCn": "黄丝虾虎（黄虾虎）",
+  "group": "礁栖鱼类",
+  "family": "虾虎鱼科"
+ },
+ {
+  "latin": "Nemateleotris magnifica",
+  "nameCn": "美丽丝虾虎（火焰虾虎/雷达）",
+  "group": "礁栖鱼类",
+  "family": "虾虎鱼科"
+ },
+ {
+  "latin": "Gobiodon okinawae",
+  "nameCn": "冲绳磨塘鳢（绿珊瑚虾虎）",
+  "group": "礁栖鱼类",
+  "family": "虾虎鱼科"
+ },
+ {
+  "latin": "Ptereleotris evides",
+  "nameCn": "黑尾鳍塘鳢（黑尾雷达）",
+  "group": "礁栖鱼类",
+  "family": "虾虎鱼科"
+ },
+ {
+  "latin": "Plectorhinchus lineatus",
+  "nameCn": "条石鲈（花旦石鲈）",
+  "group": "礁栖鱼类",
+  "family": "石鲈科"
+ },
+ {
+  "latin": "Lutjanus bohar",
+  "nameCn": "红鳍笛鲷（白斑笛鲷）",
+  "group": "礁栖鱼类",
+  "family": "笛鲷科"
+ },
+ {
+  "latin": "Scomberoides lysan",
+  "nameCn": "逆钩鲹（双带鲹）",
+  "group": "礁栖鱼类",
+  "family": "鲹科"
+ },
+ {
+  "latin": "Caranx ignobilis",
+  "nameCn": "珍鲹（GT/牛港鲹）",
+  "group": "礁栖鱼类",
+  "family": "鲹科"
+ },
+ {
+  "latin": "Elagatis bipinnulata",
+  "nameCn": "纺锤鲹（彩虹鲹）",
+  "group": "礁栖鱼类",
+  "family": "鲹科"
+ },
+ {
+  "latin": "Pempheris oualensis",
+  "nameCn": "瓦氏单鳍鱼（夜光鱼）",
+  "group": "礁栖鱼类",
+  "family": "单鳍鱼科"
+ },
+ {
+  "latin": "Mugil cephalus",
+  "nameCn": "鲻鱼（乌头）",
+  "group": "礁栖鱼类",
+  "family": "鲻科"
+ },
+ {
+  "latin": "Sphyraena barracuda",
+  "nameCn": "大魣（金梭鱼/海狼）",
+  "group": "礁栖鱼类",
+  "family": "魣科"
+ },
+ {
+  "latin": "Scolopsis bilineata",
+  "nameCn": "双带眶棘鲈（金线鱼）",
+  "group": "礁栖鱼类",
+  "family": "金线鱼科"
+ },
+ {
+  "latin": "Platax pinnatus",
+  "nameCn": "圆燕鱼（蝙蝠鲳）",
+  "group": "礁栖鱼类",
+  "family": "白鲳科"
+ },
+ {
+  "latin": "Aeoliscus strigatus",
+  "nameCn": "条纹虾鱼（刀片鱼）",
+  "group": "礁栖鱼类",
+  "family": "虾鱼科"
+ },
+ {
+  "latin": "Diadema setosum",
+  "nameCn": "冠刺海胆（魔鬼海胆）",
+  "group": "底栖动物",
+  "family": "冠海胆科"
+ },
+ {
+  "latin": "Diadema savignyi",
+  "nameCn": "萨氏冠海胆（长刺海胆）",
+  "group": "底栖动物",
+  "family": "冠海胆科"
+ },
+ {
+  "latin": "Echinothrix calamaris",
+  "nameCn": "环刺棘海胆（礼花海胆）",
+  "group": "底栖动物",
+  "family": "冠海胆科"
+ },
+ {
+  "latin": "Tripneustes gratilla",
+  "nameCn": "梅氏长海胆（马粪海胆）",
+  "group": "底栖动物",
+  "family": "毒棘海胆科"
+ },
+ {
+  "latin": "Echinometra mathaei",
+  "nameCn": "卵形海胆（钻纹海胆）",
+  "group": "底栖动物",
+  "family": "裂星海胆科"
+ },
+ {
+  "latin": "Acanthaster planci",
+  "nameCn": "棘冠海星（魔鬼海星）",
+  "group": "底栖动物",
+  "family": "海星科"
+ },
+ {
+  "latin": "Linckia laevigata",
+  "nameCn": "蓝指海星",
+  "group": "底栖动物",
+  "family": "指海星科"
+ },
+ {
+  "latin": "Fromia monilis",
+  "nameCn": "珠链海星（孔雀海星）",
+  "group": "底栖动物",
+  "family": "海星科"
+ },
+ {
+  "latin": "Culcita novaeguineae",
+  "nameCn": "面包海星（馒头海星）",
+  "group": "底栖动物",
+  "family": "瘤海星科"
+ },
+ {
+  "latin": "Protoreaster nodosus",
+  "nameCn": "瘤海星（巧克力海星）",
+  "group": "底栖动物",
+  "family": "瘤海星科"
+ },
+ {
+  "latin": "Choriaster granulatus",
+  "nameCn": "颗粒海星（枕头海星）",
+  "group": "底栖动物",
+  "family": "指海星科"
+ },
+ {
+  "latin": "Ophiocoma erinaceus",
+  "nameCn": "刺蛇尾（脆海星）",
+  "group": "底栖动物",
+  "family": "栉蛇尾科"
+ },
+ {
+  "latin": "Comaster schlegelii",
+  "nameCn": "许氏羽星（海羽星/羽毛星）",
+  "group": "底栖动物",
+  "family": "栉羽星科"
+ },
+ {
+  "latin": "Comanthina schlegeli",
+  "nameCn": "施氏羽星（彩色羽毛星）",
+  "group": "底栖动物",
+  "family": "栉羽星科"
+ },
+ {
+  "latin": "Holothuria atra",
+  "nameCn": "黑海参",
+  "group": "底栖动物",
+  "family": "海参科"
+ },
+ {
+  "latin": "Pearsonothuria graeffei",
+  "nameCn": "格氏海参（黑斑海参）",
+  "group": "底栖动物",
+  "family": "海参科"
+ },
+ {
+  "latin": "Stichopus chloronotus",
+  "nameCn": "绿刺参（黑刺参）",
+  "group": "底栖动物",
+  "family": "刺参科"
+ },
+ {
+  "latin": "Synapta maculata",
+  "nameCn": "斑锚参（蛇参）",
+  "group": "底栖动物",
+  "family": "锚参科"
+ },
+ {
+  "latin": "Bohadschia argus",
+  "nameCn": "图纹白尼参（蛇目参）",
+  "group": "底栖动物",
+  "family": "海参科"
+ },
+ {
+  "latin": "Trochus niloticus",
+  "nameCn": "马蹄螺（大马蹄螺）",
+  "group": "底栖动物",
+  "family": "马蹄螺科"
+ },
+ {
+  "latin": "Tectus niloticus",
+  "nameCn": "夜光蝾螺（大蝾螺）",
+  "group": "底栖动物",
+  "family": "蝾螺科"
+ },
+ {
+  "latin": "Monetaria annulus",
+  "nameCn": "环纹货贝（金环宝螺）",
+  "group": "底栖动物",
+  "family": "宝螺科"
+ },
+ {
+  "latin": "Mauritia arabica",
+  "nameCn": "阿拉伯宝螺",
+  "group": "底栖动物",
+  "family": "宝螺科"
+ },
+ {
+  "latin": "Cypraea tigris",
+  "nameCn": "虎斑宝贝（虎皮宝螺）",
+  "group": "底栖动物",
+  "family": "宝螺科"
+ },
+ {
+  "latin": "Conus textile",
+  "nameCn": "织锦芋螺（鸡心螺）",
+  "group": "底栖动物",
+  "family": "芋螺科"
+ },
+ {
+  "latin": "Conus geographus",
+  "nameCn": "地纹芋螺（致命芋螺）",
+  "group": "底栖动物",
+  "family": "芋螺科"
+ },
+ {
+  "latin": "Tridacna squamosa",
+  "nameCn": "鳞砗磲",
+  "group": "底栖动物",
+  "family": "砗磲科"
+ },
+ {
+  "latin": "Tridacna maxima",
+  "nameCn": "长砗磲（小砗磲）",
+  "group": "底栖动物",
+  "family": "砗磲科"
+ },
+ {
+  "latin": "Tridacna gigas",
+  "nameCn": "大砗磲（巨砗磲）",
+  "group": "底栖动物",
+  "family": "砗磲科"
+ },
+ {
+  "latin": "Octopus cyanea",
+  "nameCn": "蓝章鱼（青蛸）",
+  "group": "底栖动物",
+  "family": "章鱼科"
+ },
+ {
+  "latin": "Sepioteuthis lessoniana",
+  "nameCn": "莱氏拟乌贼（大尾鱿鱼）",
+  "group": "底栖动物",
+  "family": "枪乌贼科"
+ },
+ {
+  "latin": "Hexabranchus sanguineus",
+  "nameCn": "血红六鳃海蛞蝓（西班牙舞娘）",
+  "group": "底栖动物",
+  "family": "六鳃海牛科"
+ },
+ {
+  "latin": "Chromodoris quadricolor",
+  "nameCn": "四色多彩海蛞蝓",
+  "group": "底栖动物",
+  "family": "多彩海牛科"
+ },
+ {
+  "latin": "Hypselodoris bullockii",
+  "nameCn": "布氏多彩海蛞蝓",
+  "group": "底栖动物",
+  "family": "多彩海牛科"
+ },
+ {
+  "latin": "Phyllidia varicosa",
+  "nameCn": "多变叶海蛞蝓（斑叶海牛）",
+  "group": "底栖动物",
+  "family": "叶海牛科"
+ },
+ {
+  "latin": "Lysmata amboinensis",
+  "nameCn": "安汶裂鞭虾（清洁虾/医生虾）",
+  "group": "底栖动物",
+  "family": "猬虾科"
+ },
+ {
+  "latin": "Stenopus hispidus",
+  "nameCn": "带状鞭藻虾（乐队虾/机械虾）",
+  "group": "底栖动物",
+  "family": "鞭藻虾科"
+ },
+ {
+  "latin": "Hymenocera picta",
+  "nameCn": "花纹小丑虾（小丑虾/油彩蜡膜虾）",
+  "group": "底栖动物",
+  "family": "蜡膜虾科"
+ },
+ {
+  "latin": "Rhynchocinetes durbanensis",
+  "nameCn": "德氏剑额虾（驼背虾）",
+  "group": "底栖动物",
+  "family": "刺虾科"
+ },
+ {
+  "latin": "Grapsus tenuicrustatus",
+  "nameCn": "薄足方蟹（莎莉轻脚蟹）",
+  "group": "底栖动物",
+  "family": "方蟹科"
+ },
+ {
+  "latin": "Carpilius maculatus",
+  "nameCn": "红斑瓢蟹（波纹蟹）",
+  "group": "底栖动物",
+  "family": "扇蟹科"
+ },
+ {
+  "latin": "Percnon planissimum",
+  "nameCn": "扁走蟹（岩瓷蟹）",
+  "group": "底栖动物",
+  "family": "走蟹科"
+ },
+ {
+  "latin": "Dardanus megistos",
+  "nameCn": "红纹寄居蟹（斑点真寄居蟹）",
+  "group": "底栖动物",
+  "family": "寄居蟹科"
+ },
+ {
+  "latin": "Paguristes cadenati",
+  "nameCn": "红脚寄居蟹（卡氏栉寄居蟹）",
+  "group": "底栖动物",
+  "family": "寄居蟹科"
+ },
+ {
+  "latin": "Panulirus versicolor",
+  "nameCn": "杂色龙虾（彩色龙虾）",
+  "group": "底栖动物",
+  "family": "龙虾科"
+ },
+ {
+  "latin": "Spirobranchus giganteus",
+  "nameCn": "大圣诞树管虫（圣诞树蠕虫）",
+  "group": "底栖动物",
+  "family": "龙介虫科"
+ },
+ {
+  "latin": "Sabellastarte spectabilis",
+  "nameCn": "壮观羽帚虫（羽毛掸虫）",
+  "group": "底栖动物",
+  "family": "缨鳃虫科"
+ },
+ {
+  "latin": "Hermodice carunculata",
+  "nameCn": "多毛火刺虫（火虫）",
+  "group": "底栖动物",
+  "family": "吻沙蚕科"
+ },
+ {
+  "latin": "Chelonia mydas",
+  "nameCn": "绿海龟",
+  "group": "底栖动物",
+  "family": "海龟科"
+ },
+ {
+  "latin": "Eretmochelys imbricata",
+  "nameCn": "玳瑁",
+  "group": "底栖动物",
+  "family": "海龟科"
+ },
+ {
+  "latin": "Laticauda colubrina",
+  "nameCn": "黄唇青环海蛇（海蛇）",
+  "group": "底栖动物",
+  "family": "海蛇科"
+ }
+]

@@ -1,0 +1,7 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#eef3f8"><iframe id="f" style="width:430px;height:920px;border:0;display:block;margin:0 auto"></iframe>
+<script>
+var q=new URLSearchParams(location.search),mode=q.get('m')||'index';
+if(q.get('logged')==='0'){['ls_logged','ls_token','ls_user','ls_guest'].forEach(function(k){localStorage.removeItem('coralweb:'+k)})}
+else{localStorage.setItem('coralweb:ls_logged','true');localStorage.setItem('coralweb:ls_user',JSON.stringify({nickname:'蓝珊守护者',role:'public'}))}
+document.getElementById('f').src='../index-mp.html#/'+mode;
+</script></body></html>

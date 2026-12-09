@@ -1,0 +1,3691 @@
+{
+ "bbox": {
+  "latMin": -12.0,
+  "latMax": 25.0,
+  "lonMin": 95.0,
+  "lonMax": 160.0
+ },
+ "builtAt": "2026-11-16T22:16:57",
+ "source": "GBIF occurrence API + WoRMS REST",
+ "species": {
+  "Acropora humilis": {
+   "latin": "Acropora humilis",
+   "nameCn": "短小鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 770,
+   "globalCount": 3408,
+   "prior": 0.2259,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207094,
+    "validName": "Acropora humilis",
+    "rank": "Species"
+   }
+  },
+  "Plerogyra sinuosa": {
+   "latin": "Plerogyra sinuosa",
+   "nameCn": "气泡珊瑚",
+   "genus": "Plerogyra",
+   "family": "泡珊瑚科 Euphylliidae",
+   "risk": "中",
+   "form": "块状 / 团块状",
+   "regionCount": 744,
+   "globalCount": 1787,
+   "prior": 0.4163,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207498,
+    "validName": "Plerogyra sinuosa",
+    "rank": "Species"
+   }
+  },
+  "Acropora hyacinthus": {
+   "latin": "Acropora hyacinthus",
+   "nameCn": "桌珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "板状 / 桌状",
+   "regionCount": 1032,
+   "globalCount": 4720,
+   "prior": 0.2186,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207044,
+    "validName": "Acropora hyacinthus",
+    "rank": "Species"
+   }
+  },
+  "Tubipora musica": {
+   "latin": "Tubipora musica",
+   "nameCn": "笙珊瑚",
+   "genus": "Tubipora",
+   "family": "笙珊瑚科 Tubiporidae",
+   "risk": "中",
+   "form": "分枝状",
+   "regionCount": 118,
+   "globalCount": 972,
+   "prior": 0.1214,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207409,
+    "validName": "Tubipora musica",
+    "rank": "Species"
+   }
+  },
+  "Acropora millepora": {
+   "latin": "Acropora millepora",
+   "nameCn": "多孔鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 731,
+   "globalCount": 3110,
+   "prior": 0.235,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207023,
+    "validName": "Acropora millepora",
+    "rank": "Species"
+   }
+  },
+  "Acropora valida": {
+   "latin": "Acropora valida",
+   "nameCn": "强壮鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 918,
+   "globalCount": 4197,
+   "prior": 0.2187,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207072,
+    "validName": "Acropora valida",
+    "rank": "Species"
+   }
+  },
+  "Acropora formosa": {
+   "latin": "Acropora formosa",
+   "nameCn": "美丽鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 1185,
+   "globalCount": 4207,
+   "prior": 0.2817,
+   "worms": {
+    "status": "junior subjective synonym",
+    "aphiaId": 207036,
+    "validName": "Acropora muricata",
+    "rank": "Species"
+   }
+  },
+  "Acropora nasuta": {
+   "latin": "Acropora nasuta",
+   "nameCn": "鼻形轴孔珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 854,
+   "globalCount": 3350,
+   "prior": 0.2549,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207009,
+    "validName": "Acropora nasuta",
+    "rank": "Species"
+   }
+  },
+  "Acropora digitifera": {
+   "latin": "Acropora digitifera",
+   "nameCn": "指状鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 515,
+   "globalCount": 2738,
+   "prior": 0.1881,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207045,
+    "validName": "Acropora digitifera",
+    "rank": "Species"
+   }
+  },
+  "Acropora tenuis": {
+   "latin": "Acropora tenuis",
+   "nameCn": "柔枝轴孔珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 665,
+   "globalCount": 2474,
+   "prior": 0.2688,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207105,
+    "validName": "Acropora tenuis",
+    "rank": "Species"
+   }
+  },
+  "Acropora aspera": {
+   "latin": "Acropora aspera",
+   "nameCn": "矛枝轴孔珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 322,
+   "globalCount": 1539,
+   "prior": 0.2092,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207011,
+    "validName": "Acropora aspera",
+    "rank": "Species"
+   }
+  },
+  "Acropora florida": {
+   "latin": "Acropora florida",
+   "nameCn": "佛州轴孔珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 794,
+   "globalCount": 2168,
+   "prior": 0.3662,
+   "worms": {
+    "status": "unreplaced junior homonym",
+    "aphiaId": 207058,
+    "validName": "Acropora florida",
+    "rank": "Species"
+   }
+  },
+  "Pocillopora damicornis": {
+   "latin": "Pocillopora damicornis",
+   "nameCn": "细枝鹿角珊瑚",
+   "genus": "Pocillopora",
+   "family": "杯形珊瑚科 Pocilloporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 520,
+   "globalCount": 36492,
+   "prior": 0.0142,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 206953,
+    "validName": "Pocillopora damicornis",
+    "rank": "Species"
+   }
+  },
+  "Isopora palifera": {
+   "latin": "Isopora palifera",
+   "nameCn": "篱枝轴孔珊瑚",
+   "genus": "Isopora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 845,
+   "globalCount": 2614,
+   "prior": 0.3233,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 730686,
+    "validName": "Isopora palifera",
+    "rank": "Species"
+   }
+  },
+  "Pocillopora verrucosa": {
+   "latin": "Pocillopora verrucosa",
+   "nameCn": "疣鹿角珊瑚",
+   "genus": "Pocillopora",
+   "family": "杯形珊瑚科 Pocilloporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 598,
+   "globalCount": 6237,
+   "prior": 0.0959,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 206954,
+    "validName": "Pocillopora verrucosa",
+    "rank": "Species"
+   }
+  },
+  "Seriatopora caliendrum": {
+   "latin": "Seriatopora caliendrum",
+   "nameCn": "浅杯排孔珊瑚",
+   "genus": "Seriatopora",
+   "family": "杯形珊瑚科 Pocilloporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 94,
+   "globalCount": 447,
+   "prior": 0.2103,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 206969,
+    "validName": "Seriatopora caliendrum",
+    "rank": "Species"
+   }
+  },
+  "Stylophora pistillata": {
+   "latin": "Stylophora pistillata",
+   "nameCn": "萼形柱珊瑚",
+   "genus": "Stylophora",
+   "family": "杯形珊瑚科 Pocilloporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 366,
+   "globalCount": 3601,
+   "prior": 0.1016,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 206982,
+    "validName": "Stylophora pistillata",
+    "rank": "Species"
+   }
+  },
+  "Pocillopora eydouxi": {
+   "latin": "Pocillopora eydouxi",
+   "nameCn": "巨枝鹿角珊瑚",
+   "genus": "Pocillopora",
+   "family": "杯形珊瑚科 Pocilloporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 400,
+   "globalCount": 4523,
+   "prior": 0.0884,
+   "worms": {
+    "status": "junior subjective synonym",
+    "aphiaId": 206958,
+    "validName": "Pocillopora grandis",
+    "rank": "Species"
+   }
+  },
+  "Acropora cerealis": {
+   "latin": "Acropora cerealis",
+   "nameCn": "黍形轴孔珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 767,
+   "globalCount": 2664,
+   "prior": 0.2879,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207016,
+    "validName": "Acropora cerealis",
+    "rank": "Species"
+   }
+  },
+  "Pocillopora meandrina": {
+   "latin": "Pocillopora meandrina",
+   "nameCn": "多曲杯形珊瑚",
+   "genus": "Pocillopora",
+   "family": "杯形珊瑚科 Pocilloporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 115,
+   "globalCount": 4819,
+   "prior": 0.0239,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 206964,
+    "validName": "Pocillopora meandrina",
+    "rank": "Species"
+   }
+  },
+  "Seriatopora hystrix": {
+   "latin": "Seriatopora hystrix",
+   "nameCn": "箭排孔珊瑚",
+   "genus": "Seriatopora",
+   "family": "杯形珊瑚科 Pocilloporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 382,
+   "globalCount": 2355,
+   "prior": 0.1622,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 206973,
+    "validName": "Seriatopora hystrix",
+    "rank": "Species"
+   }
+  },
+  "Porites lutea": {
+   "latin": "Porites lutea",
+   "nameCn": "澄黄滨珊瑚",
+   "genus": "Porites",
+   "family": "滨珊瑚科 Poritidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 277,
+   "globalCount": 3399,
+   "prior": 0.0815,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207246,
+    "validName": "Porites lutea",
+    "rank": "Species"
+   }
+  },
+  "Porites lobata": {
+   "latin": "Porites lobata",
+   "nameCn": "团块滨珊瑚",
+   "genus": "Porites",
+   "family": "滨珊瑚科 Poritidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 180,
+   "globalCount": 7118,
+   "prior": 0.0253,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207225,
+    "validName": "Porites lobata",
+    "rank": "Species"
+   }
+  },
+  "Porites australiensis": {
+   "latin": "Porites australiensis",
+   "nameCn": "澳洲微孔珊瑚",
+   "genus": "Porites",
+   "family": "滨珊瑚科 Poritidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 89,
+   "globalCount": 854,
+   "prior": 0.1042,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207249,
+    "validName": "Porites australiensis",
+    "rank": "Species"
+   }
+  },
+  "Porites cylindrica": {
+   "latin": "Porites cylindrica",
+   "nameCn": "柱形微孔珊瑚",
+   "genus": "Porites",
+   "family": "滨珊瑚科 Poritidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 922,
+   "globalCount": 3148,
+   "prior": 0.2929,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207229,
+    "validName": "Porites cylindrica",
+    "rank": "Species"
+   }
+  },
+  "Dipsastraea speciosa": {
+   "latin": "Dipsastraea speciosa",
+   "nameCn": "环菊珊瑚",
+   "genus": "Dipsastraea",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 191,
+   "globalCount": 1724,
+   "prior": 0.1108,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 758219,
+    "validName": "Dipsastraea speciosa",
+    "rank": "Species"
+   }
+  },
+  "Goniopora lobata": {
+   "latin": "Goniopora lobata",
+   "nameCn": "万花筒珊瑚",
+   "genus": "Goniopora",
+   "family": "滨珊瑚科 Poritidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 67,
+   "globalCount": 604,
+   "prior": 0.1109,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207208,
+    "validName": "Goniopora lobata",
+    "rank": "Species"
+   }
+  },
+  "Favites abdita": {
+   "latin": "Favites abdita",
+   "nameCn": "隐藏角菊珊瑚",
+   "genus": "Favites",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 349,
+   "globalCount": 2593,
+   "prior": 0.1346,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207449,
+    "validName": "Favites abdita",
+    "rank": "Species"
+   }
+  },
+  "Favites halicora": {
+   "latin": "Favites halicora",
+   "nameCn": "实心角菊珊瑚",
+   "genus": "Favites",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 177,
+   "globalCount": 1281,
+   "prior": 0.1382,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207447,
+    "validName": "Favites halicora",
+    "rank": "Species"
+   }
+  },
+  "Dipsastraea favus": {
+   "latin": "Dipsastraea favus",
+   "nameCn": "正菊珊瑚",
+   "genus": "Dipsastraea",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 253,
+   "globalCount": 2389,
+   "prior": 0.1059,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 718748,
+    "validName": "Dipsastraea favus",
+    "rank": "Species"
+   }
+  },
+  "Goniastrea retiformis": {
+   "latin": "Goniastrea retiformis",
+   "nameCn": "网状菊花珊瑚",
+   "genus": "Goniastrea",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 344,
+   "globalCount": 2259,
+   "prior": 0.1523,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207461,
+    "validName": "Goniastrea retiformis",
+    "rank": "Species"
+   }
+  },
+  "Favites pentagona": {
+   "latin": "Favites pentagona",
+   "nameCn": "五边角菊珊瑚",
+   "genus": "Favites",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 256,
+   "globalCount": 1915,
+   "prior": 0.1337,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207446,
+    "validName": "Favites pentagona",
+    "rank": "Species"
+   }
+  },
+  "Platygyra sinensis": {
+   "latin": "Platygyra sinensis",
+   "nameCn": "中国脑纹珊瑚",
+   "genus": "Platygyra",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 196,
+   "globalCount": 1352,
+   "prior": 0.145,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207486,
+    "validName": "Platygyra sinensis",
+    "rank": "Species"
+   }
+  },
+  "Platygyra daedalea": {
+   "latin": "Platygyra daedalea",
+   "nameCn": "大脑纹珊瑚",
+   "genus": "Platygyra",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 239,
+   "globalCount": 2778,
+   "prior": 0.086,
+   "worms": {
+    "status": "unreplaced junior homonym",
+    "aphiaId": 207489,
+    "validName": "Platygyra daedalea",
+    "rank": "Species"
+   }
+  },
+  "Hydnophora exesa": {
+   "latin": "Hydnophora exesa",
+   "nameCn": "大碓珊瑚",
+   "genus": "Hydnophora",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 372,
+   "globalCount": 2424,
+   "prior": 0.1535,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207403,
+    "validName": "Hydnophora exesa",
+    "rank": "Species"
+   }
+  },
+  "Goniastrea pectinata": {
+   "latin": "Goniastrea pectinata",
+   "nameCn": "翼形角星珊瑚",
+   "genus": "Goniastrea",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 419,
+   "globalCount": 2748,
+   "prior": 0.1525,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207464,
+    "validName": "Goniastrea pectinata",
+    "rank": "Species"
+   }
+  },
+  "Symphyllia recta": {
+   "latin": "Symphyllia recta",
+   "nameCn": "直纹合叶珊瑚",
+   "genus": "Symphyllia",
+   "family": "叶状珊瑚科 Lobophylliidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 133,
+   "globalCount": 947,
+   "prior": 0.1404,
+   "worms": {
+    "status": "junior subjective synonym",
+    "aphiaId": 207399,
+    "validName": "Lobophyllia recta",
+    "rank": "Species"
+   }
+  },
+  "Lobophyllia hemprichii": {
+   "latin": "Lobophyllia hemprichii",
+   "nameCn": "联合瓣叶珊瑚",
+   "genus": "Lobophyllia",
+   "family": "叶状珊瑚科 Lobophylliidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 259,
+   "globalCount": 1997,
+   "prior": 0.1297,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207392,
+    "validName": "Lobophyllia hemprichii",
+    "rank": "Species"
+   }
+  },
+  "Lobophyllia corymbosa": {
+   "latin": "Lobophyllia corymbosa",
+   "nameCn": "束形瓣叶珊瑚",
+   "genus": "Lobophyllia",
+   "family": "叶状珊瑚科 Lobophylliidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 113,
+   "globalCount": 1473,
+   "prior": 0.0767,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207391,
+    "validName": "Lobophyllia corymbosa",
+    "rank": "Species"
+   }
+  },
+  "Acanthastrea echinata": {
+   "latin": "Acanthastrea echinata",
+   "nameCn": "大棘星珊瑚",
+   "genus": "Acanthastrea",
+   "family": "叶状珊瑚科 Lobophylliidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 89,
+   "globalCount": 1182,
+   "prior": 0.0753,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207384,
+    "validName": "Acanthastrea echinata",
+    "rank": "Species"
+   }
+  },
+  "Hydnophora rigida": {
+   "latin": "Hydnophora rigida",
+   "nameCn": "细枝碓珊瑚",
+   "genus": "Hydnophora",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 215,
+   "globalCount": 1171,
+   "prior": 0.1836,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207406,
+    "validName": "Hydnophora rigida",
+    "rank": "Species"
+   }
+  },
+  "Galaxea fascicularis": {
+   "latin": "Galaxea fascicularis",
+   "nameCn": "丛生盔形珊瑚",
+   "genus": "Galaxea",
+   "family": "盔形珊瑚科 Euphylliidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 928,
+   "globalCount": 5669,
+   "prior": 0.1637,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207366,
+    "validName": "Galaxea fascicularis",
+    "rank": "Species"
+   }
+  },
+  "Euphyllia glabrescens": {
+   "latin": "Euphyllia glabrescens",
+   "nameCn": "束形真叶珊瑚",
+   "genus": "Euphyllia",
+   "family": "泡珊瑚科 Euphylliidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 335,
+   "globalCount": 1062,
+   "prior": 0.3154,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207617,
+    "validName": "Euphyllia glabrescens",
+    "rank": "Species"
+   }
+  },
+  "Euphyllia ancora": {
+   "latin": "Euphyllia ancora",
+   "nameCn": "肾形真叶珊瑚",
+   "genus": "Euphyllia",
+   "family": "泡珊瑚科 Euphylliidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 514,
+   "globalCount": 1164,
+   "prior": 0.4416,
+   "worms": {
+    "status": "superseded combination",
+    "aphiaId": 207614,
+    "validName": "Fimbriaphyllia ancora",
+    "rank": "Species"
+   }
+  },
+  "Turbinaria reniformis": {
+   "latin": "Turbinaria reniformis",
+   "nameCn": "肾形盘珊瑚",
+   "genus": "Turbinaria",
+   "family": "树珊瑚科 Dendrophylliidae",
+   "risk": "高",
+   "form": "板状 / 桌状",
+   "regionCount": 156,
+   "globalCount": 3135,
+   "prior": 0.0498,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207507,
+    "validName": "Turbinaria reniformis",
+    "rank": "Species"
+   }
+  },
+  "Galaxea astreata": {
+   "latin": "Galaxea astreata",
+   "nameCn": "星形棘杯珊瑚",
+   "genus": "Galaxea",
+   "family": "盔形珊瑚科 Euphylliidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 106,
+   "globalCount": 939,
+   "prior": 0.1129,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207368,
+    "validName": "Galaxea astreata",
+    "rank": "Species"
+   }
+  },
+  "Turbinaria peltata": {
+   "latin": "Turbinaria peltata",
+   "nameCn": "陀螺珊瑚",
+   "genus": "Turbinaria",
+   "family": "树珊瑚科 Dendrophylliidae",
+   "risk": "高",
+   "form": "板状 / 桌状",
+   "regionCount": 598,
+   "globalCount": 2153,
+   "prior": 0.2778,
+   "worms": {
+    "status": "superseded combination",
+    "aphiaId": 207512,
+    "validName": "Duncanopsammia peltata",
+    "rank": "Species"
+   }
+  },
+  "Tubastraea coccinea": {
+   "latin": "Tubastraea coccinea",
+   "nameCn": "短管星珊瑚",
+   "genus": "Tubastraea",
+   "family": "树珊瑚科 Dendrophylliidae",
+   "risk": "中",
+   "form": "分枝状",
+   "regionCount": 226,
+   "globalCount": 10456,
+   "prior": 0.0216,
+   "worms": {
+    "status": "taxon inquirendum",
+    "aphiaId": 1450910,
+    "validName": "Tubastraea coccinea",
+    "rank": "Species"
+   }
+  },
+  "Fungia fungites": {
+   "latin": "Fungia fungites",
+   "nameCn": "真蕈珊瑚",
+   "genus": "Fungia",
+   "family": "石芝珊瑚科 Fungiidae",
+   "risk": "中",
+   "form": "单体 / 游离型",
+   "regionCount": 649,
+   "globalCount": 3625,
+   "prior": 0.179,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207350,
+    "validName": "Fungia fungites",
+    "rank": "Species"
+   }
+  },
+  "Diploastrea heliopora": {
+   "latin": "Diploastrea heliopora",
+   "nameCn": "同双星珊瑚",
+   "genus": "Diploastrea",
+   "family": "圆星珊瑚科 Diploastreidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 644,
+   "globalCount": 2600,
+   "prior": 0.2477,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207417,
+    "validName": "Diploastrea heliopora",
+    "rank": "Species"
+   }
+  },
+  "Sarcophyton ehrenbergi": {
+   "latin": "Sarcophyton ehrenbergi",
+   "nameCn": "杯形肉质软珊瑚",
+   "genus": "Sarcophyton",
+   "family": "伞软珊瑚科 Alcyoniidae",
+   "risk": "中",
+   "form": "肉质软体",
+   "regionCount": 41,
+   "globalCount": 358,
+   "prior": 0.1145,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 209622,
+    "validName": "Sarcophyton ehrenbergi",
+    "rank": "Species"
+   }
+  },
+  "Sarcophyton glaucum": {
+   "latin": "Sarcophyton glaucum",
+   "nameCn": "蓝绿肉质软珊瑚",
+   "genus": "Sarcophyton",
+   "family": "伞软珊瑚科 Alcyoniidae",
+   "risk": "中",
+   "form": "肉质软体",
+   "regionCount": 122,
+   "globalCount": 559,
+   "prior": 0.2182,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 209621,
+    "validName": "Sarcophyton glaucum",
+    "rank": "Species"
+   }
+  },
+  "Turbinaria mesenterina": {
+   "latin": "Turbinaria mesenterina",
+   "nameCn": "膜形盘珊瑚",
+   "genus": "Turbinaria",
+   "family": "树珊瑚科 Dendrophylliidae",
+   "risk": "高",
+   "form": "板状 / 桌状",
+   "regionCount": 300,
+   "globalCount": 2743,
+   "prior": 0.1094,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207511,
+    "validName": "Turbinaria mesenterina",
+    "rank": "Species"
+   }
+  },
+  "Sinularia flexibilis": {
+   "latin": "Sinularia flexibilis",
+   "nameCn": "柔指形软珊瑚",
+   "genus": "Sinularia",
+   "family": "伞软珊瑚科 Alcyoniidae",
+   "risk": "中",
+   "form": "肉质软体",
+   "regionCount": 107,
+   "globalCount": 991,
+   "prior": 0.108,
+   "worms": {
+    "status": "superseded combination",
+    "aphiaId": 288521,
+    "validName": "Sclerophytum flexibile",
+    "rank": "Species"
+   }
+  },
+  "Sinularia polydactyla": {
+   "latin": "Sinularia polydactyla",
+   "nameCn": "多指形软珊瑚",
+   "genus": "Sinularia",
+   "family": "伞软珊瑚科 Alcyoniidae",
+   "risk": "中",
+   "form": "肉质软体",
+   "regionCount": 38,
+   "globalCount": 303,
+   "prior": 0.1254,
+   "worms": {
+    "status": "superseded combination",
+    "aphiaId": 209973,
+    "validName": "Sclerophytum polydactylum",
+    "rank": "Species"
+   }
+  },
+  "Cynarina lacrymalis": {
+   "latin": "Cynarina lacrymalis",
+   "nameCn": "圆冠珊瑚",
+   "genus": "Cynarina",
+   "family": "叶状珊瑚科 Lobophylliidae",
+   "risk": "高",
+   "form": "单体 / 游离型",
+   "regionCount": 154,
+   "globalCount": 632,
+   "prior": 0.2437,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 287961,
+    "validName": "Cynarina lacrymalis",
+    "rank": "Species"
+   }
+  },
+  "Montipora digitata": {
+   "latin": "Montipora digitata",
+   "nameCn": "指表孔珊瑚",
+   "genus": "Montipora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "叶片状 / 薄层状",
+   "regionCount": 374,
+   "globalCount": 1079,
+   "prior": 0.3466,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207185,
+    "validName": "Montipora digitata",
+    "rank": "Species"
+   }
+  },
+  "Melithaea ochracea": {
+   "latin": "Melithaea ochracea",
+   "nameCn": "红扇珊瑚",
+   "genus": "Melithaea",
+   "family": "网柳珊瑚科 Melithaeidae",
+   "risk": "中",
+   "form": "扇形 / 鞭状分枝",
+   "regionCount": 174,
+   "globalCount": 655,
+   "prior": 0.2656,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288139,
+    "validName": "Melithaea ochracea",
+    "rank": "Species"
+   }
+  },
+  "Lobophytum crassum": {
+   "latin": "Lobophytum crassum",
+   "nameCn": "隔板叶形软珊瑚",
+   "genus": "Lobophytum",
+   "family": "伞软珊瑚科 Alcyoniidae",
+   "risk": "中",
+   "form": "肉质软体",
+   "regionCount": 28,
+   "globalCount": 581,
+   "prior": 0.0482,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 209965,
+    "validName": "Lobophytum crassum",
+    "rank": "Species"
+   }
+  },
+  "Montipora capitata": {
+   "latin": "Montipora capitata",
+   "nameCn": "头状蔷薇珊瑚",
+   "genus": "Montipora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "叶片状 / 薄层状",
+   "regionCount": 5,
+   "globalCount": 546,
+   "prior": 0.0092,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 287697,
+    "validName": "Montipora capitata",
+    "rank": "Species"
+   }
+  },
+  "Millepora platyphylla": {
+   "latin": "Millepora platyphylla",
+   "nameCn": "板叶千孔珊瑚",
+   "genus": "Millepora",
+   "family": "千孔螅科 Milleporidae",
+   "risk": "高",
+   "form": "水螅型骨架",
+   "regionCount": null,
+   "globalCount": 1271,
+   "prior": null,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 210730,
+    "validName": "Millepora platyphylla",
+    "rank": "Species"
+   }
+  },
+  "Ctenactis echinata": {
+   "latin": "Ctenactis echinata",
+   "nameCn": "棘状梳蕈珊瑚",
+   "genus": "Ctenactis",
+   "family": "石芝珊瑚科 Fungiidae",
+   "risk": "中",
+   "form": "单体 / 游离型",
+   "regionCount": 221,
+   "globalCount": null,
+   "prior": null,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 216132,
+    "validName": "Ctenactis echinata",
+    "rank": "Species"
+   }
+  },
+  "Montipora aequituberculata": {
+   "latin": "Montipora aequituberculata",
+   "nameCn": "瘿叶表孔珊瑚",
+   "genus": "Montipora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "叶片状 / 薄层状",
+   "regionCount": 169,
+   "globalCount": 1741,
+   "prior": 0.0971,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207144,
+    "validName": "Montipora aequituberculata",
+    "rank": "Species"
+   }
+  },
+  "Goniopora stokesi": {
+   "latin": "Goniopora stokesi",
+   "nameCn": "斯氏角孔珊瑚",
+   "genus": "Goniopora",
+   "family": "滨珊瑚科 Poritidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 32,
+   "globalCount": 265,
+   "prior": 0.1208,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207219,
+    "validName": "Goniopora stokesi",
+    "rank": "Species"
+   }
+  },
+  "Echinopora lamellosa": {
+   "latin": "Echinopora lamellosa",
+   "nameCn": "片形棘孔珊瑚",
+   "genus": "Echinopora",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "叶片状 / 薄层状",
+   "regionCount": 457,
+   "globalCount": 2455,
+   "prior": 0.1862,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207421,
+    "validName": "Echinopora lamellosa",
+    "rank": "Species"
+   }
+  },
+  "Montipora foliosa": {
+   "latin": "Montipora foliosa",
+   "nameCn": "叶形表孔珊瑚",
+   "genus": "Montipora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "叶片状 / 薄层状",
+   "regionCount": 129,
+   "globalCount": 918,
+   "prior": 0.1405,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207182,
+    "validName": "Montipora foliosa",
+    "rank": "Species"
+   }
+  },
+  "Acanthastrea lordhowensis": {
+   "latin": "Acanthastrea lordhowensis",
+   "nameCn": "豪勋爵棘星珊瑚",
+   "genus": "Acanthastrea",
+   "family": "叶状珊瑚科 Lobophylliidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 1,
+   "globalCount": 427,
+   "prior": 0.0023,
+   "worms": {
+    "status": "superseded combination",
+    "aphiaId": 288880,
+    "validName": "Micromussa lordhowensis",
+    "rank": "Species"
+   }
+  },
+  "Physogyra lichtensteini": {
+   "latin": "Physogyra lichtensteini",
+   "nameCn": "泡纹珊瑚",
+   "genus": "Physogyra",
+   "family": "泡珊瑚科 Euphylliidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 329,
+   "globalCount": 971,
+   "prior": 0.3388,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207497,
+    "validName": "Physogyra lichtensteini",
+    "rank": "Species"
+   }
+  },
+  "Merulina ampliata": {
+   "latin": "Merulina ampliata",
+   "nameCn": "片形绳纹珊瑚",
+   "genus": "Merulina",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "叶片状 / 薄层状",
+   "regionCount": 314,
+   "globalCount": 1850,
+   "prior": 0.1697,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207407,
+    "validName": "Merulina ampliata",
+    "rank": "Species"
+   }
+  },
+  "Pavona decussata": {
+   "latin": "Pavona decussata",
+   "nameCn": "十字牡丹珊瑚",
+   "genus": "Pavona",
+   "family": "蔷薇珊瑚科 Agariciidae",
+   "risk": "高",
+   "form": "叶片状 / 薄层状",
+   "regionCount": 423,
+   "globalCount": 1590,
+   "prior": 0.266,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207320,
+    "validName": "Pavona decussata",
+    "rank": "Species"
+   }
+  },
+  "Catalaphyllia jardinei": {
+   "latin": "Catalaphyllia jardinei",
+   "nameCn": "双叶珊瑚",
+   "genus": "Catalaphyllia",
+   "family": "泡珊瑚科 Euphylliidae",
+   "risk": "高",
+   "form": "单体 / 游离型",
+   "regionCount": 80,
+   "globalCount": 307,
+   "prior": 0.2606,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207618,
+    "validName": "Catalaphyllia jardinei",
+    "rank": "Species"
+   }
+  },
+  "Fungia scutaria": {
+   "latin": "Fungia scutaria",
+   "nameCn": "石芝珊瑚",
+   "genus": "Fungia",
+   "family": "石芝珊瑚科 Fungiidae",
+   "risk": "中",
+   "form": "单体 / 游离型",
+   "regionCount": 238,
+   "globalCount": 2199,
+   "prior": 0.1082,
+   "worms": {
+    "status": "superseded combination",
+    "aphiaId": 207341,
+    "validName": "Lobactis scutaria",
+    "rank": "Species"
+   }
+  },
+  "Euphyllia divisa": {
+   "latin": "Euphyllia divisa",
+   "nameCn": "分叉真叶珊瑚",
+   "genus": "Euphyllia",
+   "family": "泡珊瑚科 Euphylliidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 68,
+   "globalCount": 317,
+   "prior": 0.2145,
+   "worms": {
+    "status": "superseded combination",
+    "aphiaId": 289215,
+    "validName": "Fimbriaphyllia divisa",
+    "rank": "Species"
+   }
+  },
+  "Pavona cactus": {
+   "latin": "Pavona cactus",
+   "nameCn": "绣球雀屏珊瑚",
+   "genus": "Pavona",
+   "family": "蔷薇珊瑚科 Agariciidae",
+   "risk": "高",
+   "form": "叶片状 / 薄层状",
+   "regionCount": 201,
+   "globalCount": 1181,
+   "prior": 0.1702,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207312,
+    "validName": "Pavona cactus",
+    "rank": "Species"
+   }
+  },
+  "Pachyseris speciosa": {
+   "latin": "Pachyseris speciosa",
+   "nameCn": "环形波纹珊瑚",
+   "genus": "Pachyseris",
+   "family": "蔷薇珊瑚科 Agariciidae",
+   "risk": "高",
+   "form": "叶片状 / 薄层状",
+   "regionCount": 338,
+   "globalCount": 2016,
+   "prior": 0.1677,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207293,
+    "validName": "Pachyseris speciosa",
+    "rank": "Species"
+   }
+  },
+  "Pavona varians": {
+   "latin": "Pavona varians",
+   "nameCn": "变形雀屏珊瑚",
+   "genus": "Pavona",
+   "family": "蔷薇珊瑚科 Agariciidae",
+   "risk": "高",
+   "form": "叶片状 / 薄层状",
+   "regionCount": 487,
+   "globalCount": 5825,
+   "prior": 0.0836,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207303,
+    "validName": "Pavona varians",
+    "rank": "Species"
+   }
+  },
+  "Millepora dichotoma": {
+   "latin": "Millepora dichotoma",
+   "nameCn": "二叉火珊瑚",
+   "genus": "Millepora",
+   "family": "千孔螅科 Milleporidae",
+   "risk": "高",
+   "form": "水螅型骨架",
+   "regionCount": 47,
+   "globalCount": 1313,
+   "prior": 0.0358,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 210733,
+    "validName": "Millepora dichotoma",
+    "rank": "Species"
+   }
+  },
+  "Psammocora digitata": {
+   "latin": "Psammocora digitata",
+   "nameCn": "指形沙珊瑚",
+   "genus": "Psammocora",
+   "family": "沙珊瑚科 Psammocoridae",
+   "risk": "高",
+   "form": "叶片状 / 薄层状",
+   "regionCount": 34,
+   "globalCount": 511,
+   "prior": 0.0665,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207260,
+    "validName": "Psammocora digitata",
+    "rank": "Species"
+   }
+  },
+  "Heliopora coerulea": {
+   "latin": "Heliopora coerulea",
+   "nameCn": "苍珊瑚",
+   "genus": "Heliopora",
+   "family": "苍珊瑚科 Helioporidae",
+   "risk": "中",
+   "form": "块状 / 团块状",
+   "regionCount": 315,
+   "globalCount": 1074,
+   "prior": 0.2933,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 210725,
+    "validName": "Heliopora coerulea",
+    "rank": "Species"
+   }
+  },
+  "Xenia umbellata": {
+   "latin": "Xenia umbellata",
+   "nameCn": "伞状软珊瑚",
+   "genus": "Xenia",
+   "family": "伞珊瑚科 Xeniidae",
+   "risk": "中",
+   "form": "肉质软体",
+   "regionCount": 2,
+   "globalCount": 134,
+   "prior": 0.0149,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 210023,
+    "validName": "Xenia umbellata",
+    "rank": "Species"
+   }
+  },
+  "Acanthastrea pachysepta": {
+   "latin": "Acanthastrea pachysepta",
+   "nameCn": "厚隔片棘星珊瑚",
+   "genus": "Acanthastrea",
+   "family": "叶状珊瑚科 Lobophylliidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 26,
+   "globalCount": 559,
+   "prior": 0.0465,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 888170,
+    "validName": "Acanthastrea pachysepta",
+    "rank": "Species"
+   }
+  },
+  "Trachyphyllia geoffroyi": {
+   "latin": "Trachyphyllia geoffroyi",
+   "nameCn": "粗叶珊瑚",
+   "genus": "Trachyphyllia",
+   "family": "叶状珊瑚科 Lobophylliidae",
+   "risk": "高",
+   "form": "单体 / 游离型",
+   "regionCount": 171,
+   "globalCount": 942,
+   "prior": 0.1815,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207495,
+    "validName": "Trachyphyllia geoffroyi",
+    "rank": "Species"
+   }
+  },
+  "Acropora gemmifera": {
+   "latin": "Acropora gemmifera",
+   "nameCn": "芽生鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 678,
+   "globalCount": 2260,
+   "prior": 0.3,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207097,
+    "validName": "Acropora gemmifera",
+    "rank": "Species"
+   }
+  },
+  "Acanthastrea rotundoflora": {
+   "latin": "Acanthastrea rotundoflora",
+   "nameCn": "圆花棘星珊瑚",
+   "genus": "Acanthastrea",
+   "family": "叶状珊瑚科 Lobophylliidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 16,
+   "globalCount": 72,
+   "prior": 0.2222,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 766904,
+    "validName": "Acanthastrea rotundoflora",
+    "rank": "Species"
+   }
+  },
+  "Gorgonia ventalina": {
+   "latin": "Gorgonia ventalina",
+   "nameCn": "海扇柳珊瑚",
+   "genus": "Gorgonia",
+   "family": "柳珊瑚科 Gorgoniidae",
+   "risk": "中",
+   "form": "扇形 / 鞭状分枝",
+   "regionCount": 5,
+   "globalCount": 9034,
+   "prior": 0.0006,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 290045,
+    "validName": "Gorgonia ventalina",
+    "rank": "Species"
+   }
+  },
+  "Acropora muricata": {
+   "latin": "Acropora muricata",
+   "nameCn": "美麗軸孔珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 1185,
+   "globalCount": 4207,
+   "prior": 0.2817,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207007,
+    "validName": "Acropora muricata",
+    "rank": "Species"
+   }
+  },
+  "Acropora palmata": {
+   "latin": "Acropora palmata",
+   "nameCn": "掌状鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 0,
+   "globalCount": 23348,
+   "prior": 0.0,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288227,
+    "validName": "Acropora palmata",
+    "rank": "Species"
+   }
+  },
+  "Acropora hemprichii": {
+   "latin": "Acropora hemprichii",
+   "nameCn": "亨氏鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 0,
+   "globalCount": 221,
+   "prior": 0.0,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288207,
+    "validName": "Acropora hemprichii",
+    "rank": "Species"
+   }
+  },
+  "Acropora abrotanoides": {
+   "latin": "Acropora abrotanoides",
+   "nameCn": "蒿状鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 382,
+   "globalCount": 2043,
+   "prior": 0.187,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207083,
+    "validName": "Acropora abrotanoides",
+    "rank": "Species"
+   }
+  },
+  "Acanthastrea brevis": {
+   "latin": "Acanthastrea brevis",
+   "nameCn": "短棘星珊瑚",
+   "genus": "Acanthastrea",
+   "family": "叶状珊瑚科 Lobophylliidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 4,
+   "globalCount": 59,
+   "prior": 0.0678,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 430639,
+    "validName": "Acanthastrea brevis",
+    "rank": "Species"
+   }
+  },
+  "Acropora prolifera": {
+   "latin": "Acropora prolifera",
+   "nameCn": "多育鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 0,
+   "globalCount": 6959,
+   "prior": 0.0,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288235,
+    "validName": "Acropora prolifera",
+    "rank": "Species"
+   }
+  },
+  "Acropora solitaryensis": {
+   "latin": "Acropora solitaryensis",
+   "nameCn": "單獨軸孔珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 735,
+   "globalCount": 1622,
+   "prior": 0.4531,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288248,
+    "validName": "Acropora solitaryensis",
+    "rank": "Species"
+   }
+  },
+  "Acropora spathulata": {
+   "latin": "Acropora spathulata",
+   "nameCn": "匙形鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 17,
+   "globalCount": 248,
+   "prior": 0.0685,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 430654,
+    "validName": "Acropora spathulata",
+    "rank": "Species"
+   }
+  },
+  "Acropora robusta": {
+   "latin": "Acropora robusta",
+   "nameCn": "粗壮鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 621,
+   "globalCount": 4079,
+   "prior": 0.1522,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207000,
+    "validName": "Acropora robusta",
+    "rank": "Species"
+   }
+  },
+  "Acropora clathrata": {
+   "latin": "Acropora clathrata",
+   "nameCn": "格纹鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 461,
+   "globalCount": 1170,
+   "prior": 0.394,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207075,
+    "validName": "Acropora clathrata",
+    "rank": "Species"
+   }
+  },
+  "Acropora pulchra": {
+   "latin": "Acropora pulchra",
+   "nameCn": "秀丽鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 309,
+   "globalCount": 1278,
+   "prior": 0.2418,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207015,
+    "validName": "Acropora pulchra",
+    "rank": "Species"
+   }
+  },
+  "Acropora globiceps": {
+   "latin": "Acropora globiceps",
+   "nameCn": "球头鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 39,
+   "globalCount": 277,
+   "prior": 0.1408,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 430645,
+    "validName": "Acropora globiceps",
+    "rank": "Species"
+   }
+  },
+  "Acropora cytherea": {
+   "latin": "Acropora cytherea",
+   "nameCn": "维纳斯鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 409,
+   "globalCount": 2501,
+   "prior": 0.1635,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207095,
+    "validName": "Acropora cytherea",
+    "rank": "Species"
+   }
+  },
+  "Acropora kenti": {
+   "latin": "Acropora kenti",
+   "nameCn": "肯特鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 665,
+   "globalCount": 2474,
+   "prior": 0.2688,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207111,
+    "validName": "Acropora kenti",
+    "rank": "Species"
+   }
+  },
+  "Acropora valenciennesi": {
+   "latin": "Acropora valenciennesi",
+   "nameCn": "瓦朗谢讷鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 369,
+   "globalCount": 768,
+   "prior": 0.4805,
+   "worms": {}
+  },
+  "Acropora polystoma": {
+   "latin": "Acropora polystoma",
+   "nameCn": "多口鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 124,
+   "globalCount": 392,
+   "prior": 0.3163,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207050,
+    "validName": "Acropora polystoma",
+    "rank": "Species"
+   }
+  },
+  "Acropora divaricata": {
+   "latin": "Acropora divaricata",
+   "nameCn": "叉开鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 509,
+   "globalCount": 2342,
+   "prior": 0.2173,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207106,
+    "validName": "Acropora divaricata",
+    "rank": "Species"
+   }
+  },
+  "Acropora loripes": {
+   "latin": "Acropora loripes",
+   "nameCn": "绳状鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 557,
+   "globalCount": 2103,
+   "prior": 0.2649,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207074,
+    "validName": "Acropora loripes",
+    "rank": "Species"
+   }
+  },
+  "Acropora bifaria": {
+   "latin": "Acropora bifaria",
+   "nameCn": "双列鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 0,
+   "globalCount": 0,
+   "prior": null,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 1696801,
+    "validName": "Acropora bifaria",
+    "rank": "Species"
+   }
+  },
+  "Acropora intermedia": {
+   "latin": "Acropora intermedia",
+   "nameCn": "中间鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 569,
+   "globalCount": 1368,
+   "prior": 0.4159,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207035,
+    "validName": "Acropora intermedia",
+    "rank": "Species"
+   }
+  },
+  "Acropora sarmentosa": {
+   "latin": "Acropora sarmentosa",
+   "nameCn": "匍匐鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 140,
+   "globalCount": null,
+   "prior": null,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288244,
+    "validName": "Acropora sarmentosa",
+    "rank": "Species"
+   }
+  },
+  "Acropora hoeksemai": {
+   "latin": "Acropora hoeksemai",
+   "nameCn": "霍克塞马鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 187,
+   "globalCount": 197,
+   "prior": 0.9492,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288208,
+    "validName": "Acropora hoeksemai",
+    "rank": "Species"
+   }
+  },
+  "Acropora echinata": {
+   "latin": "Acropora echinata",
+   "nameCn": "刺鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 238,
+   "globalCount": 553,
+   "prior": 0.4304,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207069,
+    "validName": "Acropora echinata",
+    "rank": "Species"
+   }
+  },
+  "Acropora longicyathus": {
+   "latin": "Acropora longicyathus",
+   "nameCn": "长杯鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 282,
+   "globalCount": 1160,
+   "prior": 0.2431,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207114,
+    "validName": "Acropora longicyathus",
+    "rank": "Species"
+   }
+  },
+  "Acropora caroliniana": {
+   "latin": "Acropora caroliniana",
+   "nameCn": "卡罗琳鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 171,
+   "globalCount": 329,
+   "prior": 0.5198,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288190,
+    "validName": "Acropora caroliniana",
+    "rank": "Species"
+   }
+  },
+  "Acropora yongei": {
+   "latin": "Acropora yongei",
+   "nameCn": "杨氏鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 412,
+   "globalCount": 1077,
+   "prior": 0.3825,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207032,
+    "validName": "Acropora yongei",
+    "rank": "Species"
+   }
+  },
+  "Acropora granulosa": {
+   "latin": "Acropora granulosa",
+   "nameCn": "颗粒鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 380,
+   "globalCount": 1053,
+   "prior": 0.3609,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207093,
+    "validName": "Acropora granulosa",
+    "rank": "Species"
+   }
+  },
+  "Acropora austera": {
+   "latin": "Acropora austera",
+   "nameCn": "严峻鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 603,
+   "globalCount": 1978,
+   "prior": 0.3049,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207052,
+    "validName": "Acropora austera",
+    "rank": "Species"
+   }
+  },
+  "Acropora eurystoma": {
+   "latin": "Acropora eurystoma",
+   "nameCn": "宽口鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 1,
+   "globalCount": 85,
+   "prior": 0.0118,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207108,
+    "validName": "Acropora eurystoma",
+    "rank": "Species"
+   }
+  },
+  "Acropora samoensis": {
+   "latin": "Acropora samoensis",
+   "nameCn": "三毛亞軸孔珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 389,
+   "globalCount": 1428,
+   "prior": 0.2724,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207055,
+    "validName": "Acropora samoensis",
+    "rank": "Species"
+   }
+  },
+  "Acropora latistella": {
+   "latin": "Acropora latistella",
+   "nameCn": "宽星鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 506,
+   "globalCount": 1946,
+   "prior": 0.26,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207039,
+    "validName": "Acropora latistella",
+    "rank": "Species"
+   }
+  },
+  "Acropora palmerae": {
+   "latin": "Acropora palmerae",
+   "nameCn": "帕尔默鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 36,
+   "globalCount": 250,
+   "prior": 0.144,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207049,
+    "validName": "Acropora palmerae",
+    "rank": "Species"
+   }
+  },
+  "Acropora anthocercis": {
+   "latin": "Acropora anthocercis",
+   "nameCn": "叉角軸孔珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 115,
+   "globalCount": 504,
+   "prior": 0.2282,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207024,
+    "validName": "Acropora anthocercis",
+    "rank": "Species"
+   }
+  },
+  "Acropora microphthalma": {
+   "latin": "Acropora microphthalma",
+   "nameCn": "小眼鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 562,
+   "globalCount": 1696,
+   "prior": 0.3314,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207046,
+    "validName": "Acropora microphthalma",
+    "rank": "Species"
+   }
+  },
+  "Acropora pharaonis": {
+   "latin": "Acropora pharaonis",
+   "nameCn": "法老鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 5,
+   "globalCount": 142,
+   "prior": 0.0352,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207059,
+    "validName": "Acropora pharaonis",
+    "rank": "Species"
+   }
+  },
+  "Acropora subglabra": {
+   "latin": "Acropora subglabra",
+   "nameCn": "近无毛鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 388,
+   "globalCount": 670,
+   "prior": 0.5791,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288250,
+    "validName": "Acropora subglabra",
+    "rank": "Species"
+   }
+  },
+  "Acropora horrida": {
+   "latin": "Acropora horrida",
+   "nameCn": "多刺鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 404,
+   "globalCount": 1025,
+   "prior": 0.3941,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207006,
+    "validName": "Acropora horrida",
+    "rank": "Species"
+   }
+  },
+  "Acropora desalwii": {
+   "latin": "Acropora desalwii",
+   "nameCn": "德萨尔维鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 33,
+   "globalCount": 38,
+   "prior": 0.8684,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288197,
+    "validName": "Acropora desalwii",
+    "rank": "Species"
+   }
+  },
+  "Acropora nana": {
+   "latin": "Acropora nana",
+   "nameCn": "矮小鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 176,
+   "globalCount": 667,
+   "prior": 0.2639,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207100,
+    "validName": "Acropora nana",
+    "rank": "Species"
+   }
+  },
+  "Acropora donei": {
+   "latin": "Acropora donei",
+   "nameCn": "多恩鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 314,
+   "globalCount": 724,
+   "prior": 0.4337,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288198,
+    "validName": "Acropora donei",
+    "rank": "Species"
+   }
+  },
+  "Acropora pichoni": {
+   "latin": "Acropora pichoni",
+   "nameCn": "皮雄鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 82,
+   "globalCount": 98,
+   "prior": 0.8367,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288232,
+    "validName": "Acropora pichoni",
+    "rank": "Species"
+   }
+  },
+  "Acropora verweyi": {
+   "latin": "Acropora verweyi",
+   "nameCn": "维尔韦鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 106,
+   "globalCount": 757,
+   "prior": 0.14,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288263,
+    "validName": "Acropora verweyi",
+    "rank": "Species"
+   }
+  },
+  "Acropora papillare": {
+   "latin": "Acropora papillare",
+   "nameCn": "乳头鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 59,
+   "globalCount": 145,
+   "prior": 0.4069,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 430650,
+    "validName": "Acropora papillare",
+    "rank": "Species"
+   }
+  },
+  "Acropora uogi": {
+   "latin": "Acropora uogi",
+   "nameCn": "乌奥吉鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 0,
+   "globalCount": 0,
+   "prior": null,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 1826771,
+    "validName": "Acropora uogi",
+    "rank": "Species"
+   }
+  },
+  "Acropora arabensis": {
+   "latin": "Acropora arabensis",
+   "nameCn": "阿拉伯鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 0,
+   "globalCount": 61,
+   "prior": 0.0,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288184,
+    "validName": "Acropora arabensis",
+    "rank": "Species"
+   }
+  },
+  "Acropora selago": {
+   "latin": "Acropora selago",
+   "nameCn": "卷柏鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 482,
+   "globalCount": 1352,
+   "prior": 0.3565,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207040,
+    "validName": "Acropora selago",
+    "rank": "Species"
+   }
+  },
+  "Acropora grandis": {
+   "latin": "Acropora grandis",
+   "nameCn": "大型鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 294,
+   "globalCount": 1061,
+   "prior": 0.2771,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207031,
+    "validName": "Acropora grandis",
+    "rank": "Species"
+   }
+  },
+  "Acropora squarrosa": {
+   "latin": "Acropora squarrosa",
+   "nameCn": "鳞片状鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 9,
+   "globalCount": 134,
+   "prior": 0.0672,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207053,
+    "validName": "Acropora squarrosa",
+    "rank": "Species"
+   }
+  },
+  "Acropora lokani": {
+   "latin": "Acropora lokani",
+   "nameCn": "洛坎鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 25,
+   "globalCount": 25,
+   "prior": 1.0,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288219,
+    "validName": "Acropora lokani",
+    "rank": "Species"
+   }
+  },
+  "Acropora elegans": {
+   "latin": "Acropora elegans",
+   "nameCn": "优雅鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 29,
+   "globalCount": 49,
+   "prior": 0.5918,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288200,
+    "validName": "Acropora elegans",
+    "rank": "Species"
+   }
+  },
+  "Acropora downingi": {
+   "latin": "Acropora downingi",
+   "nameCn": "唐宁鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 0,
+   "globalCount": 91,
+   "prior": 0.0,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288199,
+    "validName": "Acropora downingi",
+    "rank": "Species"
+   }
+  },
+  "Acropora jacquelineae": {
+   "latin": "Acropora jacquelineae",
+   "nameCn": "杰奎琳鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 86,
+   "globalCount": 91,
+   "prior": 0.9451,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288212,
+    "validName": "Acropora jacquelineae",
+    "rank": "Species"
+   }
+  },
+  "Acropora striata": {
+   "latin": "Acropora striata",
+   "nameCn": "条纹鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 127,
+   "globalCount": 359,
+   "prior": 0.3538,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207081,
+    "validName": "Acropora striata",
+    "rank": "Species"
+   }
+  },
+  "Acropora glauca": {
+   "latin": "Acropora glauca",
+   "nameCn": "灰绿鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 65,
+   "globalCount": 646,
+   "prior": 0.1006,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207017,
+    "validName": "Acropora glauca",
+    "rank": "Species"
+   }
+  },
+  "Acropora macrostoma": {
+   "latin": "Acropora macrostoma",
+   "nameCn": "大口鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 665,
+   "globalCount": 2474,
+   "prior": 0.2688,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207091,
+    "validName": "Acropora macrostoma",
+    "rank": "Species"
+   }
+  },
+  "Acropora abrolhosensis": {
+   "latin": "Acropora abrolhosensis",
+   "nameCn": "阿布罗柳斯鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 143,
+   "globalCount": 240,
+   "prior": 0.5958,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288182,
+    "validName": "Acropora abrolhosensis",
+    "rank": "Species"
+   }
+  },
+  "Acropora awi": {
+   "latin": "Acropora awi",
+   "nameCn": "阿维鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 59,
+   "globalCount": 74,
+   "prior": 0.7973,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288185,
+    "validName": "Acropora awi",
+    "rank": "Species"
+   }
+  },
+  "Acropora branchi": {
+   "latin": "Acropora branchi",
+   "nameCn": "布兰奇鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 0,
+   "globalCount": 16,
+   "prior": 0.0,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207102,
+    "validName": "Acropora branchi",
+    "rank": "Species"
+   }
+  },
+  "Acropora tenuissima": {
+   "latin": "Acropora tenuissima",
+   "nameCn": "极细鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 0,
+   "globalCount": 11,
+   "prior": 0.0,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 1671530,
+    "validName": "Acropora tenuissima",
+    "rank": "Species"
+   }
+  },
+  "Acropora spicifera": {
+   "latin": "Acropora spicifera",
+   "nameCn": "穗状鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 225,
+   "globalCount": 539,
+   "prior": 0.4174,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207087,
+    "validName": "Acropora spicifera",
+    "rank": "Species"
+   }
+  },
+  "Acropora kirstyae": {
+   "latin": "Acropora kirstyae",
+   "nameCn": "柯丝蒂鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 45,
+   "globalCount": 209,
+   "prior": 0.2153,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288215,
+    "validName": "Acropora kirstyae",
+    "rank": "Species"
+   }
+  },
+  "Acropora carduus": {
+   "latin": "Acropora carduus",
+   "nameCn": "蓟鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 214,
+   "globalCount": 570,
+   "prior": 0.3754,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288189,
+    "validName": "Acropora carduus",
+    "rank": "Species"
+   }
+  },
+  "Acropora indonesia": {
+   "latin": "Acropora indonesia",
+   "nameCn": "印尼鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 197,
+   "globalCount": 210,
+   "prior": 0.9381,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288210,
+    "validName": "Acropora indonesia",
+    "rank": "Species"
+   }
+  },
+  "Acropora elseyi": {
+   "latin": "Acropora elseyi",
+   "nameCn": "埃氏鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 358,
+   "globalCount": 1504,
+   "prior": 0.238,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207113,
+    "validName": "Acropora elseyi",
+    "rank": "Species"
+   }
+  },
+  "Acropora insignis": {
+   "latin": "Acropora insignis",
+   "nameCn": "显著鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 482,
+   "globalCount": 1352,
+   "prior": 0.3565,
+   "worms": {
+    "status": "junior subjective synonym",
+    "aphiaId": 288211,
+    "validName": "Acropora selago",
+    "rank": "Species"
+   }
+  },
+  "Acropora rudis": {
+   "latin": "Acropora rudis",
+   "nameCn": "粗糙鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 6,
+   "globalCount": 24,
+   "prior": 0.25,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288241,
+    "validName": "Acropora rudis",
+    "rank": "Species"
+   }
+  },
+  "Acropora nyinggulu": {
+   "latin": "Acropora nyinggulu",
+   "nameCn": "宁古鲁鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 0,
+   "globalCount": 0,
+   "prior": null,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 1826765,
+    "validName": "Acropora nyinggulu",
+    "rank": "Species"
+   }
+  },
+  "Acropora tumida": {
+   "latin": "Acropora tumida",
+   "nameCn": "肿胀鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 4,
+   "globalCount": 23,
+   "prior": 0.1739,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288260,
+    "validName": "Acropora tumida",
+    "rank": "Species"
+   }
+  },
+  "Acropora acuminata": {
+   "latin": "Acropora acuminata",
+   "nameCn": "渐尖鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 340,
+   "globalCount": 1027,
+   "prior": 0.3311,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207020,
+    "validName": "Acropora acuminata",
+    "rank": "Species"
+   }
+  },
+  "Acropora appressa": {
+   "latin": "Acropora appressa",
+   "nameCn": "紧贴鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 1185,
+   "globalCount": 4207,
+   "prior": 0.2817,
+   "worms": {
+    "status": "taxon inquirendum",
+    "aphiaId": 207066,
+    "validName": "Acropora appressa",
+    "rank": "Species"
+   }
+  },
+  "Acropora subulata": {
+   "latin": "Acropora subulata",
+   "nameCn": "钻形鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 295,
+   "globalCount": 862,
+   "prior": 0.3422,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 368478,
+    "validName": "Acropora subulata",
+    "rank": "Species"
+   }
+  },
+  "Acropora kosurini": {
+   "latin": "Acropora kosurini",
+   "nameCn": "科苏林鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 13,
+   "globalCount": 17,
+   "prior": 0.7647,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288216,
+    "validName": "Acropora kosurini",
+    "rank": "Species"
+   }
+  },
+  "Acropora multiacuta": {
+   "latin": "Acropora multiacuta",
+   "nameCn": "多尖鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 58,
+   "globalCount": 216,
+   "prior": 0.2685,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288225,
+    "validName": "Acropora multiacuta",
+    "rank": "Species"
+   }
+  },
+  "Acropora chesterfieldensis": {
+   "latin": "Acropora chesterfieldensis",
+   "nameCn": "切斯特菲尔德鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 2,
+   "globalCount": 142,
+   "prior": 0.0141,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288191,
+    "validName": "Acropora chesterfieldensis",
+    "rank": "Species"
+   }
+  },
+  "Acropora suharsonoi": {
+   "latin": "Acropora suharsonoi",
+   "nameCn": "苏哈索诺鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 10,
+   "globalCount": 10,
+   "prior": 1.0,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288251,
+    "validName": "Acropora suharsonoi",
+    "rank": "Species"
+   }
+  },
+  "Acropora tersa": {
+   "latin": "Acropora tersa",
+   "nameCn": "洁净鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 0,
+   "globalCount": 0,
+   "prior": null,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 1826768,
+    "validName": "Acropora tersa",
+    "rank": "Species"
+   }
+  },
+  "Acropora natalensis": {
+   "latin": "Acropora natalensis",
+   "nameCn": "纳塔尔鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 0,
+   "globalCount": 5,
+   "prior": 0.0,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207051,
+    "validName": "Acropora natalensis",
+    "rank": "Species"
+   }
+  },
+  "Acropora willisae": {
+   "latin": "Acropora willisae",
+   "nameCn": "威利斯鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 44,
+   "globalCount": 242,
+   "prior": 0.1818,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288266,
+    "validName": "Acropora willisae",
+    "rank": "Species"
+   }
+  },
+  "Acropora exquisita": {
+   "latin": "Acropora exquisita",
+   "nameCn": "精致鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 20,
+   "globalCount": 32,
+   "prior": 0.625,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288202,
+    "validName": "Acropora exquisita",
+    "rank": "Species"
+   }
+  },
+  "Acropora tortuosa": {
+   "latin": "Acropora tortuosa",
+   "nameCn": "扭曲鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 10,
+   "globalCount": 334,
+   "prior": 0.0299,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288259,
+    "validName": "Acropora tortuosa",
+    "rank": "Species"
+   }
+  },
+  "Acropora halmaherae": {
+   "latin": "Acropora halmaherae",
+   "nameCn": "哈马黑拉鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 23,
+   "globalCount": 27,
+   "prior": 0.8519,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288206,
+    "validName": "Acropora halmaherae",
+    "rank": "Species"
+   }
+  },
+  "Acropora lovelli": {
+   "latin": "Acropora lovelli",
+   "nameCn": "洛弗尔鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 16,
+   "globalCount": 256,
+   "prior": 0.0625,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 740834,
+    "validName": "Acropora lovelli",
+    "rank": "Species"
+   }
+  },
+  "Ctenactis crassa": {
+   "latin": "Ctenactis crassa",
+   "nameCn": "厚实梳石芝珊瑚",
+   "genus": "Ctenactis",
+   "family": "石芝珊瑚科 Fungiidae",
+   "risk": "中",
+   "form": "单体 / 游离型",
+   "regionCount": 76,
+   "globalCount": 529,
+   "prior": 0.1437,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288875,
+    "validName": "Ctenactis crassa",
+    "rank": "Species"
+   }
+  },
+  "Acropora kalindae": {
+   "latin": "Acropora kalindae",
+   "nameCn": "卡林达鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 0,
+   "globalCount": 0,
+   "prior": null,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 1826763,
+    "validName": "Acropora kalindae",
+    "rank": "Species"
+   }
+  },
+  "Acropora harriottae": {
+   "latin": "Acropora harriottae",
+   "nameCn": "哈里奥特鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 0,
+   "globalCount": 0,
+   "prior": null,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 1826762,
+    "validName": "Acropora harriottae",
+    "rank": "Species"
+   }
+  },
+  "Diploria labyrinthiformis": {
+   "latin": "Diploria labyrinthiformis",
+   "nameCn": "迷宫状Diploria",
+   "genus": "Diploria",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "中",
+   "form": "块状 / 团块状",
+   "regionCount": 3,
+   "globalCount": 21026,
+   "prior": 0.0001,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 289826,
+    "validName": "Diploria labyrinthiformis",
+    "rank": "Species"
+   }
+  },
+  "Acropora squamata": {
+   "latin": "Acropora squamata",
+   "nameCn": "鳞状鹿角珊瑚",
+   "genus": "Acropora",
+   "family": "鹿角珊瑚科 Acroporidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 1,
+   "globalCount": 3,
+   "prior": 0.3333,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 1263695,
+    "validName": "Acropora squamata",
+    "rank": "Species"
+   }
+  },
+  "Ctenactis albitentaculata": {
+   "latin": "Ctenactis albitentaculata",
+   "nameCn": "白触手梳石芝珊瑚",
+   "genus": "Ctenactis",
+   "family": "石芝珊瑚科 Fungiidae",
+   "risk": "中",
+   "form": "单体 / 游离型",
+   "regionCount": 103,
+   "globalCount": 363,
+   "prior": 0.2837,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288874,
+    "validName": "Ctenactis albitentaculata",
+    "rank": "Species"
+   }
+  },
+  "Dipsastraea pallida": {
+   "latin": "Dipsastraea pallida",
+   "nameCn": "苍白双星珊瑚",
+   "genus": "Dipsastraea",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 398,
+   "globalCount": 2793,
+   "prior": 0.1425,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 758233,
+    "validName": "Dipsastraea pallida",
+    "rank": "Species"
+   }
+  },
+  "Dipsastraea matthaii": {
+   "latin": "Dipsastraea matthaii",
+   "nameCn": "马泰双星珊瑚",
+   "genus": "Dipsastraea",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 94,
+   "globalCount": 1550,
+   "prior": 0.0606,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 758240,
+    "validName": "Dipsastraea matthaii",
+    "rank": "Species"
+   }
+  },
+  "Dipsastraea lizardensis": {
+   "latin": "Dipsastraea lizardensis",
+   "nameCn": "蜥蜴岛双星珊瑚",
+   "genus": "Dipsastraea",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 47,
+   "globalCount": 565,
+   "prior": 0.0832,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 758225,
+    "validName": "Dipsastraea lizardensis",
+    "rank": "Species"
+   }
+  },
+  "Dipsastraea laxa": {
+   "latin": "Dipsastraea laxa",
+   "nameCn": "疏松双星珊瑚",
+   "genus": "Dipsastraea",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 34,
+   "globalCount": 376,
+   "prior": 0.0904,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 758235,
+    "validName": "Dipsastraea laxa",
+    "rank": "Species"
+   }
+  },
+  "Dipsastraea truncata": {
+   "latin": "Dipsastraea truncata",
+   "nameCn": "截形双星珊瑚",
+   "genus": "Dipsastraea",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 15,
+   "globalCount": 78,
+   "prior": 0.1923,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 758228,
+    "validName": "Dipsastraea truncata",
+    "rank": "Species"
+   }
+  },
+  "Dipsastraea mirabilis": {
+   "latin": "Dipsastraea mirabilis",
+   "nameCn": "奇异双星珊瑚",
+   "genus": "Dipsastraea",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 0,
+   "globalCount": 6,
+   "prior": 0.0,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 1383063,
+    "validName": "Dipsastraea mirabilis",
+    "rank": "Species"
+   }
+  },
+  "Dipsastraea laddi": {
+   "latin": "Dipsastraea laddi",
+   "nameCn": "拉德双星珊瑚",
+   "genus": "Dipsastraea",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 0,
+   "globalCount": 35,
+   "prior": 0.0,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 762754,
+    "validName": "Dipsastraea laddi",
+    "rank": "Species"
+   }
+  },
+  "Dipsastraea lacuna": {
+   "latin": "Dipsastraea lacuna",
+   "nameCn": "腔隙双星珊瑚",
+   "genus": "Dipsastraea",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 0,
+   "globalCount": 9,
+   "prior": 0.0,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 758224,
+    "validName": "Dipsastraea lacuna",
+    "rank": "Species"
+   }
+  },
+  "Dipsastraea faviaformis": {
+   "latin": "Dipsastraea faviaformis",
+   "nameCn": "蜂巢状双星珊瑚",
+   "genus": "Dipsastraea",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 2,
+   "globalCount": 21,
+   "prior": 0.0952,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 888171,
+    "validName": "Dipsastraea faviaformis",
+    "rank": "Species"
+   }
+  },
+  "Echinopora horrida": {
+   "latin": "Echinopora horrida",
+   "nameCn": "多刺刺孔珊瑚",
+   "genus": "Echinopora",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "叶片状 / 薄层状",
+   "regionCount": 78,
+   "globalCount": 698,
+   "prior": 0.1117,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288342,
+    "validName": "Echinopora horrida",
+    "rank": "Species"
+   }
+  },
+  "Echinopora hirsutissima": {
+   "latin": "Echinopora hirsutissima",
+   "nameCn": "极毛刺孔珊瑚",
+   "genus": "Echinopora",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "叶片状 / 薄层状",
+   "regionCount": 21,
+   "globalCount": 438,
+   "prior": 0.0479,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207420,
+    "validName": "Echinopora hirsutissima",
+    "rank": "Species"
+   }
+  },
+  "Echinopora pacificus": {
+   "latin": "Echinopora pacificus",
+   "nameCn": "太平洋棘孔珊瑚",
+   "genus": "Echinopora",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "叶片状 / 薄层状",
+   "regionCount": 0,
+   "globalCount": 0,
+   "prior": null,
+   "worms": {
+    "status": "incorrect grammatical agreement of specific epithet",
+    "aphiaId": 288345,
+    "validName": "Echinopora pacifica",
+    "rank": "Species"
+   }
+  },
+  "Echinopora forskaliana": {
+   "latin": "Echinopora forskaliana",
+   "nameCn": "福斯卡尔刺孔珊瑚",
+   "genus": "Echinopora",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "叶片状 / 薄层状",
+   "regionCount": 1,
+   "globalCount": 102,
+   "prior": 0.0098,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288341,
+    "validName": "Echinopora forskaliana",
+    "rank": "Species"
+   }
+  },
+  "Echinopora mammiformis": {
+   "latin": "Echinopora mammiformis",
+   "nameCn": "乳突状刺孔珊瑚",
+   "genus": "Echinopora",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "叶片状 / 薄层状",
+   "regionCount": 65,
+   "globalCount": 305,
+   "prior": 0.2131,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288344,
+    "validName": "Echinopora mammiformis",
+    "rank": "Species"
+   }
+  },
+  "Echinopora fruticulosa": {
+   "latin": "Echinopora fruticulosa",
+   "nameCn": "小灌木刺孔珊瑚",
+   "genus": "Echinopora",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "叶片状 / 薄层状",
+   "regionCount": 0,
+   "globalCount": 30,
+   "prior": 0.0,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207422,
+    "validName": "Echinopora fruticulosa",
+    "rank": "Species"
+   }
+  },
+  "Echinopora gemmacea": {
+   "latin": "Echinopora gemmacea",
+   "nameCn": "芽棘孔珊瑚（寶石刺孔珊瑚）",
+   "genus": "Echinopora",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "叶片状 / 薄层状",
+   "regionCount": 141,
+   "globalCount": 1049,
+   "prior": 0.1344,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207418,
+    "validName": "Echinopora gemmacea",
+    "rank": "Species"
+   }
+  },
+  "Echinopora taylorae": {
+   "latin": "Echinopora taylorae",
+   "nameCn": "泰勒刺孔珊瑚",
+   "genus": "Echinopora",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "叶片状 / 薄层状",
+   "regionCount": 0,
+   "globalCount": 1,
+   "prior": 0.0,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288347,
+    "validName": "Echinopora taylorae",
+    "rank": "Species"
+   }
+  },
+  "Favites vasta": {
+   "latin": "Favites vasta",
+   "nameCn": "广阔蜂巢珊瑚",
+   "genus": "Favites",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 34,
+   "globalCount": 305,
+   "prior": 0.1115,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 430663,
+    "validName": "Favites vasta",
+    "rank": "Species"
+   }
+  },
+  "Euphyllia fimbriata": {
+   "latin": "Euphyllia fimbriata",
+   "nameCn": "流苏真叶珊瑚",
+   "genus": "Euphyllia",
+   "family": "泡珊瑚科 Euphylliidae",
+   "risk": "中",
+   "form": "分枝状",
+   "regionCount": 12,
+   "globalCount": 66,
+   "prior": 0.1818,
+   "worms": {
+    "status": "nomen dubium",
+    "aphiaId": 289216,
+    "validName": "Euphyllia fimbriata",
+    "rank": "Species"
+   }
+  },
+  "Favites valenciennesi": {
+   "latin": "Favites valenciennesi",
+   "nameCn": "瓦朗谢讷蜂巢珊瑚",
+   "genus": "Favites",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 0,
+   "globalCount": 0,
+   "prior": null,
+   "worms": {}
+  },
+  "Favites rotundata": {
+   "latin": "Favites rotundata",
+   "nameCn": "圆钝蜂巢珊瑚",
+   "genus": "Favites",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 74,
+   "globalCount": 527,
+   "prior": 0.1404,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207445,
+    "validName": "Favites rotundata",
+    "rank": "Species"
+   }
+  },
+  "Favites flexuosa": {
+   "latin": "Favites flexuosa",
+   "nameCn": "弯曲蜂巢珊瑚",
+   "genus": "Favites",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 111,
+   "globalCount": 1315,
+   "prior": 0.0844,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207444,
+    "validName": "Favites flexuosa",
+    "rank": "Species"
+   }
+  },
+  "Favites colemani": {
+   "latin": "Favites colemani",
+   "nameCn": "科尔曼蜂巢珊瑚",
+   "genus": "Favites",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 38,
+   "globalCount": 119,
+   "prior": 0.3193,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 763489,
+    "validName": "Favites colemani",
+    "rank": "Species"
+   }
+  },
+  "Favites stylifera": {
+   "latin": "Favites stylifera",
+   "nameCn": "具柱蜂巢珊瑚",
+   "genus": "Favites",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 16,
+   "globalCount": 61,
+   "prior": 0.2623,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288823,
+    "validName": "Favites stylifera",
+    "rank": "Species"
+   }
+  },
+  "Favites magnistellata": {
+   "latin": "Favites magnistellata",
+   "nameCn": "大星蜂巢珊瑚",
+   "genus": "Favites",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 110,
+   "globalCount": 516,
+   "prior": 0.2132,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 1289661,
+    "validName": "Favites magnistellata",
+    "rank": "Species"
+   }
+  },
+  "Galaxea horrescens": {
+   "latin": "Galaxea horrescens",
+   "nameCn": "粗糙盔形珊瑚",
+   "genus": "Galaxea",
+   "family": "盔形珊瑚科 Euphylliidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 76,
+   "globalCount": 321,
+   "prior": 0.2368,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 707460,
+    "validName": "Galaxea horrescens",
+    "rank": "Species"
+   }
+  },
+  "Favites complanata": {
+   "latin": "Favites complanata",
+   "nameCn": "扁平蜂巢珊瑚",
+   "genus": "Favites",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 43,
+   "globalCount": 877,
+   "prior": 0.049,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207455,
+    "validName": "Favites complanata",
+    "rank": "Species"
+   }
+  },
+  "Galaxea longisepta": {
+   "latin": "Galaxea longisepta",
+   "nameCn": "长隔片盔形珊瑚",
+   "genus": "Galaxea",
+   "family": "盔形珊瑚科 Euphylliidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 24,
+   "globalCount": 34,
+   "prior": 0.7059,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288116,
+    "validName": "Galaxea longisepta",
+    "rank": "Species"
+   }
+  },
+  "Galaxea cryptoramosa": {
+   "latin": "Galaxea cryptoramosa",
+   "nameCn": "隐枝盔形珊瑚",
+   "genus": "Galaxea",
+   "family": "盔形珊瑚科 Euphylliidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 3,
+   "globalCount": 10,
+   "prior": 0.3,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288115,
+    "validName": "Galaxea cryptoramosa",
+    "rank": "Species"
+   }
+  },
+  "Galaxea paucisepta": {
+   "latin": "Galaxea paucisepta",
+   "nameCn": "少隔片盔形珊瑚",
+   "genus": "Galaxea",
+   "family": "盔形珊瑚科 Euphylliidae",
+   "risk": "高",
+   "form": "分枝状",
+   "regionCount": 46,
+   "globalCount": 87,
+   "prior": 0.5287,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288117,
+    "validName": "Galaxea paucisepta",
+    "rank": "Species"
+   }
+  },
+  "Goniastrea thecata": {
+   "latin": "Goniastrea thecata",
+   "nameCn": "杯状菊花珊瑚",
+   "genus": "Goniastrea",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 0,
+   "globalCount": 34,
+   "prior": 0.0,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288029,
+    "validName": "Goniastrea thecata",
+    "rank": "Species"
+   }
+  },
+  "Goniastrea minuta": {
+   "latin": "Goniastrea minuta",
+   "nameCn": "微小菊花珊瑚",
+   "genus": "Goniastrea",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 18,
+   "globalCount": 62,
+   "prior": 0.2903,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288027,
+    "validName": "Goniastrea minuta",
+    "rank": "Species"
+   }
+  },
+  "Goniastrea stelligera": {
+   "latin": "Goniastrea stelligera",
+   "nameCn": "星状菊花珊瑚",
+   "genus": "Goniastrea",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 275,
+   "globalCount": 3650,
+   "prior": 0.0753,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 763067,
+    "validName": "Goniastrea stelligera",
+    "rank": "Species"
+   }
+  },
+  "Goniastrea edwardsi": {
+   "latin": "Goniastrea edwardsi",
+   "nameCn": "艾氏角星珊瑚",
+   "genus": "Goniastrea",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 177,
+   "globalCount": 1418,
+   "prior": 0.1248,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207466,
+    "validName": "Goniastrea edwardsi",
+    "rank": "Species"
+   }
+  },
+  "Goniastrea favulus": {
+   "latin": "Goniastrea favulus",
+   "nameCn": "小蜂巢菊花珊瑚",
+   "genus": "Goniastrea",
+   "family": "蜂巢珊瑚科 Merulinidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 29,
+   "globalCount": 739,
+   "prior": 0.0392,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288026,
+    "validName": "Goniastrea favulus",
+    "rank": "Species"
+   }
+  },
+  "Goniopora fruticosa": {
+   "latin": "Goniopora fruticosa",
+   "nameCn": "灌木状角孔珊瑚",
+   "genus": "Goniopora",
+   "family": "滨珊瑚科 Poritidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 56,
+   "globalCount": 252,
+   "prior": 0.2222,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288272,
+    "validName": "Goniopora fruticosa",
+    "rank": "Species"
+   }
+  },
+  "Goniopora pedunculata": {
+   "latin": "Goniopora pedunculata",
+   "nameCn": "具柄角孔珊瑚",
+   "genus": "Goniopora",
+   "family": "滨珊瑚科 Poritidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 70,
+   "globalCount": 578,
+   "prior": 0.1211,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 759975,
+    "validName": "Goniopora pedunculata",
+    "rank": "Species"
+   }
+  },
+  "Goniopora tenuidens": {
+   "latin": "Goniopora tenuidens",
+   "nameCn": "细齿角孔珊瑚",
+   "genus": "Goniopora",
+   "family": "滨珊瑚科 Poritidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 91,
+   "globalCount": 656,
+   "prior": 0.1387,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207211,
+    "validName": "Goniopora tenuidens",
+    "rank": "Species"
+   }
+  },
+  "Goniopora palmensis": {
+   "latin": "Goniopora palmensis",
+   "nameCn": "帕尔马角孔珊瑚",
+   "genus": "Goniopora",
+   "family": "滨珊瑚科 Poritidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 11,
+   "globalCount": 108,
+   "prior": 0.1019,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288274,
+    "validName": "Goniopora palmensis",
+    "rank": "Species"
+   }
+  },
+  "Goniopora djiboutiensis": {
+   "latin": "Goniopora djiboutiensis",
+   "nameCn": "吉布提角孔珊瑚",
+   "genus": "Goniopora",
+   "family": "滨珊瑚科 Poritidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 35,
+   "globalCount": 607,
+   "prior": 0.0577,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207210,
+    "validName": "Goniopora djiboutiensis",
+    "rank": "Species"
+   }
+  },
+  "Goniopora tenella": {
+   "latin": "Goniopora tenella",
+   "nameCn": "纤细角孔珊瑚",
+   "genus": "Goniopora",
+   "family": "滨珊瑚科 Poritidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 2,
+   "globalCount": 9,
+   "prior": 0.2222,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 207213,
+    "validName": "Goniopora tenella",
+    "rank": "Species"
+   }
+  },
+  "Goniopora pandoraensis": {
+   "latin": "Goniopora pandoraensis",
+   "nameCn": "潘多拉角孔珊瑚",
+   "genus": "Goniopora",
+   "family": "滨珊瑚科 Poritidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 15,
+   "globalCount": 152,
+   "prior": 0.0987,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288275,
+    "validName": "Goniopora pandoraensis",
+    "rank": "Species"
+   }
+  },
+  "Goniopora burgosi": {
+   "latin": "Goniopora burgosi",
+   "nameCn": "布尔戈斯角孔珊瑚",
+   "genus": "Goniopora",
+   "family": "滨珊瑚科 Poritidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 6,
+   "globalCount": 10,
+   "prior": 0.6,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288268,
+    "validName": "Goniopora burgosi",
+    "rank": "Species"
+   }
+  },
+  "Goniopora pendulus": {
+   "latin": "Goniopora pendulus",
+   "nameCn": "下垂角孔珊瑚",
+   "genus": "Goniopora",
+   "family": "滨珊瑚科 Poritidae",
+   "risk": "高",
+   "form": "块状 / 团块状",
+   "regionCount": 0,
+   "globalCount": 201,
+   "prior": 0.0,
+   "worms": {
+    "status": "accepted",
+    "aphiaId": 288277,
+    "validName": "Goniopora pendulus",
+    "rank": "Species"
+   }
+  }
+ }
+}

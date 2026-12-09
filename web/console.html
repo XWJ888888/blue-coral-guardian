@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>蓝珊 · 珊瑚礁智能管护工作台</title>
+<style>
+  :root{
+    --bg:#f4f7f8; --bg2:#eef3f5; --panel:#ffffff; --panel2:#fbfdfd;
+    --line:#e2e9ed; --line2:#eef3f5;
+    --ink:#0e1f2a; --ink2:#42586a; --ink3:#7c8e9c;
+    --brand:#0b6b78; --brand2:#1491a3; --brand3:#2fb7c6; --brand-soft:#e7f5f7;
+    --coral:#dd6a4e; --coral-soft:#fdefea;
+    --ok:#15855b; --ok-soft:#e6f7ee; --warn:#b1730d; --warn-soft:#fdf4e4;
+    --bad:#c23c2c; --bad-soft:#fdece9; --info:#2a6fb0; --info-soft:#eaf2fb;
+    --shadow:0 1px 2px rgba(14,31,42,.04),0 6px 20px rgba(14,31,42,.06);
+    --shadow-h:0 2px 4px rgba(14,31,42,.05),0 14px 34px rgba(14,31,42,.10);
+    --r:16px; --r-sm:10px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1116; --bg2:#0f171d; --panel:#131d24; --panel2:#111a21;
+      --line:#22303a; --line2:#1b262e;
+      --ink:#e9f0f4; --ink2:#a5b6c2; --ink3:#728593;
+      --brand:#3fb6c6; --brand2:#57c9d6; --brand3:#7bdbe6; --brand-soft:#0f2f38;
+      --coral:#ef8a6d; --coral-soft:#2b1c17;
+      --ok:#4cc38a; --ok-soft:#11291f; --warn:#e0a33a; --warn-soft:#2a2213;
+      --bad:#e57a6c; --bad-soft:#2c1a17; --info:#6fa9e2; --info-soft:#13212e;
+      --shadow:0 1px 2px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.35);
+      --shadow-h:0 2px 6px rgba(0,0,0,.5),0 18px 40px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{
+    background:
+      radial-gradient(1100px 420px at 12% -8%, color-mix(in srgb,var(--brand) 12%, transparent), transparent 65%),
+      radial-gradient(900px 380px at 92% -4%, color-mix(in srgb,var(--coral) 10%, transparent), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font:14px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  a{color:var(--brand);text-decoration:none}
+  button{font:inherit;cursor:pointer}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  ::selection{background:color-mix(in srgb,var(--brand) 26%,transparent)}
+
+  /* ---------- 顶栏 ---------- */
+  header{
+    position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;
+    padding:11px 22px;background:color-mix(in srgb,var(--panel) 86%,transparent);
+    border-bottom:1px solid var(--line);backdrop-filter:blur(14px) saturate(1.2);
+  }
+  .logo{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:.1px;font-size:14.5px}
+  .logo .mark{
+    width:29px;height:29px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:13.5px;
+    background:linear-gradient(140deg,var(--brand) 8%,var(--brand3) 92%);
+    box-shadow:0 6px 16px color-mix(in srgb,var(--brand) 38%,transparent),inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .logo small{font-weight:500;color:var(--ink3);font-size:11.5px;margin-left:4px;letter-spacing:.4px}
+  .spacer{flex:1}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+    border:1px solid var(--line);background:var(--panel2);font-size:11.5px;color:var(--ink2);
+    box-shadow:0 1px 1px rgba(14,31,42,.03);
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 18%,transparent)}
+  .dot.warn{background:var(--warn);box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 18%,transparent)}
+  .dot.bad{background:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 18%,transparent)}
+  .tab{display:flex;gap:4px;background:var(--bg2);padding:3px;border-radius:11px;border:1px solid var(--line)}
+  .tab button{border:0;background:transparent;padding:5px 13px;border-radius:8px;color:var(--ink2);font-size:12.5px;transition:.15s}
+  .tab button:hover{color:var(--ink)}
+  .tab a{display:inline-block;padding:5px 13px;border-radius:8px;color:var(--ink2);font-size:12.5px;transition:.15s}
+  .tab a:hover{color:var(--brand);background:var(--panel)}
+  .tab button.on{background:var(--panel);color:var(--brand);box-shadow:var(--shadow);font-weight:650}
+
+  /* ---------- 首屏 ---------- */
+  .hero{
+    position:relative;overflow:hidden;margin:16px 18px 0;border-radius:22px;color:#fff;
+    background:linear-gradient(118deg,#083f47 0%,#0b6b78 46%,#127f8f 78%,#17a0ae 100%);
+    box-shadow:0 18px 50px rgba(6,54,62,.28);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;opacity:.5;
+    background:
+      radial-gradient(520px 200px at 88% 0%, rgba(255,255,255,.22), transparent 62%),
+      radial-gradient(400px 220px at 8% 120%, rgba(0,0,0,.28), transparent 60%);
+  }
+  .hero::after{
+    content:"";position:absolute;left:-4%;right:-4%;bottom:-58px;height:120px;opacity:.5;
+    background:radial-gradient(60% 100% at 50% 0%, rgba(255,255,255,.24), transparent 70%),
+      repeating-linear-gradient(105deg, rgba(255,255,255,.10) 0 2px, transparent 2px 16px);
+    border-radius:50%;
+  }
+  .hero-in{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:22px;align-items:center;
+    padding:22px 26px 26px}
+  .hero h1{margin:0;font-size:clamp(20px,2.1vw,27px);letter-spacing:-.5px;font-weight:750;line-height:1.25}
+  .hero p{margin:6px 0 0;font-size:13px;color:rgba(255,255,255,.82);max-width:60ch}
+  .hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+  .hstat{
+    min-width:104px;padding:9px 14px;border-radius:13px;background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);
+  }
+  .hstat b{display:block;font-size:19px;font-weight:750;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+  .hstat span{font-size:11px;color:rgba(255,255,255,.75);letter-spacing:.3px}
+
+  /* ---------- 布局 ---------- */
+  .wrap{display:grid;grid-template-columns:280px minmax(0,1fr) 344px;gap:16px;padding:16px 18px 44px;
+    max-width:1720px;margin:0 auto;align-items:start}
+  @media (max-width:1320px){.wrap{grid-template-columns:250px minmax(0,1fr)} .col-right{grid-column:1/-1}}
+  @media (max-width:940px){.wrap{grid-template-columns:1fr} .col-left{order:2} .col-right{order:3}}
+  .col-left,.col-mid,.col-right{min-width:0}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+    transition:box-shadow .2s,border-color .2s,transform .2s;
+  }
+  .card:hover{box-shadow:var(--shadow-h)}
+  .card + .card{margin-top:14px}
+  .card-h{display:flex;align-items:center;gap:9px;padding:13px 16px;border-bottom:1px solid var(--line2)}
+  .card-h h3{margin:0;font-size:13.5px;font-weight:700;letter-spacing:.15px}
+  .card-h .tag{
+    font-size:10.5px;color:var(--brand);background:var(--brand-soft);padding:2px 8px;border-radius:999px;
+    font-weight:600;letter-spacing:.2px;
+  }
+  .card-b{padding:15px 16px}
+  .card-b.tight{padding:11px 13px}
+  .muted{color:var(--ink3)}
+  .small{font-size:12px}
+
+  /* ---------- 左栏 ---------- */
+  .seg{display:grid;gap:7px}
+  .seg button{
+    display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);
+    background:var(--panel);border-radius:var(--r-sm);padding:10px 12px;color:var(--ink2);
+    transition:.16s;
+  }
+  .seg button:hover{border-color:color-mix(in srgb,var(--brand) 40%,var(--line));transform:translateY(-1px)}
+  .seg button.on{
+    border-color:color-mix(in srgb,var(--brand) 55%,transparent);
+    background:linear-gradient(180deg,var(--brand-soft),color-mix(in srgb,var(--brand-soft) 40%,var(--panel)));
+    color:var(--ink);font-weight:650;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 12%,transparent);
+  }
+  .seg .ico{width:24px;height:24px;border-radius:7px;background:var(--brand-soft);display:grid;place-items:center;
+    color:var(--brand);font-size:12px;flex:none}
+  .seg small{display:block;color:var(--ink3);font-weight:400;font-size:11.5px;margin-top:1px}
+
+  .site-list{max-height:352px;overflow:auto;padding-right:2px}
+  .site{display:grid;grid-template-columns:1fr auto;gap:3px 8px;padding:9px 10px;border-radius:var(--r-sm);cursor:pointer;
+    transition:.14s;border:1px solid transparent}
+  .site:hover{background:var(--bg2)}
+  .site.on{background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand) 30%,transparent)}
+  .site b{font-weight:650;font-size:12.5px}
+  .site .meta{grid-column:1/-1;font-size:11px;color:var(--ink3);display:flex;gap:8px;flex-wrap:wrap}
+  .heat{width:8px;height:8px;border-radius:50%;align-self:center;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 14%,transparent)}
+
+  /* ---------- 上传 ---------- */
+  .drop{
+    border:1.5px dashed color-mix(in srgb,var(--brand) 26%,var(--line));border-radius:14px;padding:24px;
+    text-align:center;position:relative;background:
+      linear-gradient(180deg,color-mix(in srgb,var(--brand-soft) 55%,transparent),transparent 70%),var(--panel2);
+    transition:.18s;
+  }
+  .drop:hover{border-color:var(--brand);transform:translateY(-1px)}
+  .drop.hi{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 12%,transparent)}
+  .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .drop .big{font-size:15px;font-weight:700;margin:7px 0 2px}
+  .thumbs{display:flex;gap:9px;flex-wrap:wrap;margin-top:11px}
+  .thumb{width:78px;height:78px;border-radius:11px;object-fit:cover;border:1px solid var(--line);
+    box-shadow:0 4px 12px rgba(14,31,42,.10)}
+  .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;margin-top:13px}
+  label.f{display:grid;gap:5px;font-size:11.5px;color:var(--ink3);font-weight:500}
+  input[type=text],input[type=number],select,textarea{
+    width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);
+    color:var(--ink);font:inherit;font-size:13px;transition:.15s}
+  input:focus,select:focus,textarea:focus{
+    outline:0;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 14%,transparent)}
+  textarea{min-height:66px;resize:vertical;font-family:var(--mono);font-size:12px}
+  .btn{
+    border:1px solid transparent;color:#fff;border-radius:10px;padding:9px 16px;font-weight:650;font-size:13px;
+    background:linear-gradient(180deg,var(--brand2),var(--brand));
+    box-shadow:0 6px 16px color-mix(in srgb,var(--brand) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.22);
+    transition:.16s;
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px color-mix(in srgb,var(--brand) 34%,transparent)}
+  .btn:active{transform:translateY(0)}
+  .btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+  .btn.ghost{background:transparent;color:var(--brand);border-color:color-mix(in srgb,var(--brand) 38%,transparent);box-shadow:none}
+  .btn.ghost:hover{background:var(--brand-soft)}
+  .btn.sm{padding:6px 11px;font-size:12px;border-radius:8px}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+  /* ---------- 结果 ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:11px}
+  .kpi{
+    position:relative;border:1px solid var(--line);border-radius:13px;padding:12px 13px 11px;
+    background:linear-gradient(180deg,var(--panel2),var(--panel));overflow:hidden;
+  }
+  .kpi::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;
+    background:linear-gradient(180deg,var(--brand3),var(--brand))}
+  .kpi .k{font-size:11px;color:var(--ink3);display:flex;align-items:center;gap:5px;padding-left:6px}
+  .kpi .v{font-size:23px;font-weight:750;letter-spacing:-.6px;margin-top:3px;padding-left:6px;font-variant-numeric:tabular-nums}
+  .kpi .s{font-size:11px;color:var(--ink3);padding-left:6px}
+  .badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:650}
+  .badge.ok{background:var(--ok-soft);color:var(--ok)} .badge.warn{background:var(--warn-soft);color:var(--warn)}
+  .badge.bad{background:var(--bad-soft);color:var(--bad)} .badge.info{background:var(--info-soft);color:var(--info)}
+  .badge.mute{background:var(--bg2);color:var(--ink2);border:1px solid var(--line)}
+
+  /* 种级结论（单一答案） */
+  .species-hero{
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;
+    border:1px solid color-mix(in srgb,var(--brand) 22%,var(--line));border-radius:15px;padding:15px 17px;
+    background:linear-gradient(120deg,var(--brand-soft) 0%,color-mix(in srgb,var(--brand-soft) 20%,var(--panel)) 55%,var(--panel) 100%);
+  }
+  .species-hero .cn{font-size:25px;font-weight:800;letter-spacing:-.7px;line-height:1.2}
+  .species-hero .lat{font-style:italic;color:var(--ink2);font-size:13.5px;margin-top:1px}
+  .species-hero .sub{font-size:11.5px;color:var(--ink3);margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+  .ring{--p:0;width:82px;height:82px;border-radius:50%;display:grid;place-items:center;position:relative;flex:none;
+    background:conic-gradient(var(--brand) calc(var(--p)*1%), var(--line) 0);
+    box-shadow:0 6px 18px color-mix(in srgb,var(--brand) 18%,transparent)}
+  .ring::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--panel);
+    box-shadow:inset 0 1px 3px rgba(14,31,42,.08)}
+  .ring b{position:relative;z-index:1;font-size:16px;font-weight:750;font-variant-numeric:tabular-nums}
+  .ring span{position:relative;z-index:1;display:block;font-size:9.5px;color:var(--ink3);text-align:center;letter-spacing:.4px}
+  .sp-alts{display:grid;gap:6px;margin-top:2px}
+  .sp-alt{display:grid;grid-template-columns:20px minmax(0,1fr) 96px 46px;gap:9px;align-items:center;
+    padding:7px 9px;border-radius:9px;font-size:12.5px;transition:.15s}
+  .sp-alt:hover{background:var(--bg2)}
+  .sp-alt .rk{font-family:var(--mono);font-size:11px;color:var(--ink3);text-align:center}
+  .sp-alt .nm b{font-weight:650}
+  .sp-alt .nm i{font-style:italic;color:var(--ink3);font-size:11.5px;margin-left:5px}
+  .sp-alt .pc{font-family:var(--mono);text-align:right;color:var(--ink2);font-variant-numeric:tabular-nums}
+
+  .bars{display:grid;gap:8px;margin-top:4px}
+  .bar{display:grid;grid-template-columns:86px 1fr 56px;gap:9px;align-items:center;font-size:12px}
+  .track{height:8px;border-radius:99px;background:var(--bg2);overflow:hidden;border:1px solid var(--line2);
+    box-shadow:inset 0 1px 2px rgba(14,31,42,.05)}
+  .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand3));
+    transition:width .5s cubic-bezier(.2,.8,.2,1)}
+  .fill.o{background:linear-gradient(90deg,#d9962c,#eab75f)}
+  .fill.r{background:linear-gradient(90deg,#c0392b,#e2685a)}
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line2);vertical-align:top}
+  th{font-size:10.5px;color:var(--ink3);font-weight:650;white-space:nowrap;letter-spacing:.4px;text-transform:uppercase}
+  tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:var(--bg2)}
+
+  .tabs{display:flex;gap:5px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:6px 12px;background:var(--panel2);
+    border-radius:var(--r) var(--r) 0 0}
+  .tabs button{border:0;background:transparent;padding:7px 12px;color:var(--ink3);font-size:12.5px;border-radius:8px;
+    transition:.15s}
+  .tabs button:hover{color:var(--ink);background:var(--bg2)}
+  .tabs button.on{color:var(--brand);background:var(--brand-soft);font-weight:700}
+  .pane{display:none;padding:15px 16px} .pane.on{display:block}
+
+
+  /* ---------- 结论带 ---------- */
+  .verdict{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-bottom:13px}
+  @media (max-width:900px){.verdict{grid-template-columns:1fr}}
+  .verdict-main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:15px;align-items:center;
+    border:1px solid color-mix(in srgb,var(--brand) 22%,var(--line));border-radius:15px;padding:15px 17px;
+    background:linear-gradient(120deg,var(--brand-soft) 0%,color-mix(in srgb,var(--brand-soft) 18%,var(--panel)) 58%,var(--panel) 100%);
+    box-shadow:0 8px 24px rgba(14,31,42,.06)}
+  .verdict-main .cn{font-size:26px;font-weight:800;letter-spacing:-.8px;line-height:1.18}
+  .verdict-main .lat{font-style:italic;color:var(--ink2);font-size:13.5px;margin-top:2px}
+  .verdict-side{border:1px solid var(--line);border-radius:15px;padding:14px 16px;background:var(--panel2)}
+  .vs-title{font-size:11px;color:var(--ink3);letter-spacing:.6px;text-transform:uppercase;margin-bottom:9px;font-weight:650}
+  .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}
+  .vs-grid div{display:grid;gap:1px}
+  .vs-grid span{font-size:11px;color:var(--ink3)}
+  .vs-grid b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+  .txt-bad{color:var(--bad)} .txt-warn{color:var(--warn)} .txt-ok{color:var(--ok)}
+
+
+  .vsum{margin-top:12px;font-size:12.5px;line-height:1.75;color:var(--ink2);
+    border-left:3px solid var(--brand);padding:8px 12px;border-radius:0 10px 10px 0;
+    background:linear-gradient(90deg,var(--brand-soft),transparent)}
+
+  /* ---------- 轨迹 ---------- */
+  .trace{display:grid;gap:0}
+  .step{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:9px 0;position:relative}
+  .step:not(:last-child)::before{content:"";position:absolute;left:10px;top:29px;bottom:-3px;width:1.5px;
+    background:linear-gradient(180deg,var(--line),transparent)}
+  .step .n{width:21px;height:21px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;
+    font-size:10px;color:var(--ink3);background:var(--panel);font-weight:650}
+  .step.ok .n{border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}
+  .step.fail .n{border-color:var(--bad);color:var(--bad);background:var(--bad-soft)}
+  .step .t{font-size:12.5px;font-weight:650;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+  .step .o{font-size:11.5px;color:var(--ink2);margin-top:2px;word-break:break-word}
+  .step .thought{font-size:11.5px;color:var(--ink3);margin-top:3px;font-style:italic;
+    border-left:2px solid var(--line);padding-left:8px}
+  .ms{font-family:var(--mono);font-size:10.5px;color:var(--ink3);background:var(--bg2);padding:1px 6px;border-radius:5px}
+
+  .list{display:grid;gap:9px}
+  .item{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--panel);transition:.15s}
+  .item:hover{border-color:color-mix(in srgb,var(--brand) 26%,var(--line));box-shadow:0 4px 14px rgba(14,31,42,.05)}
+  .item .h{display:flex;gap:8px;align-items:center;justify-content:space-between}
+  .item .b{font-size:12px;color:var(--ink2);margin-top:4px}
+
+  .empty{padding:28px 14px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.7}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:780px){.grid2{grid-template-columns:1fr}}
+  .hr{height:1px;background:var(--line2);margin:14px 0}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);
+    color:var(--ink2);white-space:nowrap}
+  .scroll{max-height:430px;overflow:auto}
+  .disclaimer{font-size:11px;color:var(--ink3);padding:8px 22px 30px;max-width:1720px;margin:0 auto;line-height:1.75}
+  .skel{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--bg2),var(--line),var(--bg2));
+    background-size:200% 100%;animation:sk 1.3s infinite ease-in-out}
+  @keyframes sk{0%{background-position:0 0}100%{background-position:-200% 0}}
+  .toast{position:fixed;right:18px;bottom:18px;z-index:50;display:grid;gap:8px}
+  .toast div{background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:11px;font-size:12.5px;
+    box-shadow:var(--shadow-h);animation:in .22s ease-out}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  .site-list::-webkit-scrollbar,.scroll::-webkit-scrollbar{width:8px}
+  .site-list::-webkit-scrollbar-thumb,.scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+  .site-list::-webkit-scrollbar-thumb:hover,.scroll::-webkit-scrollbar-thumb:hover{background:var(--ink3)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span class="mark">珊</span>蓝珊 · 珊瑚礁智能管护工作台<small>Agent v1.0</small></div>
+  <div class="spacer"></div>
+  <span class="pill" id="pillModel"><span class="dot" id="dotModel"></span><span id="txtModel">模型检测中…</span></span>
+  <span class="pill" id="pillSites"><span class="dot" id="dotSites"></span><span id="txtSites">点位数据…</span></span>
+  <span class="pill"><span class="dot"></span><span id="txtMem">记忆池 —</span></span>
+  <nav class="tab">
+    <button class="on" data-view="work">管护工作台</button>
+    <a href="/index.html" data-view="app">APP 识别页</a>
+    <a href="/demo.html" data-view="about">成果与架构</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>珊瑚礁智能管护工作台</h1>
+      <p>水下影像 / 传感器时序 → 种级识别 → 国标研判 → 气候韧性与投放优先级，一条链路跑完并可下载中英文保育报告。</p>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><b id="hSpec">—</b><span>已建档物种</span></div>
+      <div class="hstat"><b id="hSites">—</b><span>监测点位</span></div>
+      <div class="hstat"><b id="hTools">—</b><span>Agent 工具</span></div>
+      <div class="hstat"><b id="hRuns">—</b><span>累计研判</span></div>
+    </div>
+  </div>
+</section>
+
+
+<div class="wrap" id="main">
+  <!-- ================= 左栏 ================= -->
+  <div class="col-left">
+    <div class="card">
+      <div class="card-h"><h3>接入通道</h3><span class="tag">① 感知</span></div>
+      <div class="card-b">
+        <div class="seg" id="channels">
+          <button class="on" data-ch="upload"><span class="ico">↥</span><span>APP 手动上传<small>沿用原有拍照/选图链路</small></span></button>
+          <button data-ch="camera"><span class="ico">◉</span><span>摄像头定时抓拍<small>后台轮询硬件目录</small></span></button>
+          <button data-ch="sensor"><span class="ico">≈</span><span>传感器时序<small>海温 / DHW / 盐度 / pH</small></span></button>
+        </div>
+        <div class="hr"></div>
+        <div class="small muted" style="margin-bottom:6px">监测点位（点击填入坐标）</div>
+        <div class="row" style="margin-bottom:6px">
+          <select id="regionFilter" style="flex:1">
+            <option value="">全部区域</option>
+            <option>南海</option><option>珊瑚金三角</option><option>其他印太</option>
+          </select>
+        </div>
+        <div class="site-list" id="siteList"><div class="empty">加载点位…</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>告警 / 复核</h3><span class="tag">⑧</span></div>
+      <div class="card-b tight">
+        <div class="row" style="justify-content:space-between">
+          <span class="small muted">未闭环告警</span><b id="alertCount" class="mono">0</b>
+        </div>
+        <div class="list" id="alertList" style="margin-top:8px"><div class="empty small">暂无告警</div></div>
+        <div class="hr"></div>
+        <div class="row" style="justify-content:space-between">
+          <span class="small muted">待复核工单</span><b id="reviewCount" class="mono">0</b>
+        </div>
+        <div class="list" id="reviewList" style="margin-top:8px"><div class="empty small">暂无工单</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 中栏 ================= -->
+  <div class="col-mid">
+
+    <div class="card" id="capCard">
+      <div class="card-h"><h3>能力与实测指标</h3><span class="tag">实测口径</span>
+        <div class="spacer"></div><span class="small muted" id="capMeta"></span></div>
+      <div class="card-b">
+        <div class="kpis" id="capKpis">
+          <div class="kpi"><div class="k">白化判别（测试集）</div><div class="v" id="mBleach">—</div><div class="s" id="mBleachSub">加载中</div></div>
+          <div class="kpi"><div class="k">种级识别 top-1</div><div class="v" id="mSpec">—</div><div class="s" id="mSpecSub">加载中</div></div>
+          <div class="kpi"><div class="k">点位覆盖</div><div class="v" id="mSites">—</div><div class="s" id="mSitesSub">加载中</div></div>
+          <div class="kpi"><div class="k">可用工具</div><div class="v" id="mTools">—</div><div class="s">Agent 注册表</div></div>
+        </div>
+        <div class="chips" id="capChips" style="margin-top:10px"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>提交一次研判</h3><span class="tag" id="chTag">图像 + 点位</span>
+        <div class="spacer"></div>
+        <button class="btn ghost sm" id="btnSample">用示例图</button>
+      </div>
+      <div class="card-b">
+        <div class="drop" id="drop">
+          <input type="file" id="file" accept="image/*,video/*"/>
+          <div class="muted small">拖拽照片 / 视频到这里，或点击选择</div>
+          <div class="big">上传水下影像</div>
+          <div class="muted small">支持 JPG / PNG；视频将自动抽帧并挑最清晰一帧</div>
+        </div>
+        <div class="thumbs" id="thumbs"></div>
+
+        <div class="form">
+          <label class="f">纬度 lat<input type="number" id="lat" step="0.001" placeholder="16.834"/></label>
+          <label class="f">经度 lon<input type="number" id="lon" step="0.001" placeholder="112.338"/></label>
+          <label class="f">评估年份<input type="number" id="year" step="1" placeholder="2025"/></label>
+          <label class="f">点位编号<input type="text" id="pointId" placeholder="unbound"/></label>
+        </div>
+        <div class="form" id="sensorWrap" style="display:none">
+          <label class="f" style="grid-column:1/-1">传感器时序（JSON 数组：ts/sst/dhw/salinity/ph）
+            <textarea id="sensorJson" placeholder='[{"ts":"2026-06-01 08:00","sst":30.2,"dhw":3.1,"salinity":34.2,"ph":8.1}]'></textarea>
+          </label>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn" id="btnRun">开始 Agent 研判</button>
+          <button class="btn ghost" id="btnClear">清空</button>
+          <span class="small muted" id="runHint">首次运行会加载模型，约 10–20 s</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="resultCard">
+      <div class="card-h"><h3>研判结果</h3><span class="tag" id="resultTag">等待提交</span>
+        <div class="spacer"></div>
+        <span class="small muted" id="resultMs"></span>
+      </div>
+      <div id="resultBody"><div class="empty">还没有结果。上传一张照片，或点「用示例图」快速体验完整链路。</div></div>
+    </div>
+  </div>
+
+  <!-- ================= 右栏 ================= -->
+  <div class="col-right">
+    <div class="card">
+      <div class="card-h"><h3>Agent 执行轨迹</h3><span class="tag">②③</span></div>
+      <div class="card-b" id="traceBody"><div class="empty small">提交后显示每个子任务的想法 / 工具 / 观察</div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>自反思校验</h3><span class="tag">⑩</span></div>
+      <div class="card-b" id="reflectBody"><div class="empty small">暂无</div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>投放优先级清单</h3><span class="tag">⑦</span></div>
+      <div class="card-b tight">
+        <div class="row" style="margin-bottom:8px">
+          <select id="rankRegion" style="flex:1">
+            <option value="">全部区域</option><option>南海</option><option>珊瑚金三角</option>
+          </select>
+          <button class="btn ghost sm" id="btnRank">刷新</button>
+        </div>
+        <div id="rankList" class="list scroll"><div class="empty small">点刷新按当前年份排序</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="disclaimer" id="disclaimer">
+  AI 识别用于辅助判读，不替代人工潜水核查；GB/T 45025-2024 规定的站位布设、多时相复测、病害与补充量调查仍须人工执行。
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = v => (v == null || isNaN(v)) ? "—" : (v*100).toFixed(1) + "%";
+const num = (v, d=1) => (v == null || isNaN(v)) ? "—" : (+v).toFixed(d);
+const toast = (m) => { const t = document.createElement("div"); t.textContent = m; $("#toast").appendChild(t);
+  setTimeout(()=>t.remove(), 3200); };
+
+const state = { file:null, kind:"image", sites:[], caps:null, last:null, channel:"upload" };
+
+/* ---------------- 初始化 ---------------- */
+async function boot(){
+  try{
+    const h = await fetch("/health").then(r=>r.json());
+    $("#txtModel").textContent = `${h.modelBackend || "—"} · ${h.device || ""}`;
+    $("#dotModel").className = "dot";
+  }catch(e){ $("#txtModel").textContent = "服务未连接"; $("#dotModel").className = "dot bad"; }
+  try{
+    const c = await fetch("/agent/v2/capabilities").then(r=>r.json());
+    state.caps = c;
+    const cov = c.coverage || {};
+    const ys = (cov.years||[]);
+    $("#txtSites").textContent = `${cov.sitesWithData||0}/${cov.sitesTotal||0} 点位 · ${ys.length?ys[0]+"–"+ys[ys.length-1]:"—"}`;
+    $("#txtMem").textContent = `记忆 ${c.memory?.analyses||0} 次 · 向量 ${c.memory?.vectors||0}`;
+    $("#alertCount").textContent = c.memory?.alerts_open ?? 0;
+    $("#reviewCount").textContent = c.memory?.reviews_open ?? 0;
+    const m = (c.models||{});
+    if(m.bleach) $("#runHint").textContent = `白化主判据：${m.bleach}`;
+  }catch(e){}
+
+  // 能力与实测指标
+  try{
+    const cap = await fetch("/agent/v2/capabilities").then(r=>r.json());
+    const m = cap.metrics || {};
+    const b = m.bleachingModel?.test || {};
+    const sp = m.speciesEval || {};
+    if(b.accuracy){ $("#mBleach").textContent = (b.accuracy*100).toFixed(1)+"%";
+      $("#mBleachSub").textContent = `F1 ${(b.f1*100).toFixed(1)}% · 召回 ${(b.recall*100).toFixed(1)}% · n=${b.n}`; }
+    if(sp.probeTop1){ $("#mSpec").textContent = (sp.probeTop1*100).toFixed(0)+"%";
+      $("#mSpecSub").textContent = `top-3 ${(sp.probeTop3*100).toFixed(0)}% · ${sp.species} 种 · n=${sp.testImages}`; }
+    else if(sp.zeroShotTop1){ $("#mSpec").textContent = (sp.zeroShotTop1*100).toFixed(0)+"%";
+      $("#mSpecSub").textContent = `零样本 · top-3 ${(sp.zeroShotTop3*100).toFixed(0)}%`; }
+    else { $("#mSpec").textContent = "待评测"; $("#mSpecSub").textContent = "运行 train_species_probe.py"; }
+    if(sp.branchTop1){
+      const bt = sp.branchTop1;
+      const parts = [];
+      if(bt.linearProbe!=null) parts.push(`探针 ${(bt.linearProbe*100).toFixed(0)}%`);
+      if(bt.knnRetrieval!=null) parts.push(`检索 ${(bt.knnRetrieval*100).toFixed(0)}%`);
+      if(bt.zeroShot!=null) parts.push(`零样本 ${(bt.zeroShot*100).toFixed(0)}%`);
+      if(parts.length) $("#mSpecSub").title = parts.join(" · ");
+    }
+    const cov = cap.coverage || {};
+    if(cov.sitesTotal){ $("#mSites").textContent = `${cov.sitesWithData}/${cov.sitesTotal}`;
+      $("#mSitesSub").textContent = `${(cov.years&&cov.years[0])||"?"}–${(cov.years&&cov.years[cov.years.length-1])||"?"} · 3 区域`; }
+    $("#mTools").textContent = (cap.agent?.tools||[]).length || "—";
+    const chips = [];
+    if(m.segmentation?.classes) chips.push(`分割 ${m.segmentation.classes} 类 · mIoU ${m.segmentation.miouModelCard}`);
+    if(m.bleachingModel?.split) chips.push(`训练 ${m.bleachingModel.split.train} / 验证 ${m.bleachingModel.split.val} / 测试 ${m.bleachingModel.split.test}`);
+    if(cov.source) chips.push(`热压力源：${String(cov.source).slice(0,46)}`);
+    chips.push(`记忆池 ${cap.memory?.analyses||0} 次研判`);
+    $("#capChips").innerHTML = chips.map(c=>`<span class="chip">${esc(c)}</span>`).join("");
+    $("#capMeta").textContent = m.updatedAt ? ("更新 " + m.updatedAt.slice(0,16)) : "";
+    // 首屏数字
+    const sc = cap.speciesCatalog || {};
+    if(sc.catalogSpecies){ $("#hSpec").textContent = sc.catalogSpecies; }
+    if(cov.sitesTotal){ $("#hSites").textContent = cov.sitesTotal; }
+    $("#hTools").textContent = (cap.agent?.tools||[]).length || "—";
+    $("#hRuns").textContent = (cap.memory?.analyses||0) || "0";
+  }catch(e){}
+  loadSites(); loadAlerts(); loadReviews();
+}
+
+/* ---------------- 点位 ---------------- */
+async function loadSites(){
+  try{
+    const r = await fetch("/agent/v2/sites").then(r=>r.json());
+    state.sites = r.items || [];
+    renderSites();
+  }catch(e){ $("#siteList").innerHTML = '<div class="empty small">点位加载失败</div>'; }
+}
+function heatColor(lv){
+  if(!lv) return "var(--ink3)";
+  if(lv.includes("4级")) return "var(--bad)";
+  if(lv.includes("3级")) return "var(--warn)";
+  if(lv.includes("2级")) return "#c9a227";
+  return "var(--ok)";
+}
+function renderSites(){
+  const reg = $("#regionFilter").value;
+  const items = state.sites.filter(s => !reg || s.region === reg);
+  if(!items.length){ $("#siteList").innerHTML = '<div class="empty small">该区域暂无可匹配点位</div>'; return; }
+  $("#siteList").innerHTML = items.map(s=>`
+    <div class="site" data-lat="${s.lat}" data-lon="${s.lon}" data-name="${esc(s.nameCn)}">
+      <b>${esc(s.nameCn)}</b>
+      <span class="heat" style="background:${heatColor(s.level)}" title="${esc(s.level||"无数据")}"></span>
+      <div class="meta"><span>${esc(s.region)}</span><span>DHW ${s.dhwMax ?? "—"}</span>
+        <span>${(s.years&&s.years.length)? s.years[0]+"–"+s.years[s.years.length-1] : "无序列"}</span></div>
+    </div>`).join("");
+  $$("#siteList .site").forEach(el=>el.onclick=()=>{
+    $$("#siteList .site").forEach(x=>x.classList.remove("on"));
+    el.classList.add("on");
+    $("#lat").value = el.dataset.lat; $("#lon").value = el.dataset.lon;
+    $("#pointId").value = el.dataset.name;
+    toast("已填入坐标：" + el.dataset.name);
+  });
+}
+$("#regionFilter").onchange = renderSites;
+
+/* ---------------- 通道切换 ---------------- */
+$$("#channels button").forEach(b=>b.onclick=()=>{
+  $$("#channels button").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+  state.channel = b.dataset.ch;
+  $("#sensorWrap").style.display = state.channel === "sensor" ? "grid" : "none";
+  $("#chTag").textContent = state.channel === "sensor" ? "环境时序" : (state.channel === "camera" ? "抓拍影像" : "图像 + 点位");
+});
+
+/* ---------------- 上传 ---------------- */
+$("#file").onchange = e => pick(e.target.files[0]);
+$("#drop").addEventListener("dragover", e => { e.preventDefault(); $("#drop").classList.add("hi"); });
+$("#drop").addEventListener("dragleave", () => $("#drop").classList.remove("hi"));
+$("#drop").addEventListener("drop", e => { e.preventDefault(); $("#drop").classList.remove("hi"); pick(e.dataTransfer.files[0]); });
+function pick(f){
+  if(!f) return;
+  state.file = f;
+  state.kind = f.type.startsWith("video") ? "video" : "image";
+  if(state.kind === "image"){
+    const url = URL.createObjectURL(f);
+    $("#thumbs").innerHTML = `<img class="thumb" src="${url}"/>`;
+    if(!$("#year").value) $("#year").value = new Date().getFullYear();
+  } else {
+    $("#thumbs").innerHTML = `<div class="chip">视频：${esc(f.name)}</div>`;
+  }
+}
+$("#btnClear").onclick = () => {
+  state.file = null; $("#thumbs").innerHTML = ""; $("#file").value = "";
+  $("#resultBody").innerHTML = '<div class="empty">还没有结果。</div>';
+  $("#traceBody").innerHTML = '<div class="empty small">提交后显示子任务轨迹</div>';
+  $("#reflectBody").innerHTML = '<div class="empty small">暂无</div>';
+  $("#resultTag").textContent = "等待提交"; $("#resultMs").textContent = "";
+};
+$("#btnSample").onclick = async () => {
+  try{
+    const r = await fetch("/sample?index=0&set=CORAL");
+    const b = await r.blob();
+    state.file = new File([b], "sample.png", {type:"image/png"});
+    state.kind = "image";
+    $("#thumbs").innerHTML = `<img class="thumb" src="${URL.createObjectURL(b)}"/>`;
+    if(!$("#lat").value){ $("#lat").value = 16.834; $("#lon").value = 112.338; }
+    if(!$("#year").value) $("#year").value = new Date().getFullYear();
+    toast("已载入示例图，可直接点「开始 Agent 研判」");
+  }catch(e){ toast("示例图获取失败：" + e.message); }
+};
+
+/* ---------------- 触发研判 ---------------- */
+$("#btnRun").onclick = async () => {
+  const btn = $("#btnRun");
+  const ch = state.channel;
+  if(ch !== "sensor" && !state.file){ toast("请先选择一张照片，或点「用示例图」"); return; }
+  btn.disabled = true; btn.textContent = "研判中…";
+  $("#resultTag").textContent = "运行中";
+  $("#resultBody").innerHTML = `<div class="card-b"><div class="skel" style="width:60%"></div>
+    <div class="skel" style="width:85%;margin-top:8px"></div><div class="skel" style="width:40%;margin-top:8px"></div></div>`;
+  const fd = new FormData();
+  const lat = $("#lat").value, lon = $("#lon").value, yr = $("#year").value;
+  if(lat) fd.append("lat", lat); if(lon) fd.append("lon", lon);
+  if(yr) fd.append("year", yr);
+  fd.append("pointId", $("#pointId").value || "unbound");
+  fd.append("question", "识别珊瑚种类与白化，评估气候韧性并按国标给出投放优先级");
+  if(ch === "sensor"){
+    let arr;
+    try{ arr = JSON.parse($("#sensorJson").value || "[]"); }
+    catch(e){ toast("传感器 JSON 解析失败"); btn.disabled=false; btn.textContent="开始 Agent 研判"; return; }
+    fd.append("sensor", JSON.stringify({readings: arr.length? arr : [{}]}));
+    if(lat) fd.append("lat", lat); if(lon) fd.append("lon", lon);
+  } else if(state.file){
+    fd.append("file", state.file);
+  }
+  const t0 = performance.now();
+  try{
+    const r = await fetch("/agent/v2/analyze", {method:"POST", body: fd});
+    const d = await r.json();
+    if(!r.ok) throw new Error(d.detail || ("HTTP " + r.status));
+    state.last = d;
+    renderResult(d, Math.round(performance.now()-t0));
+    renderTrace(d);
+    renderReflect(d);
+    loadAlerts(); loadReviews();
+  }catch(e){
+    $("#resultBody").innerHTML = `<div class="empty">研判失败：${esc(e.message)}</div>`;
+    $("#resultTag").textContent = "失败";
+  }finally{
+    btn.disabled = false; btn.textContent = "开始 Agent 研判";
+  }
+};
+
+/* ---------------- 渲染结果 ---------------- */
+function renderResult(d, ms){
+  const res = d.result || {};
+  const sp = res.species || {};
+  const t1 = sp.top1 || {};
+  const pr = res.priority || {};
+  const cov = res.cover || {};
+  const th = res.thermal || {};
+  const f = th.forecast || {};
+  const pb = d.pointBinding || {};
+  const q = res.captureQuality || {};
+  $("#resultTag").textContent = pr.label ? `优先级 ${pr.label}` : "已完成";
+  $("#resultMs").textContent = `${d.totalMs ?? ms} ms · ${(d.trace||[]).length} 个子任务`;
+
+  const badge = pr.label === "高" ? "bad" : pr.label === "中" ? "warn" : pr.label === "低" ? "ok" : "mute";
+  const cert = sp.certainty || (sp.reliable ? "high" : "medium");
+  const spLevel = cert==="high" ? ["ok","种级结论 · 可直接采用"]
+              : cert==="medium" ? ["warn","种级结论 · 建议复核"]
+              : ["info","种级结论 · 置信度偏低"];
+  const stress = th.resilience || {};
+  const SL = { low: "低", moderate: "中", high: "高" };
+  const stressCls = stress.stressLevel==="high" ? "bad" : stress.stressLevel==="moderate" ? "warn" : "ok";
+
+  const html = `
+    <div class="card-b">
+      <div class="verdict">
+        <div class="verdict-main">
+          <div class="ring" style="--p:${Math.round((t1.confidence||0)*100)}">
+            <div style="position:relative;z-index:1;text-align:center">
+              <b>${t1.confidence? Math.round(t1.confidence*100)+"%" : "—"}</b><span>置信度</span>
+            </div>
+          </div>
+          <div style="min-width:0">
+            <div class="small muted" style="letter-spacing:.5px">本次识别到的物种</div>
+            <div class="row" style="gap:8px">
+              <span class="cn">${esc(t1.nameCn || "未定种")}</span>
+              <span class="badge ${spLevel[0]}">${spLevel[1]}</span>
+              ${pr.label? `<span class="badge ${badge}">投放优先级 ${esc(pr.label)}</span>`:""}
+            </div>
+            <div class="lat">${esc(t1.scientificName || "—")}</div>
+            <div class="chips" style="margin-top:7px">
+              ${t1.genus? `<span class="chip">属 ${esc(t1.genus)}</span>`:""}
+              ${t1.family? `<span class="chip">${esc(t1.family)}</span>`:""}
+              ${t1.form? `<span class="chip">${esc(t1.form)}</span>`:""}
+              ${t1.bleachingRisk? `<span class="chip">白化风险 ${esc(t1.bleachingRisk)}</span>`:""}
+              ${t1.regionRecords!=null? `<span class="chip">区域记录 ${t1.regionRecords}</span>`:""}
+            </div>
+          </div>
+        </div>
+        <div class="verdict-side">
+          <div class="vs-title">气候与管护结论</div>
+          <div class="vs-grid">
+            <div><span>${f.year||""} DHW</span><b>${num(f.dhwMax,2)}</b></div>
+            <div><span>热压力等级</span><b>${esc(f.level||"—")}</b></div>
+            <div><span>气候韧性</span><b class="txt-${stressCls}">${esc(SL[stress.stressLevel] || stress.stressLevel || "—")}</b></div>
+            <div><span>白化判读</span><b>${esc(res.bleaching?.labelCn||"—")}</b></div>
+            <div><span>往年白化频次</span><b>${f.history?.bleachingFrequency!=null? Math.round(f.history.bleachingFrequency*100)+"%" : "—"}</b></div>
+            <div><span>告警</span><b>${(res.alerts||[]).length} 条</b></div>
+          </div>
+        </div>
+      </div>
+
+      ${d.summary ? `<div class="vsum">${esc(d.summary)}</div>` : ""}
+
+      <div class="kpis" style="margin-top:12px">
+        <div class="kpi"><div class="k">活珊瑚覆盖</div><div class="v">${pct(cov.alivePct)}</div><div class="s">分割像素占比</div></div>
+        <div class="kpi"><div class="k">白化判读</div><div class="v" style="font-size:17px">${esc(res.bleaching?.labelCn || "—")}</div><div class="s">置信 ${res.bleaching?.confidence? Math.round(res.bleaching.confidence*100)+"%":"—"}</div></div>
+        <div class="kpi"><div class="k">${f.year||""} DHW 峰值</div><div class="v">${num(f.dhwMax,2)}</div><div class="s">${esc(f.level || th.reason || "无点位数据")}</div></div>
+        <div class="kpi"><div class="k">投放优先级</div><div class="v">${pr.score ?? "—"}</div><div class="s">主导因子 ${esc(pr.dominantFactor||"—")}</div></div>
+        <div class="kpi"><div class="k">点位绑定</div><div class="v" style="font-size:16px">${esc(pb.level||"—")}</div><div class="s">${pb.distanceKm!=null? pb.distanceKm+" km":""}</div></div>
+        <div class="kpi"><div class="k">拍摄质量</div><div class="v" style="font-size:16px">${esc(q.level||"—")}</div><div class="s">对比 ${q.contrast ?? "—"} · 清晰 ${q.sharpness ?? "—"}</div></div>
+      </div>
+
+      <div class="tabs" style="margin-top:14px;padding-left:0">
+        <button class="on" data-p="p1">识别明细</button>
+        <button data-p="p2">气候与往年</button>
+        <button data-p="p3">国标指标</button>
+        <button data-p="p4">优先级因子</button>
+        <button data-p="p5">判定依据</button>
+        <button data-p="p6">报告下载</button>
+      </div>
+
+      <div class="pane on" id="p1">${paneSpecies(res, sp)}</div>
+      <div class="pane" id="p2">${paneClimate(res, th)}</div>
+      <div class="pane" id="p3">${paneGB(res)}</div>
+      <div class="pane" id="p4">${panePriority(pr)}</div>
+      <div class="pane" id="p5">${paneCitations(res, d)}</div>
+      <div class="pane" id="p6">${paneReport(d)}</div>
+    </div>`;
+  $("#resultBody").innerHTML = html;
+  $$("#resultBody .tabs button").forEach(b=>b.onclick=()=>{
+    $$("#resultBody .tabs button").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+    $$("#resultBody .pane").forEach(p=>p.classList.remove("on"));
+    $("#"+b.dataset.p).classList.add("on");
+  });
+}
+
+function paneSpecies(res, sp){
+  const cover = res.cover||{};
+  const t1 = sp.top1 || {};
+  const conf = t1.confidence!=null ? Math.round(t1.confidence*100) : null;
+  const alts = (sp.top5||[]).slice(1,5);
+  const altHtml = alts.map((s,i)=>{
+    const pc = s.confidence!=null ? s.confidence*100 : 0;
+    return `<div class="sp-alt">
+      <div class="rk">${i+2}</div>
+      <div class="nm"><b>${esc(s.nameCn||"—")}</b><i>${esc(s.scientificName||"")}</i></div>
+      <div class="track"><div class="fill" style="width:${Math.min(pc,100)}%"></div></div>
+      <div class="pc">${pc? pc.toFixed(1)+"%":"—"}</div>
+    </div>`;
+  }).join("");
+  const verdict = sp.level==='species'
+      ? `<span class="badge ok">种级结论 · 可直接采用</span>`
+      : (sp.level==='species_low' ? `<span class="badge warn">种级结论 · 建议复核</span>`
+                                  : `<span class="badge info">种级结论 · 参考</span>`);
+  return `
+    <div class="species-hero">
+      <div class="ring" style="--p:${conf||0}">
+        <div style="position:relative;z-index:1;text-align:center">
+          <b>${conf!=null? conf+"%":"—"}</b><span>置信度</span>
+        </div>
+      </div>
+      <div>
+        <div class="small muted" style="letter-spacing:.4px">本次判定物种</div>
+        <div class="cn">${esc(t1.nameCn || t1.scientificName || "—")}</div>
+        <div class="lat">${esc(t1.scientificName || "")}</div>
+        <div class="sub">
+          ${t1.genus? `<span class="chip">属 ${esc(t1.genus)}${t1.genusCn? " · "+esc(t1.genusCn):""}</span>`:""}
+          ${t1.family? `<span class="chip">科 ${esc(t1.family)}</span>`:""}
+          ${t1.form? `<span class="chip">${esc(t1.form)}</span>`:""}
+          ${t1.bleachingRisk? `<span class="chip">白化风险 ${esc(t1.bleachingRisk)}</span>`:""}
+          ${t1.regionRecords!=null? `<span class="chip">南海/珊瑚三角记录 ${t1.regionRecords}</span>`:""}
+        </div>
+      </div>
+      <div style="text-align:right;display:grid;gap:6px;justify-items:end">${verdict}
+        <span class="small muted">${sp.probeUsed? "线性探针 + 零样本融合":"零样本 + 区域先验"}</span>
+      </div>
+    </div>
+    <div style="margin-top:12px">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px">
+        <span class="small muted">其他候选（同一张照片的可能物种）</span>
+        <span class="small muted">按置信度排序</span>
+      </div>
+      <div class="sp-alts">${altHtml || '<div class="small muted" style="padding:6px 2px">无其他候选</div>'}</div>
+    </div>
+    <div class="hr"></div>
+    <div class="grid2">
+      <div>
+        <div class="small muted" style="margin-bottom:7px">底栖覆盖（分割口径）</div>
+        <div class="bars">
+          ${[["活珊瑚",cover.alivePct,""],["白化",cover.bleachedPct,"o"],["死亡",cover.deadPct,"r"],["藻类",cover.algaePct,""]]
+            .map(([k,v,c])=>`<div class="bar"><span>${k}</span><div class="track"><div class="fill ${c}" style="width:${Math.min((v||0)*100,100)}%"></div></div><span class="mono">${pct(v)}</span></div>`).join("")}
+        </div>
+      </div>
+      <div>
+        <div class="small muted" style="margin-bottom:7px">识别依据</div>
+        <div class="chips">${(sp.basis||[]).map(b=>`<span class="chip">${esc(b)}</span>`).join("") || "—"}</div>
+        <div class="small muted" style="margin-top:9px">分割主要类别</div>
+        <div class="chips">${(Object.entries(res.groups||{}).slice(0,8).map(([k,v])=>`<span class="chip">${esc(k)} ${pct(v)}</span>`).join("")) || "—"}</div>
+      </div>
+    </div>`;
+}
+
+function paneClimate(res, th){
+  const f = th.forecast || {}; const h = f.history || {};
+  if(!f.available){
+    return `<div class="empty">${esc(th.reason || "该点位暂无区域热压力序列")}<div class="small" style="margin-top:6px">
+      没有经纬度或点位未绑定 → 不输出往年预测与优先级（宁报缺数据，不编结论）</div></div>`;
+  }
+  const series = h.series || [];
+  const maxY = Math.max(1, ...series.map(s=>s.dhwMax||0));
+  const bars = series.map(s=>{
+    const hgt = Math.round((s.dhwMax||0)/maxY*56);
+    const col = (s.dhwMax||0)>=8? "var(--bad)" : (s.dhwMax||0)>=4? "var(--warn)" : "var(--brand)";
+    return `<div style="display:grid;justify-items:center;gap:4px;flex:1">
+      <div class="mono small">${s.dhwMax}</div>
+      <div style="width:70%;height:${Math.max(hgt,2)}px;background:${col};border-radius:3px 3px 0 0"></div>
+      <div class="small muted">${s.year}</div></div>`;
+  }).join("");
+  return `
+    <div class="row" style="gap:16px;flex-wrap:wrap">
+      <div><div class="small muted">当年 DHW 峰值</div><div style="font-size:20px;font-weight:700">${num(f.dhwMax,2)}</div></div>
+      <div><div class="small muted">≥4 天数 / ≥8 天数</div><div style="font-size:20px;font-weight:700">${f.daysDhw4 ?? "—"} / ${f.daysDhw8 ?? "—"}</div></div>
+      <div><div class="small muted">历史均值</div><div style="font-size:20px;font-weight:700">${num(f.typicalDhwMax,2)}</div></div>
+      <div><div class="small muted">白化年频次</div><div style="font-size:20px;font-weight:700">${h.bleachingFrequency!=null? Math.round(h.bleachingFrequency*100)+"%":"—"}</div></div>
+      <div><div class="small muted">重现期</div><div style="font-size:20px;font-weight:700">${h.returnPeriodYears ?? "—"}${h.returnPeriodYears? " 年":""}</div></div>
+    </div>
+    <div class="hr"></div>
+    <div class="small muted" style="margin-bottom:6px">往年 DHW 峰值（${esc(f.source||"")}）</div>
+    <div style="display:flex;gap:6px;align-items:flex-end;height:96px">${bars || '<span class="muted small">无序列</span>'}</div>
+    <div class="hr"></div>
+    <div class="grid2">
+      <div><div class="small muted">异常对比</div><div>${esc(f.anomalyNote||"—")}</div>
+        <div class="small muted" style="margin-top:6px">不完整年</div><div>${f.isPartialYear? "是（当年未过完，峰值仅为已发生部分）":"否"}</div></div>
+      <div><div class="small muted">投放时间窗</div><div>${esc(f.deploymentWindow?.recommended || "—")}</div>
+        <div class="small muted" style="margin-top:6px">依据</div><div class="small">${esc(f.deploymentWindow?.basis || "")}</div></div>
+    </div>
+    ${th.resilience? `<div class="hr"></div><div class="row"><span class="small muted">气候韧性：</span>
+      <span class="badge ${th.resilience.stressLevel==='high'?'bad':th.resilience.stressLevel==='moderate'?'warn':'ok'}">
+      胁迫 ${esc(th.resilience.stressLevel||"—")} · ${th.resilience.stressScore ?? "—"} 分</span>
+      <span class="small muted">恢复潜力 ${esc(th.resilience.recoveryPotential||"—")}</span></div>`:""}`;
+}
+
+function paneGB(res){
+  const gb = res.gb || {};
+  const obs = (gb.indicators && gb.indicators.observations) || {};
+  const rows = Object.entries(obs).map(([k,o])=>{
+    const v = o.value;
+    return `<tr><td>${esc(k)}</td><td class="mono">${v==null? "待现场" : (typeof v==="number"? v : v)}</td>
+      <td class="muted small">${esc(o.detail||"")}</td><td><span class="chip">${esc(o.source||"")}</span></td></tr>`;
+  }).join("");
+  const tla = ((gb.threeLevelAssessment||{}).levels||{}).indicator || {};
+  return `
+    <div class="row" style="justify-content:space-between">
+      <div><span class="badge info">GB/T 45025-2024</span>
+        <span class="small muted" style="margin-left:6px">指标可评估 ${tla.assessableCount ?? 0}/${tla.totalCount ?? 8}</span></div>
+      <div class="small muted">${esc(gb.referenceNote || "")}</div>
+    </div>
+    <div class="hr"></div>
+    <table><thead><tr><th>指标</th><th>观测值</th><th>说明</th><th>来源</th></tr></thead><tbody>${rows||'<tr><td colspan="4" class="muted">无</td></tr>'}</tbody></table>
+    ${tla.weakestIndicator? `<div class="hr"></div><div class="small">最弱指标：<b>${esc(tla.weakestIndicator)}</b>；总体恢复率：${tla.overallRecoveryRate ?? "—"}</div>`:""}`;
+}
+
+function panePriority(pr){
+  if(!pr || pr.score==null) return `<div class="empty">${esc(pr?.reason || "优先级不可评估")}</div>`;
+  const f = pr.factors || {};
+  const rows = Object.entries(f).map(([k,v])=>`
+    <div class="bar"><span>${({bleaching:"白化压力",vulnerability:"气候脆弱性",germplasm:"种质抗逆性",accessibility:"管护可达性"})[k]||k}</span>
+      <div class="track"><div class="fill ${v.score>=70?'r':v.score>=45?'o':''}" style="width:${Math.min(v.score||0,100)}%"></div></div>
+      <span class="mono">${v.score ?? "—"}</span></div>
+    <div class="small muted" style="margin:-2px 0 6px 96px">${esc(v.detail||"")}</div>`).join("");
+  return `<div class="row" style="justify-content:space-between">
+      <div><span class="badge ${pr.label==='高'?'bad':pr.label==='中'?'warn':'ok'}">${esc(pr.level||pr.label)}</span>
+      <b style="margin-left:8px;font-size:18px">${pr.score}</b><span class="small muted"> / 100</span></div>
+      <span class="small muted">主导因子：${esc(pr.dominantFactor||"")}</span></div>
+    <div class="hr"></div>${rows}
+    <div class="hr"></div>
+    <div class="small muted" style="margin-bottom:5px">差异化管护方案 · ${esc(pr.managementPlan?.title||"")}</div>
+    <ul class="small" style="margin:0;padding-left:18px">${(pr.managementPlan?.actions||[]).map(a=>`<li>${esc(a)}</li>`).join("")}</ul>
+    <div class="small muted" style="margin-top:6px">时间窗：${esc(pr.managementPlan?.window||"—")}</div>
+    ${pr.coverageNote? `<div class="small" style="margin-top:6px;color:var(--warn)">${esc(pr.coverageNote)}</div>`:""}`;
+}
+
+function paneCitations(res, d){
+  const cits = res.citations || [];
+  const alerts = res.alerts || [];
+  return `
+    <div class="small muted" style="margin-bottom:6px">知识库检索命中（RAG）</div>
+    <div class="list">${cits.map(c=>`<div class="item"><div class="h"><b>${esc(c.doc)}</b><span class="chip">${esc(c.section)}</span></div>
+      <div class="b">${esc(c.title)}：${esc(c.quote)}</div></div>`).join("") || '<div class="empty small">无命中</div>'}</div>
+    <div class="hr"></div>
+    <div class="small muted" style="margin-bottom:6px">本轮触发的告警（沿用 APP 告警模板字段）</div>
+    <div class="list">${alerts.map(a=>`<div class="item"><div class="h"><span class="badge ${a.level==='P1'?'bad':'warn'}">${esc(a.level)}</span>
+      <span class="small muted">${esc(a.status||"open")}</span></div><div class="b">${esc(a.reason)}</div>
+      <div class="b muted">处置建议：${esc(a.advice||"—")}</div></div>`).join("") || '<div class="empty small">未触发告警</div>'}</div>`;
+}
+
+function paneReport(d){
+  const aid = d.analysisId;
+  const rep = d.result?.report || {};
+  const files = rep.files || {};
+  if(!Object.keys(files).length) return `<div class="empty">本轮未生成报告</div>`;
+  const btn = (k,label)=> files[k]? `<a class="btn ghost sm" style="display:inline-block;margin:3px 4px 0 0"
+      href="/agent/v2/report/${k.split("_")[0]}/${k.split("_")[1]}?analysisId=${encodeURIComponent(aid)}" download>${label}</a>`:"";
+  return `<div class="small muted">原生下载链接（浏览器直接下载，不经前端拼装）：</div>
+    <div style="margin-top:6px">
+      ${btn("html_zh","中文 HTML")}${btn("pdf_zh","中文 PDF")}${btn("html_en","English HTML")}${btn("pdf_en","English PDF")}
+    </div>
+    <div class="small muted" style="margin-top:10px">文件：${Object.values(files).map(f=>esc(f.file)).join(" · ")}</div>`;
+}
+
+/* ---------------- 轨迹 / 反思 ---------------- */
+function renderTrace(d){
+  const tr = d.trace || [];
+  $("#traceBody").innerHTML = `<div class="trace">${tr.map(s=>`
+    <div class="step ${s.ok?"ok":"fail"}">
+      <div class="n">${s.step}</div>
+      <div>
+        <div class="t">${esc(s.label||s.action)}
+          <span class="chip">${esc(s.action)}</span>
+          ${s.ms!=null? `<span class="ms">${Math.round(s.ms)} ms</span>`:""}
+          ${s.skipped? '<span class="badge mute">跳过</span>':""}</div>
+        <div class="o">${esc(s.observation||"")}</div>
+        ${s.thought? `<div class="thought">💭 ${esc(s.thought)}</div>`:""}
+      </div>
+    </div>`).join("")}</div>
+    <div class="hr"></div>
+    <div class="small muted">跳过说明</div>
+    <div class="chips" style="margin-top:4px">${(d.plan?.skipped||[]).map(s=>`<span class="chip">${esc(s.step)}：${esc(s.reason)}</span>`).join("") || '<span class="chip">无</span>'}</div>`;
+}
+
+function renderReflect(d){
+  const r = d.reflection || {};
+  const ok = r.passed;
+  $("#reflectBody").innerHTML = `
+    <div class="row" style="justify-content:space-between">
+      <span class="badge ${ok?'ok':'warn'}">${esc(r.verdict||"—")}</span>
+      <span class="small muted">综合置信 ${(r.confidence*100||0).toFixed(0)}%</span>
+    </div>
+    <div class="hr"></div>
+    <div class="list">${(r.issues||[]).map(i=>`<div class="item"><div class="h">
+      <span class="badge ${i.level==='error'?'bad':i.level==='warn'?'warn':'mute'}">${esc(i.level)}</span>
+      <span class="small muted">${esc(i.code)}</span></div><div class="b">${esc(i.msg)}</div></div>`).join("")
+      || '<div class="empty small">四项检查全部通过</div>'}</div>
+    ${(r.actions||[]).length? `<div class="hr"></div><div class="small muted">建议动作</div>
+      <ul class="small" style="margin:4px 0 0;padding-left:18px">${r.actions.map(a=>`<li>${esc(a.msg)}</li>`).join("")}</ul>`:""}
+    ${d.review? `<div class="hr"></div><div class="small">已生成复核工单 <b>${esc(d.review.id)}</b>（推送至 APP 原有复核页面）</div>`:""}`;
+}
+
+/* ---------------- 告警 / 工单 ---------------- */
+async function loadAlerts(){
+  try{
+    const r = await fetch("/agent/v2/alerts?status=open&limit=6").then(r=>r.json());
+    $("#alertCount").textContent = r.open ?? 0;
+    $("#alertList").innerHTML = (r.items||[]).map(a=>`
+      <div class="item"><div class="h"><span class="badge ${a.level==='P1'?'bad':'warn'}">${esc(a.level)}</span>
+        <span class="small muted">${esc((a.created_at||"").slice(5,16))}</span></div>
+        <div class="b">${esc(a.reason)}</div>
+        <div class="row" style="margin-top:5px"><button class="btn ghost sm" onclick="closeAlert('${a.id}')">标记闭环</button></div>
+      </div>`).join("") || '<div class="empty small">暂无告警</div>';
+  }catch(e){}
+}
+async function closeAlert(id){
+  await fetch(`/agent/v2/alerts/${id}/close`, {method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({note:"工作台标记闭环", by:"console"})});
+  toast("告警已闭环"); loadAlerts();
+}
+async function loadReviews(){
+  try{
+    const r = await fetch("/agent/v2/reviews?status=open&limit=6").then(r=>r.json());
+    $("#reviewCount").textContent = r.open ?? 0;
+    $("#reviewList").innerHTML = (r.items||[]).map(v=>`
+      <div class="item"><div class="h"><span class="badge info">待复核</span>
+        <span class="small muted">${esc((v.created_at||"").slice(5,16))}</span></div>
+        <div class="b">${esc(v.reason)}</div>
+        <div class="row" style="margin-top:5px"><button class="btn ghost sm" onclick="resolveReview('${v.id}')">确认已核验</button></div>
+      </div>`).join("") || '<div class="empty small">暂无工单</div>';
+  }catch(e){}
+}
+async function resolveReview(id){
+  await fetch(`/agent/v2/reviews/${id}/resolve`, {method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({assignee:"conservation-staff", corrected:true, note:"现场核验通过"})});
+  toast("复核结果已回写记忆池"); loadReviews();
+}
+
+/* ---------------- 批量优先级 ---------------- */
+$("#btnRank").onclick = async () => {
+  const reg = $("#rankRegion").value;
+  $("#rankList").innerHTML = '<div class="empty small">计算中…</div>';
+  try{
+    const r = await fetch(`/agent/v2/sites/rank?top=12${reg? "&region="+encodeURIComponent(reg):""}`).then(r=>r.json());
+    $("#rankList").innerHTML = (r.items||[]).map((s,i)=>`
+      <div class="item"><div class="h"><b>${i+1}. ${esc(s.nameCn)}</b>
+        <span class="badge ${s.dhwMax>=8?'bad':s.dhwMax>=4?'warn':'ok'}">DHW ${s.dhwMax}</span></div>
+        <div class="b small muted">${esc(s.region)} · 白化年频次 ${s.bleachingFrequency!=null? Math.round(s.bleachingFrequency*100)+"%":"—"}
+        · 趋势 ${s.trendPerDecade ?? "—"}/10年</div></div>`).join("") || '<div class="empty small">无数据</div>';
+  }catch(e){ $("#rankList").innerHTML = '<div class="empty small">加载失败</div>'; }
+};
+
+/* ---------------- 视图切换 ---------------- */
+$$("header .tab button").forEach(b=>b.onclick=()=>{
+  const v = b.dataset.view;
+  if(v === "app"){ location.href = "/"; return; }
+  if(v === "about"){ location.href = "/demo.html"; return; }
+  $$("header .tab button").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+});
+
+boot();
+
+/* 自动化演示/自检：console.html?auto=1 自动载入示例图并跑一次完整研判，
+   便于无头浏览器验证（--dump-dom 断言真实 DOM）。 */
+if(new URLSearchParams(location.search).get("auto") === "1"){
+  window.addEventListener("load", async () => {
+    await new Promise(r=>setTimeout(r, 600));
+    document.getElementById("btnSample").click();
+    await new Promise(r=>setTimeout(r, 900));
+    document.getElementById("btnRun").click();
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{
+  "version": "0.1.0",
+  "model": "玄玑·珊瑚礁保育大模型",
+  "builtAt": "2026-12-03T01:26:55+08:00",
+  "docCount": 1482,
+  "counts": {
+    "coral": 1124,
+    "fauna": 246,
+    "standard": 47,
+    "climate": 43,
+    "doc": 20,
+    "prior": 1,
+    "metric": 1,
+    "monitor": 0
+  },
+  "sources": {
+    "corals_db": {
+      "path": "D:\\blue-coral-guardian\\CODE\\data\\corals\\corals.db",
+      "exists": true,
+      "sha256": "2214a510bcab09c5"
+    },
+    "fauna_db": {
+      "path": "D:\\blue-coral-guardian\\CODE\\data\\fauna\\fauna.db",
+      "exists": true,
+      "sha256": "35f6dbf40c09f5fd"
+    },
+    "agent_kb": {
+      "path": "D:\\blue-coral-guardian\\CODE\\data\\agent\\kb.json",
+      "exists": true,
+      "sha256": "312b1388a48e5295"
+    },
+    "species_prior": {
+      "path": "D:\\blue-coral-guardian\\CODE\\data\\agent\\species_prior.json",
+      "exists": true,
+      "sha256": "55c42743de68c68e"
+    },
+    "metrics": {
+      "path": "D:\\blue-coral-guardian\\CODE\\data\\agent\\metrics.json",
+      "exists": true,
+      "sha256": "39eef4962f5d1c45"
+    },
+    "noaa_archive": {
+      "path": "D:\\blue-coral-guardian\\CODE\\data\\noaa\\climate_index.json",
+      "exists": true,
+      "sha256": "b99088f741e3006d"
+    },
+    "monitor_db": {
+      "path": "D:\\blue-coral-guardian\\CODE\\data\\monitor\\monitor.db",
+      "exists": false,
+      "sha256": ""
+    },
+    "tech_report": {
+      "path": "D:\\blue-coral-guardian\\docs\\蓝珊智护_技术报告_20261202.md",
+      "exists": true,
+      "sha256": "ed4938998b19d79a"
+    },
+    "closure_doc": {
+      "path": "D:\\blue-coral-guardian\\docs\\监测数据库与模型进化闭环.md",
+      "exists": true,
+      "sha256": "74b5348720e73a57"
+    }
+  },
+  "config": {
+    "topK": 5,
+    "minScore": 0.08,
+    "backend": "auto"
+  }
+}

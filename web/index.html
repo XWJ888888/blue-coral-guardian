@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b5fbf" />
+<title>蓝珊 · 珊瑚卫士（网页版）</title>
+<link rel="stylesheet" href="./style.css?v=20261120k" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🪸</span>
+    <div>
+      <div class="title">蓝珊 · 珊瑚卫士</div>
+      <div class="sub">珊瑚礁智能监测 · 识别 / 研判 / 报告 · 网页版</div>
+    </div>
+  </div>
+  <div class="status" id="svcStatus" title="AI 服务状态">检测中…</div>
+</header>
+
+<main>
+  <!-- ================= Hero ================= -->
+  <section class="hero">
+    <div class="hero-bubbles"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="hero-flex">
+      <div class="hero-text">
+        <div class="hero-kicker">Blue Coral Guardian · AI Reef Sentinel</div>
+        <div class="hero-title">守护每一片海底森林</div>
+        <div class="hero-sub">
+          一张珊瑚照片 → 白化判读 · 种级鉴别 · 覆盖率量化 · NOAA 热压力 ·
+          GB/T 45025-2024 国标研判 · 中英保育报告，全流程约 2 秒完成。
+        </div>
+        <div class="hero-chips">
+          <span>🧠 5 模型级联</span><span>🛰️ NOAA CRW 实时</span>
+          <span>📊 国标研判</span><span>🌐 联网问答带来源</span><span>📄 双语报告</span>
+        </div>
+      </div>
+      <div class="hero-mascot"><img src="./assets/mascot.png" alt="蓝珊精灵" /></div>
+    </div>
+  </section>
+
+  <!-- ================= 核心指标 ================= -->
+  <div class="metrics">
+    <div class="metric">
+      <div class="m-v">90.0%<small>准确率</small></div>
+      <div class="m-k">白化判读模型（F1 86.6% · 召回 85.7%）</div>
+    </div>
+    <div class="metric">
+      <div class="m-v">952<small>种 · 68.6%</small></div>
+      <div class="m-k">种级端到端鉴别（top-3 达 81.0% · 8 视角 TTA）</div>
+    </div>
+    <div class="metric">
+      <div class="m-v">1985–2026</div>
+      <div class="m-k">NOAA CRW 热压力数据（含 2026 近实时）</div>
+    </div>
+    <div class="metric">
+      <div class="m-v">≈2s</div>
+      <div class="m-k">全流程识别响应（服务端实测）</div>
+    </div>
+  </div>
+
+  <!-- ⓿ 能力总览（2026-11 最新口径） -->
+  <section class="card" id="whatsNew">
+    <h2>✨ 系统能力总览（2026 年 11 月 · 最新口径）</h2>
+    <div class="opt-grid">
+      <div class="opt-item">
+        <div class="opt-tag">模型</div>
+        <div class="opt-t">白化模型微调</div>
+        <div class="opt-v">准确率 <b>90.0%</b></div>
+        <div class="opt-d">NOAA 全量 7,289/1,562 张 GPU 微调，白化召回 85.7%，F1 86.6%</div>
+      </div>
+      <div class="opt-item">
+        <div class="opt-tag">种级</div>
+        <div class="opt-t">珊瑚种级鉴别</div>
+        <div class="opt-v"><b>952 种</b> · top-1 68.6%</div>
+        <div class="opt-d">MobileNetV3 端到端 + ArcFace + 8 视角 TTA，46,852 张研究级语料（iNaturalist / GBIF）</div>
+      </div>
+      <div class="opt-item">
+        <div class="opt-tag">分割</div>
+        <div class="opt-t">礁区底质分割</div>
+        <div class="opt-v">SegFormer-B2 · <b>40 类</b></div>
+        <div class="opt-d">珊瑚 / 死珊瑚 / 白化 / 藻类 / 海草 / 底质逐像素量化，多视角 TTA 融合</div>
+      </div>
+      <div class="opt-item">
+        <div class="opt-tag">检测</div>
+        <div class="opt-t">珊瑚个体检测</div>
+        <div class="opt-v">YOLOv9c</div>
+        <div class="opt-d">个体计数与定位，作为分割与种级鉴别的空间先验（借鉴瑶华级联范式）</div>
+      </div>
+      <div class="opt-item">
+        <div class="opt-tag">Agent</div>
+        <div class="opt-t">自主调度中枢</div>
+        <div class="opt-v">ReAct · 7 个工具</div>
+        <div class="opt-d">质量→分割→白化→属种→国标→气候→优先级，自主规划并全程留痕</div>
+      </div>
+      <div class="opt-item">
+        <div class="opt-tag">国标</div>
+        <div class="opt-t">GB/T 45025-2024</div>
+        <div class="opt-v">6 步流程 + 8 指标</div>
+        <div class="opt-d">逐项算恢复率/修复率，明确 AI 可读项与须人工调查项</div>
+      </div>
+      <div class="opt-item">
+        <div class="opt-tag">气候</div>
+        <div class="opt-t">气候韧性耦合</div>
+        <div class="opt-v">DHW / BAA / 热浪</div>
+        <div class="opt-d">NOAA 官方白化预警等级直接接入，胁迫评分修正修复紧迫度与优先级</div>
+      </div>
+      <div class="opt-item">
+        <div class="opt-tag">问答</div>
+        <div class="opt-t">AI 科普问答</div>
+        <div class="opt-v">知识库 + 联网</div>
+        <div class="opt-d">47 条精编珊瑚学知识 + 多引擎联网检索带来源；支持带图提问</div>
+      </div>
+      <div class="opt-item">
+        <div class="opt-tag">区域</div>
+        <div class="opt-t">南海 / 珊瑚三角覆盖</div>
+        <div class="opt-v">39 点位 · 逐年 DHW</div>
+        <div class="opt-d">1985–2026 年热压力序列 + 白化年频次，输出往年对比与投放时间窗</div>
+      </div>
+      <div class="opt-item">
+        <div class="opt-tag">报告</div>
+        <div class="opt-t">中英文双报告</div>
+        <div class="opt-v">HTML + PDF</div>
+        <div class="opt-d">结论先行、图表化呈现，保育人员可直接阅读使用</div>
+      </div>
+    </div>
+    <div class="muted" style="font-size:11px;margin-top:8px">
+      以上均为本仓库实测/已实现能力，不是示意；模型指标见 <code>data/agent/metrics.json</code> 与
+      <code>MODELS/noaa-bleach-trained/train_report.json</code>。
+    </div>
+  </section>
+
+  <!-- ================= 技术架构（借鉴瑶华级联范式） ================= -->
+  <section class="card">
+    <h2>🏗️ 技术架构 · 检测 → 分割 → 种级鉴别级联</h2>
+    <div class="muted" style="font-size:12px;line-height:1.6;margin-bottom:8px">
+      与中科院南海所「瑶华」珊瑚礁多模态大模型（YOLO 检测 → SAM 分割 → Qwen2-VL 属级识别，
+      11.4 万张图 · 43 属 · 88%）同属「检测引导分割、分割约束识别」的级联范式；
+      我们的差异点是<b>种级</b>鉴别（952 种 / 图鉴 1,127 种 vs 属级）与轻量部署（CPU 单机可跑）。
+    </div>
+    <div class="arch">
+      <div class="arch-node">
+        <span class="an-tag">① 质量闸门</span>
+        <div class="an-t">拍摄质量评估</div>
+        <div class="an-d">模糊/曝光/遮挡检测，不可用图直接拦截，避免垃圾进垃圾出</div>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-node">
+        <span class="an-tag">② 检测</span>
+        <div class="an-t">YOLOv9c 个体检测</div>
+        <div class="an-d">定位珊瑚个体，输出计数与空间先验框</div>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-node">
+        <span class="an-tag">③ 分割</span>
+        <div class="an-t">SegFormer-B2 · 40 类</div>
+        <div class="an-d">逐像素量化珊瑚/白化/死亡/藻类/底质，多视角 TTA</div>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-node">
+        <span class="an-tag">④ 种级鉴别</span>
+        <div class="an-t">v17 端到端识别 · 952 种</div>
+        <div class="an-d">裁切区域 6 视角嵌入，三路融合给唯一种级结论 + 置信度</div>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-node">
+        <span class="an-tag">⑤ 研判</span>
+        <div class="an-t">国标 + 气候耦合</div>
+        <div class="an-d">GB/T 45025-2024 指标评估，NOAA 胁迫修正修复优先级</div>
+      </div>
+    </div>
+    <div class="arch-note">
+      🧭 迭代路线（对标瑶华 2.0 方向）：接入多模态大语言模型（Qwen-VL 等，服务层已预留
+      <code>CORAL_LLM_BASE/KEY</code> 环境变量）实现自然语言式礁况解读；融合水文、地化、气象多模态数据，
+      从「环境记录者」走向「态势预测者」。所有模型均在本地推理、数据不出域，可整包迁移至云端部署。
+    </div>
+  </section>
+
+  <!-- ================= 模型能力与使用边界 ================= -->
+  <section class="card">
+    <h2>📐 模型能力与使用边界</h2>
+    <table class="cap-table">
+      <tr><th style="width:130px">能力</th><th>可做到（实测）</th><th>用边界（须知）</th></tr>
+      <!-- AUTO_CAP_BEGIN -->
+      <tr>
+        <td><b>白化判读</b></td>
+        <td>健康/轻度/中度/重度/死亡五级分级，NOAA PIFSC 微调 ViT 独立测试集（n=1,560）准确率 90.0%、宏 F1 0.866、白化召回 85.7%</td>
+        <td>判读对象是「照片」，不能替代逐株现场普查；浑浊/深水照片置信度会下降</td>
+      </tr>
+      <tr>
+        <td><b>种级鉴别</b></td>
+        <td>图鉴收录 1,124 种 / 200 属；其中 BioCLIP 探针可鉴别 952 种，独立测试集 top-1 68.6% / top-3 81.0%；线上多视角 TTA A/B 由 66.39%→68.60%（+2.21%）</td>
+        <td>每类平均仅 ~11 张训练图，形态近似种（如鹿角珊瑚属内）易混淆；正式记录建议专家按骨骼形态复核</td>
+      </tr>
+      <tr>
+        <td><b>覆盖率量化</b></td>
+        <td>40 类底质逐像素分割 + 多视角 TTA，输出珊瑚/藻类/底质构成</td>
+        <td>基于标准样方照片训练；广角鱼眼照片会低估覆盖率，建议 1m² 样框拍摄</td>
+      </tr>
+      <!-- AUTO_CAP_END -->
+      <tr>
+        <td><b>气候数据</b></td>
+        <td>NOAA CRW 官方 5km 产品，1985–2026 年（2026 为近实时，持续更新）</td>
+        <td>网格分辨率 5km，离岸小礁盘可能有插值误差；BAA 为 7 天最大合成</td>
+      </tr>
+      <tr>
+        <td><b>AI 问答</b></td>
+        <td>47 条精编珊瑚学知识库 + 联网检索（带可点击来源）；支持上传图片一起问</td>
+        <td>联网检索受搜索引擎反爬限制，个别问题可能查不到来源；问答不构成科研结论</td>
+      </tr>
+      <tr>
+        <td><b>国标研判</b></td>
+        <td>GB/T 45025-2024 六步流程 8 项指标，恢复率/修复率自动可算项</td>
+        <td>目标值/基线须填项目监测方案真实值；AI 可读项之外仍须人工调查补充</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- ① 输入区 -->
+  <section class="card">
+    <h2>1 · 上传珊瑚照片</h2>
+    <div class="uploader" id="dropZone" style="position:relative">
+      <div id="previewWrap" class="preview-wrap hidden">
+        <img id="preview" alt="预览" />
+        <button class="link-btn" id="clearImg" type="button">换一张</button>
+      </div>
+      <div id="pickWrap" class="pick-wrap" style="position:relative">
+        <input type="file" id="fileInput" accept="image/*"
+               style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:3;font-size:0" />
+        <div class="pick-icon">📷</div>
+        <div class="pick-text">点这里选择照片 / 拍照</div>
+        <div class="pick-hint">支持手机相册、电脑文件；也可拖动图片到这里</div>
+      </div>
+    </div>
+    <div class="row gap">
+      <button class="ghost-btn" id="sampleBtn" type="button">示例图片</button>
+      <span class="muted" id="sampleHint"></span>
+    </div>
+  </section>
+
+  <!-- ② 点位与年份 -->
+  <section class="card">
+    <h2>2 · 选择点位与年份</h2>
+    <div class="label">点位（可手动输入经纬度或用定位，不限海域）</div>
+    <div class="chips" id="siteChips"></div>
+    <button class="ghost-btn" id="geoBtn" type="button">📍 用我的位置</button>
+    <div class="muted" id="siteMsg"></div>
+
+    <div class="label" style="margin-top:14px">年份</div>
+    <div class="chips" id="yearChips"></div>
+    <div class="row gap" style="margin-top:8px">
+      <select id="yearSelect" class="select"></select>
+      <span class="muted" id="yearMsg"></span>
+    </div>
+    <div class="row gap" style="margin-top:8px;align-items:center;flex-wrap:wrap">
+      <label class="muted" style="font-size:12px">月份
+        <select id="monthSelect" class="select" style="margin-left:4px"></select>
+      </label>
+      <label class="muted" style="font-size:12px">识别场景
+        <select id="sceneSelect" class="select" style="margin-left:4px">
+          <option value="auto">自动识别场景</option>
+          <option value="aquarium">水族缸/珊瑚缸</option>
+          <option value="reef">海区/水下</option>
+          <option value="lab">实验室/白光</option>
+          <option value="pond">养殖池/育苗基地</option>
+        </select>
+      </label>
+      <span class="muted" id="sceneMsg" style="font-size:11px">不同光源/水质会自动校正后再识别</span>
+    </div>
+
+    <div class="label" style="margin-top:14px">国标评估参数（参考值，可按项目实际修改）</div>
+    <div class="row gap" style="align-items:center;flex-wrap:wrap">
+      <label class="muted" style="font-size:12px">目标珊瑚覆盖率
+        <input id="targetCover" class="select" type="number" min="0" max="100" step="1" value="60" style="width:70px;margin-left:4px" />%
+      </label>
+      <label class="muted" style="font-size:12px">修复前基线
+        <input id="baselineCover" class="select" type="number" min="0" max="100" step="1" value="20" style="width:70px;margin-left:4px" />%
+      </label>
+    </div>
+    <div class="muted" style="font-size:11px;margin-top:4px">
+      国标三级评估需要「目标值」与「修复前基线」才能算恢复率；这里给的是通用量级参考，
+      正式评估请填项目监测方案的真实值。
+    </div>
+  </section>
+
+  <button class="primary-btn" id="goBtn" type="button">开始评估</button>
+  <div id="stateMsg" class="state-msg hidden"></div>
+
+  <div id="results" class="hidden">
+    <section class="card verdict-card" id="verdictCard">
+      <div class="verdict-head">
+        <span class="verdict-kicker">本次研判结论</span>
+        <span class="verdict-badge" id="vCert">—</span>
+      </div>
+      <div class="verdict-main">
+        <div class="v-ring" id="vRing"><div><b id="vConf">—</b><span>置信度</span></div></div>
+        <div class="v-text">
+          <div class="v-cn" id="vCn">—</div>
+          <div class="v-latin" id="vLatin">—</div>
+          <div class="v-chips" id="vChips"></div>
+        </div>
+      </div>
+      <div class="verdict-grid">
+        <div class="vg"><span id="vBleachK">白化判读</span><b id="vBleach">—</b></div>
+        <div class="vg"><span id="vDhwK">当年 DHW</span><b id="vDhw">—</b></div>
+        <div class="vg"><span>气候韧性</span><b id="vRes">—</b></div>
+        <div class="vg"><span>投放优先级</span><b id="vPri">—</b></div>
+      </div>
+      <div class="v-summary" id="vSummary"></div>
+      <div class="v-alts" id="vAlts"></div>
+    </section>
+    <section class="card" id="qualityCard">
+      <h2>拍摄质量闸门</h2>
+      <div class="badge-row"><span id="qBadge" class="badge"></span><span id="qMsg" class="muted"></span></div>
+    </section>
+    <section class="card">
+      <h2>礁区覆盖评估（区域尺度）</h2>
+      <div class="bars" id="coverBars"></div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-v" id="kpiCoral">–</div><div class="kpi-k">珊瑚总覆盖</div></div>
+        <div class="kpi"><div class="kpi-v" id="kpiBleachShare">–</div><div class="kpi-k">占珊瑚的白化比例</div></div>
+      </div>
+    </section>
+    <section class="card" id="bleachCard">
+      <h2>白化状态评估（整图）</h2>
+      <div class="big" id="bleachLabel">–</div>
+      <div class="confbar"><div class="confill" id="bleachConf"></div></div>
+      <div class="muted" id="bleachConfText"></div>
+      <div id="consensusBox" class="hidden"></div>
+      <div class="probs" id="bleachProbs"></div>
+    </section>
+    <section class="card" id="genusCard">
+      <h2>主要珊瑚属</h2>
+      <div class="big" id="genusTop">–</div>
+      <div class="list" id="genusList"></div>
+    </section>
+    <section class="card" id="speciesCard">
+      <h2>珊瑚种类明细（种级结论 + 图鉴信息）</h2>
+      <div class="muted" style="font-size:12px;line-height:1.6">
+        顶部结论卡已给出<b>唯一种级判定</b>（v17 端到端模型 · 952 种级候选 · 属级聚合 + BioCLIP 回退）；
+        本卡列出该属在图鉴库中的种类条目（中文名 / 拉丁名 / 白化风险 / 形态）。
+        种级最终确认建议专家按骨骼形态复核。
+      </div>
+      <div id="speciesList" style="margin-top:10px"></div>
+    </section>
+    <section class="card" id="countCard">
+      <h2>珊瑚个体计数与位置（附加能力）</h2>
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-v" id="kpiCount">–</div><div class="kpi-k">检出个体数</div></div>
+        <div class="kpi"><div class="kpi-v" id="kpiCountMs">–</div><div class="kpi-k">耗时</div></div>
+      </div>
+      <div class="muted" id="countNote">珊瑚色掩膜连通域计数（含白化个体），过滤小面积噪点；连片群生按株径折算。</div>
+    </section>
+    <section class="card" id="climateCard">
+      <h2>环境数据 · 海表热压力（NOAA CRW，含 2026 近实时）</h2>
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-v" id="kpiBaa">–</div><div class="kpi-k">当年官方白化预警等级</div></div>
+        <div class="kpi"><div class="kpi-v" id="kpiDhw">–</div><div class="kpi-k">DHW 峰值（°C-weeks）</div></div>
+      </div>
+      <div class="muted" id="climateNote"></div>
+    </section>
+    <section class="card" id="restCard">
+      <h2>综合研判（保护与恢复优先级）</h2>
+      <div class="scores" id="restScores"></div>
+      <div class="advice" id="restAdvice"></div>
+      <details class="report">
+        <summary>中文保育评估报告</summary>
+        <pre id="reportCn"></pre>
+      </details>
+      <details class="report">
+        <summary>English Conservation Report</summary>
+        <pre id="reportEn"></pre>
+      </details>
+    </section>
+    <section class="card" id="gbCard">
+      <h2>国标研判 · GB/T 45025-2024</h2>
+      <div class="muted" style="font-size:12px;line-height:1.6" id="gbRole"></div>
+      <details class="report" id="gbWorkflowWrap">
+        <summary>① 国标研判流程（AI vs 人工职责）</summary>
+        <div id="gbWorkflow" style="font-size:12px;line-height:1.7"></div>
+      </details>
+      <div style="margin-top:10px">
+        <div class="label">② 指标体系逐项评估（恢复率 / 修复率）</div>
+        <div id="gbIndicators" style="font-size:12px;line-height:1.6"></div>
+      </div>
+      <div style="margin-top:10px">
+        <div class="label">③ 气候韧性（NOAA 热压力胁迫）</div>
+        <div id="gbClimate" style="font-size:12px;line-height:1.7"></div>
+      </div>
+      <div style="margin-top:10px">
+        <div class="label">④ 修复优先级（气候耦合打分）</div>
+        <div id="gbPriority" style="font-size:12px;line-height:1.7"></div>
+      </div>
+      <details class="report" id="gbBenthosWrap">
+        <summary>⑤ 珊瑚属的伴生底栖生物（知识关联，非识别）</summary>
+        <div id="gbBenthos" style="font-size:12px;line-height:1.7"></div>
+      </details>
+    </section>
+    <section class="card" id="agentCard">
+      <h2>🤖 Agent 自主研判</h2>
+      <div class="muted" style="font-size:12px;line-height:1.6">
+        Agent 会自主规划并依次调用「质量闸门 → 分割 → 白化 → 属种 → 国标 → 气候 → 修复优先级」工具，全程留痕。
+      </div>
+      <div class="row gap" style="margin-top:10px;align-items:flex-end">
+        <div style="flex:1">
+          <div class="label">给 Agent 的问题</div>
+          <input id="agentQuestion" class="select" style="width:100%" value="识别白化、珊瑚种类，按国标评估修复优先级和气候韧性" />
+        </div>
+        <button class="ghost-btn" id="agentBtn" type="button">▶ 运行 Agent</button>
+      </div>
+      <div class="muted" id="agentMsg" style="font-size:12px;margin-top:6px">上传图片后可点「运行 Agent」</div>
+      <div id="agentAnswer" style="font-size:13px;line-height:1.7;margin-top:10px"></div>
+      <details class="report" id="agentTraceWrap" style="margin-top:8px">
+        <summary>查看 Agent 执行轨迹（thought → action → observation）</summary>
+        <div id="agentTrace" style="font-size:12px;line-height:1.7"></div>
+      </details>
+      <div class="muted" id="agentTools" style="font-size:11px;margin-top:8px"></div>
+    </section>
+    <section class="card" id="reportCard">
+      <h2>📄 中英文报告下载</h2>
+      <div class="muted" style="font-size:12px;line-height:1.6">
+        完成识别后点这里生成报告：中文 / English，各含网页版（手机直接看）与 PDF。
+        报告含覆盖率、白化、珊瑚属、国标研判、气候韧性、修复优先级与行动建议。
+      </div>
+      <div class="dl-grid">
+        <button type="button" class="dl-btn" id="dlZhHtml" disabled>中文 · 网页版</button>
+        <button type="button" class="dl-btn" id="dlZhPdf" disabled>中文 · PDF</button>
+        <button type="button" class="dl-btn" id="dlEnHtml" disabled>English · Web</button>
+        <button type="button" class="dl-btn" id="dlEnPdf" disabled>English · PDF</button>
+      </div>
+      <div class="row gap" style="margin-top:8px">
+        <button type="button" class="ghost-btn" id="genReportBtn" disabled>生成报告</button>
+        <span class="muted" id="reportDlMsg" style="font-size:12px">先完成一次识别</span>
+      </div>
+    </section>
+    <section class="card">
+      <h2>口径与免责</h2>
+      <div class="muted" id="disclaimer"></div>
+      <div class="muted" id="meta"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <span id="footVer"></span> · 网页版由本地 AI 服务托管（同一套接口，与 APP 版结果一致）
+</footer>
+
+<script src="./app.js?v=20261120k"></script>
+
+<!-- ================= 悬浮精灵 + AI 问答 ================= -->
+<a id="console-entry" class="console-entry" href="/console.html" title="进入智能管护工作台">🧭 管护工作台</a>
+
+<div class="sprite-dock" id="spriteDock">
+  <div class="sprite-bubble" id="spriteBubble" onclick="openChat('你好呀！我是蓝珊精灵 🪸 想问珊瑚的任何知识，或上传一张照片让我看看～')">我是蓝珊精灵，点击问我珊瑚知识 🪸</div>
+  <button class="sprite-btn" id="spriteBtn" onclick="openChat()" title="AI 问答">
+    <img src="./assets/mascot.png" alt="蓝珊精灵" />
+  </button>
+  <div class="sprite-name">蓝珊精灵</div>
+</div>
+
+<div class="chat-panel hidden" id="chatPanel">
+  <div class="chat-head">
+    <img src="./assets/mascot.png" alt="" />
+    <div>
+      <div class="ch-t">蓝珊精灵 · AI 问答</div>
+      <div class="ch-s">珊瑚科普 / 养护知识 · 可带图提问 · 答案带来源</div>
+    </div>
+    <button class="chat-close" onclick="closeChat()">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-foot">
+    <div class="chat-input-row">
+      <button class="chat-add" id="chatAddBtn" title="附一张图片">📷</button>
+      <textarea class="chat-input" id="chatInput" rows="1" placeholder="输入珊瑚问题…（可先附图）"></textarea>
+      <button class="chat-send" id="chatSendBtn">发送</button>
+    </div>
+    <div class="chat-hint">知识库 + 联网检索 · 来源可点击 · 图片会随问题一起发送</div>
+  </div>
+</div>
+<input type="file" id="chatFile" accept="image/*" style="display:none" />
+
+<script>
+/* ---- 精灵气泡轮播 ---- */
+(function(){
+  var tips = [
+    '我是蓝珊精灵，点击问我珊瑚知识 🪸',
+    '试试点我问：珊瑚白化能恢复吗？',
+    '拍照时离珊瑚 1 米、用防水壳效果更好哦 📷',
+    '今天的海况适合下水吗？先看看热压力 🌊'
+  ];
+  var b = document.getElementById('spriteBubble'), i = 0;
+  setInterval(function () {
+    i = (i + 1) % tips.length;
+    b.style.opacity = 0;
+    setTimeout(function () { b.textContent = tips[i]; b.style.opacity = 1; }, 300);
+  }, 6000);
+  b.style.transition = 'opacity .3s';
+  if (new URLSearchParams(location.search).get('console') === '0') {
+    document.getElementById('console-entry').style.display = 'none';
+  }
+})();
+
+/* ---- AI 问答面板（与科普智能问答同一链路 · 来源置顶可点） ---- */
+var chatHist = [];
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+  return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+// 轻量 Markdown：加粗 / 标题 / 列表 → HTML（内容已 esc 过）
+function mdLite(t) {
+  return esc(t)
+    .replace(/^### (.*)$/gm, '<div class="chat-h3">$1</div>')
+    .replace(/^## (.*)$/gm, '<div class="chat-h2">$1</div>')
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/^- (.*)$/gm, '• $1');
+}
+function openChat(greet) {
+  var p = document.getElementById('chatPanel');
+  document.getElementById('spriteDock').style.display = 'none';
+  p.classList.remove('hidden');
+  if (!chatHist.length && greet) { addMsg('bot', greet); }
+  document.getElementById('chatInput').focus();
+}
+function closeChat() {
+  document.getElementById('chatPanel').classList.add('hidden');
+  document.getElementById('spriteDock').style.display = '';
+}
+function addMsg(role, text, img) {
+  var body = document.getElementById('chatBody');
+  var wrap = document.createElement('div');
+  wrap.className = 'chat-row ' + role;
+  var d = document.createElement('div');
+  d.className = 'chat-msg ' + role;
+  if (img) { var im = document.createElement('img'); im.className = 'chat-img'; im.src = img; d.appendChild(im); }
+  var tc = document.createElement('div');
+  tc.className = 'chat-text'; tc.innerHTML = mdLite(text);
+  d.appendChild(tc); wrap.appendChild(d); body.appendChild(wrap);
+  body.scrollTop = body.scrollHeight;
+  return d;
+}
+// 来源卡片：置顶、可点击；无 url 的知识库/图鉴来源以标签形式展示
+function addSourcesBefore(node, srcs) {
+  if (!srcs || !srcs.length) return;
+  var wrap = document.createElement('div');
+  wrap.className = 'chat-row bot';
+  var box = document.createElement('div');
+  box.className = 'chat-srcs';
+  var head = document.createElement('div');
+  head.className = 'chat-srcs-h';
+  head.textContent = '📎 参考来源 · ' + srcs.length + ' 条';
+  box.appendChild(head);
+  var grid = document.createElement('div');
+  grid.className = 'chat-src-grid';
+  srcs.slice(0, 6).forEach(function (s, i) {
+    var title = (typeof s === 'string' ? s : (s.title || s.url || ''));
+    var url = (typeof s === 'string' ? '' : (s.url || ''));
+    var type = (typeof s === 'string' ? '来源' : (s.type || '来源'));
+    var el = document.createElement(url ? 'a' : 'span');
+    el.className = 'chat-src';
+    if (url) { el.href = url; el.target = '_blank'; el.rel = 'noopener'; }
+    el.innerHTML = '<span class="chat-src-i">' + (i + 1) + '</span>' +
+      '<span class="chat-src-t">' + esc(title.slice(0, 44)) + '</span>' +
+      '<span class="chat-src-tag">' + esc(type) + '</span>';
+    grid.appendChild(el);
+  });
+  box.appendChild(grid); wrap.appendChild(box);
+  document.getElementById('chatBody').insertBefore(wrap, node.parentNode);
+}
+var chatImgData = null;
+document.getElementById('chatAddBtn').onclick = function () { document.getElementById('chatFile').click(); };
+document.getElementById('chatFile').onchange = function (e) {
+  var f = e.target.files[0];
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function () {
+    chatImgData = r.result.split(',')[1];
+    document.getElementById('chatAddBtn').innerHTML = '<img src="' + r.result + '" alt="附图"/>';
+  };
+  r.readAsDataURL(f);
+};
+function chatContext() {
+  // 把当前识别结果带上，问答与科普/识别同源（window.__lastAnalysis 由 app.js 写入）
+  var a = window.__lastAnalysis;
+  if (!a) return null;
+  return { agent: a.agent, bleaching: a.bleaching, climate: a.climate,
+           priority: a.priority, unifiedBleach: a.unifiedBleach,
+           lat: a.__lat, lon: a.__lon, year: a.__year };
+}
+function chatSend() {
+  var inp = document.getElementById('chatInput');
+  var q = inp.value.trim();
+  if (!q && !chatImgData) return;
+  addMsg('user', q || '（看这张照片）', chatImgData ? 'data:image/jpeg;base64,' + chatImgData : null);
+  inp.value = ''; chatHist.push({ role: 'user', text: q });
+  var sendBtn = document.getElementById('chatSendBtn');
+  sendBtn.disabled = true;
+  var pend = addMsg('bot', chatImgData ? '正在看照片…' : '正在检索知识库与联网资料…');
+  pend.classList.add('pending');
+  var payload = { question: q || '请描述这张珊瑚照片的情况', sessionId: 'web-' + Date.now() };
+  if (chatImgData) payload.imageBase64 = chatImgData;
+  var ctx = chatContext(); if (ctx) payload.context = ctx;
+  chatImgData = null;
+  document.getElementById('chatAddBtn').textContent = '📷';
+  fetch('/agent/v2/chat', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(function (r) { return r.json(); }).then(function (j) {
+    pend.remove();
+    var d = addMsg('bot', j.answer || j.reply || '（没有回答，换个问法试试）');
+    if (j.sources && j.sources.length) addSourcesBefore(d, j.sources);  // 来源置顶
+    sendBtn.disabled = false;
+  }).catch(function (e) {
+    pend.remove();
+    addMsg('bot', '网络出错了：' + e.message);
+    sendBtn.disabled = false;
+  });
+}
+document.getElementById('chatSendBtn').onclick = chatSend;
+document.getElementById('chatInput').addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); chatSend(); }
+});
+</script>
+</body>
+</html>

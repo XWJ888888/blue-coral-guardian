@@ -1,0 +1,59 @@
+# ============================================================
+# 蓝珊 · 珊瑚卫士  —  GitHub 仓库忽略规则
+# 原则：源码 + 训练好的轻量权重全进仓库；底座大模型/原始数据/生成物用下载脚本重建
+# ============================================================
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# ---- 本地环境 / 密钥 ----
+.env
+.env.*
+coral-venv/
+*.log
+
+# ---- 底座大模型权重（体积 >100MB，GitHub 单文件上限；用 fetch 脚本重建）----
+MODELS/
+*.safetensors
+*.bin
+*.pt
+*.onnx
+*.corrupt.bak
+
+# ---- 原始训练数据 / 大数据集（iNaturalist/GBIF/Coralscapes 原始 parquet）----
+data/raw/
+data/yolo_coral/images/
+data/yolo_coral/labels/
+data/thirdparty_bleach/
+data/species_eval/
+data/corals/img_cache/
+data/species_corpus/
+data/noaa/
+data/noaa_live/
+data/noaa_bleaching/
+data/cots/
+*.parquet
+
+# ---- 运行时产物 / 缓存 ----
+data/agent/agent_memory.db
+data/agent/_backup_*/
+web/reports/
+logs/
+runs/
+reports/
+
+# ---- 中间文件 / 编辑器 ----
+.DS_Store
+Thumbs.db
+*.tmp
+
+# ---- 备份/临时文件(本次更新产生) ----
+*.bak_*
+*.bak-*
+*.bak
+data/fauna_corpus/

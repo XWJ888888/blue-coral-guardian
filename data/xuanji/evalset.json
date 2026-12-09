@@ -1,0 +1,66 @@
+[
+  {
+    "q": "西沙 1998 年热压力如何？",
+    "expect_id": "noaa-live:1998",
+    "keywords": [
+      "1998",
+      "DHW",
+      "BAA"
+    ]
+  },
+  {
+    "q": "2024 年 NOAA 白化警报等级是什么？",
+    "expect_id": "noaa-live:2024",
+    "keywords": [
+      "2024",
+      "BAA"
+    ]
+  },
+  {
+    "q": "GB/T 45025-2024 白化率和死亡率怎么统计？",
+    "expect_source": "GB/T 45025-2024",
+    "keywords": [
+      "白化率",
+      "死亡率"
+    ]
+  },
+  {
+    "q": "珊瑚礁修复效果分几级？",
+    "expect_source": "GB/T 45025-2024",
+    "keywords": [
+      "优",
+      "良",
+      "中",
+      "差"
+    ]
+  },
+  {
+    "q": "鹿角珊瑚属的白化风险怎样？",
+    "expect_kind": "coral",
+    "keywords": [
+      "鹿角",
+      "Acropora"
+    ]
+  },
+  {
+    "q": "长棘海星是珊瑚的天敌吗？有什么危害？",
+    "expect_kind": "fauna",
+    "keywords": [
+      "长棘海星",
+      "珊瑚"
+    ]
+  },
+  {
+    "q": "NOAA 的 DHW 是什么含义？",
+    "keywords": [
+      "DHW",
+      "热压力"
+    ]
+  },
+  {
+    "q": "蓝珊的珊瑚图鉴收录了多少种？",
+    "keywords": [
+      "种"
+    ]
+  }
+]

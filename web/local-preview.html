@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>玄玑 · 珊瑚礁保育大模型 · 专业研判工作台</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:#061722;color:#dbeaf0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px}
+  .app{display:flex;min-height:100vh}
+  /* ---------- 侧栏 ---------- */
+  aside{width:252px;flex:0 0 252px;background:linear-gradient(180deg,#0b2b3e,#071d2b);border-right:1px solid rgba(120,200,220,.12);padding:22px 14px;display:flex;flex-direction:column}
+  .logo{display:flex;align-items:center;gap:11px;padding:4px 8px 20px}
+  .sigil{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#1d7c86,#13445c);display:grid;place-items:center;font-size:21px;color:#7ff0db;border:1px solid rgba(120,235,215,.32)}
+  .logo b{font-size:16px;letter-spacing:1px;color:#eaf6fa}
+  .logo small{display:block;color:#6f9cb0;font-size:10px;margin-top:2px;letter-spacing:.5px}
+  .nav-label{color:#5d8598;font-size:10px;letter-spacing:2px;padding:10px 10px 8px}
+  .nav{display:flex;flex-direction:column;gap:4px}
+  .nav button{display:flex;align-items:center;gap:10px;text-align:left;background:transparent;color:#9dbccb;border:1px solid transparent;border-radius:9px;padding:10px;cursor:pointer;font-size:13px;transition:.15s;width:100%}
+  .nav button:hover{background:rgba(90,190,210,.07);color:#d5eef5}
+  .nav button.on{background:linear-gradient(90deg,rgba(43,191,169,.18),rgba(43,191,169,.05));border-color:rgba(43,191,169,.32);color:#c9f6ec}
+  .nav .ic{width:26px;height:26px;flex:0 0 26px;border-radius:7px;display:grid;place-items:center;background:rgba(120,200,220,.09);font-weight:700;font-size:12px;color:#7fd6c8}
+  .nav button.on .ic{background:#2bbfa9;color:#06252b}
+  .side-foot{margin-top:auto;padding:12px 10px;border-top:1px solid rgba(120,200,220,.1);color:#5d8598;font-size:11px;line-height:1.7}
+  .side-foot b{color:#8fe6d8;font-weight:600}
+  /* ---------- 主区 ---------- */
+  main{flex:1;min-width:0;display:flex;flex-direction:column}
+  header{padding:20px 30px 16px;border-bottom:1px solid rgba(120,200,220,.1);display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;background:rgba(8,28,41,.5)}
+  header h1{font-size:19px;font-weight:650;color:#eaf6fa}
+  header p{color:#7fa9bb;font-size:12px;margin-top:5px;max-width:760px;line-height:1.6}
+  .badges{display:flex;gap:7px;flex-wrap:wrap}
+  .badge{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(52,214,196,.08);border:1px solid rgba(52,214,196,.25);color:#8fe6d8;white-space:nowrap}
+  .badge.blue{background:rgba(88,184,255,.08);border-color:rgba(88,184,255,.25);color:#a5d3ff}
+  .work{padding:24px 30px 40px;display:grid;grid-template-columns:340px 1fr;gap:20px;flex:1}
+  @media(max-width:1080px){.work{grid-template-columns:1fr}}
+  .panel{background:rgba(11,40,62,.6);border:1px solid rgba(110,195,215,.14);border-radius:14px;padding:20px}
+  .panel h2{font-size:14px;color:#cfe9f1;display:flex;align-items:center;gap:8px;margin-bottom:16px;font-weight:620}
+  .panel h2::before{content:"";width:3px;height:14px;border-radius:2px;background:#2bbfa9}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12px;color:#93b8c8;margin-bottom:6px}
+  .field .hint{font-size:10px;color:#5d8598;margin-top:4px;line-height:1.5}
+  input,select,button{font-family:inherit;font-size:13px;outline:none}
+  input,select{width:100%;background:#071e30;border:1px solid rgba(120,195,215,.2);color:#e8f4f8;border-radius:8px;padding:9px 10px}
+  input:focus,select:focus{border-color:#2bbfa9;box-shadow:0 0 0 3px rgba(43,191,169,.1)}
+  .unit{position:relative}
+  .unit span{position:absolute;right:10px;top:9px;color:#6f9cb0;font-size:11px;pointer-events:none}
+  .unit input{padding-right:52px}
+  .run{width:100%;padding:11px;border:none;border-radius:9px;background:linear-gradient(135deg,#2bbfa9,#1c8fa8);color:#04222b;font-weight:700;cursor:pointer;margin-top:6px}
+  .run:hover{filter:brightness(1.1)}
+  .basis-box{margin-top:16px;padding:10px 12px;border-radius:8px;background:rgba(88,184,255,.05);border:1px solid rgba(88,184,255,.14);font-size:10px;color:#7fa9bb;line-height:1.6}
+  .basis-box b{color:#a5d3ff}
+  /* 报告 */
+  .report{min-width:0}
+  .empty{display:grid;place-items:center;height:340px;color:#5d8598;text-align:center;line-height:2}
+  .empty .big{font-size:40px;color:#2b5b70;margin-bottom:6px}
+  .grade-bar{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:12px;background:rgba(4,18,29,.55);border:1px solid rgba(110,195,215,.12);margin-bottom:18px}
+  .gauge{width:66px;height:66px;flex:0 0 66px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:750;border:3px solid}
+  .gauge.green{color:#5fe0a8;border-color:#5fe0a8;background:rgba(95,224,168,.08)}
+  .gauge.blue{color:#7fc9ff;border-color:#7fc9ff;background:rgba(127,201,255,.08)}
+  .gauge.amber{color:#ffc46b;border-color:#ffc46b;background:rgba(255,196,107,.08)}
+  .gauge.red{color:#ff8a7a;border-color:#ff8a7a;background:rgba(255,138,122,.08)}
+  .gauge.muted{color:#8fa9b5;border-color:#8fa9b5;background:rgba(143,169,181,.08)}
+  .grade-txt h3{font-size:17px;color:#eaf6fa;font-weight:650}
+  .grade-txt p{color:#8fb3c4;font-size:12px;margin-top:5px;line-height:1.6}
+  .sec{margin-bottom:18px}
+  .sec h4{font-size:12px;color:#7fa9bb;letter-spacing:1px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .sec h4::before{content:"";width:5px;height:5px;border-radius:50%;background:#2bbfa9}
+  .find{padding:11px 14px;border-left:2px solid #2bbfa9;background:rgba(43,191,169,.05);border-radius:0 8px 8px 0;margin-bottom:8px;font-size:13px;line-height:1.7;color:#d3e8ef}
+  .cite{font-size:10px;color:#6f9cb0;margin-left:6px}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(120,200,220,.09)}
+  th{color:#6f9cb0;font-weight:500;font-size:10px;letter-spacing:.5px}
+  td{color:#d3e8ef;vertical-align:top;line-height:1.5}
+  td.hint{color:#7fa9bb;font-size:11px}
+  .st{display:inline-block;padding:2px 7px;border-radius:5px;font-size:10px;background:rgba(127,201,255,.1);color:#a5d3ff;white-space:nowrap}
+  .acts{display:flex;flex-direction:column;gap:8px}
+  .act{display:flex;gap:11px;align-items:flex-start;padding:11px 13px;background:rgba(4,18,29,.5);border:1px solid rgba(110,195,215,.1);border-radius:9px}
+  .pr{flex:0 0 auto;font-size:10px;padding:3px 8px;border-radius:5px;font-weight:600}
+  .pr.立即{background:rgba(255,138,122,.14);color:#ff8a7a}
+  .pr.短期{background:rgba(255,196,107,.13);color:#ffc46b}
+  .pr.长期{background:rgba(95,224,168,.12);color:#5fe0a8}
+  .act div{font-size:12px;line-height:1.6;color:#d3e8ef}
+  .cav{font-size:11px;color:#8fb3c4;background:rgba(255,196,107,.06);border:1px solid rgba(255,196,107,.15);border-radius:8px;padding:10px 13px;margin-bottom:6px;line-height:1.6}
+  .narr{font-size:12px;color:#a9cbd8;line-height:1.8;padding:12px 14px;background:rgba(88,184,255,.05);border-radius:9px;border:1px solid rgba(88,184,255,.12)}
+  .srcs{display:flex;flex-wrap:wrap;gap:6px}
+  .src{font-size:10px;padding:6px 9px;border-radius:6px;background:rgba(52,214,196,.06);border:1px solid rgba(52,214,196,.16);color:#8fe6d8;cursor:pointer}
+  .src:hover{background:rgba(52,214,196,.14)}
+  .src.exact{border-color:rgba(255,196,107,.3);color:#ffc46b}
+  .loading{color:#7fa9bb;padding:30px;text-align:center}
+  /* ---------- 多模态影像证据 ---------- */
+  .upload{border:1px dashed rgba(52,214,196,.38);border-radius:10px;padding:14px;text-align:center;margin-bottom:14px;background:rgba(52,214,196,.04);cursor:pointer;transition:.15s}
+  .upload:hover{background:rgba(52,214,196,.1);border-color:#2bbfa9}
+  .upload .ic{font-size:22px;color:#7ff0db;display:block;margin-bottom:4px}
+  .upload .t{font-size:12px;color:#a9cbd8;line-height:1.6}
+  .upload .s{font-size:10px;color:#5d8598;margin-top:3px}
+  .upload input{display:none}
+  .thumb{width:100%;max-height:150px;object-fit:cover;border-radius:8px;margin-top:8px;border:1px solid rgba(120,200,220,.15)}
+  .ev-chip{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;background:rgba(88,184,255,.05);border:1px solid rgba(88,184,255,.13);margin-bottom:6px;font-size:11px}
+  .ev-chip b{color:#cfe9f1;font-weight:600;flex:0 0 92px}
+  .ev-chip .v{color:#8fe6d8;flex:1}
+  .ev-chip .cf{color:#6f9cb0;font-size:10px}
+  .evidence-box{margin-top:16px;padding:12px;border-radius:9px;background:rgba(4,18,29,.5);border:1px solid rgba(110,195,215,.12)}
+  .evidence-box h5{font-size:11px;color:#7fa9bb;letter-spacing:1px;margin-bottom:9px}
+  /* ===== v0.5 结构化图表 ===== */
+  .chart-box{margin-top:16px;padding:14px;border-radius:9px;background:rgba(16,58,94,.28);border:1px solid rgba(110,195,215,.18)}
+  .chart-box h5{font-size:12.5px;color:#a9d5f5;font-weight:700;margin-bottom:4px}
+  .chart-box .ch-sub{font-size:10.5px;color:#6f9cb0;line-height:1.5;margin-bottom:12px}
+  .ch-brow{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .ch-blab{flex:0 0 110px;font-size:10.5px;color:#9db8c8;text-align:right}
+  .ch-track{flex:1;height:12px;background:rgba(120,170,210,.10);border-radius:99px;overflow:hidden}
+  .ch-fill{display:block;height:100%;border-radius:99px;transition:width .5s ease}
+  .ch-bval{flex:0 0 78px;font-size:10.5px;color:#cfe9f1;font-weight:600}
+  .ch-lbox{position:relative;height:110px;display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid rgba(120,170,210,.25);padding:0 2px}
+  .ch-tick{flex:1;min-width:3px;border-radius:2px 2px 0 0}
+  .ch-band{position:absolute;left:0;right:0;border-top:1px dashed rgba(255,120,100,.55);font-size:9px;color:#ff9c8a;padding-top:1px}
+  .ch-laxis{display:flex;justify-content:space-between;font-size:9.5px;color:#6f9cb0;padding-top:5px}
+  .ch-strack{position:relative;height:9px;margin:30px 8px 34px;background:linear-gradient(90deg,#2E8B6B,#D98A17 55%,#C0392B);border-radius:99px}
+  .ch-sband{position:absolute;top:-16px;transform:translateX(-50%);font-size:9px;color:#8aa5b5}
+  .ch-sband::after{content:'';position:absolute;left:50%;top:12px;width:1px;height:8px;background:#8aa5b5}
+  .ch-smark{position:absolute;top:-9px;transform:translateX(-50%)}
+  .ch-smv{font-size:10px;font-weight:700;color:#fff;background:#1d5c9e;border-radius:99px;padding:3px 9px;white-space:nowrap}
+  .ch-smark::after{content:'';position:absolute;left:50%;top:17px;width:8px;height:8px;background:#1d5c9e;border:2px solid #fff;border-radius:50%;transform:translateX(-50%)}
+  .ch-smlab{text-align:center;font-size:11px;color:#a9d5f5;font-weight:600}
+  .ch-stage{position:relative;padding:0 0 14px 18px}
+  .ch-stage::before{content:'';position:absolute;left:4px;top:6px;bottom:4px;width:1px;background:rgba(110,195,215,.25)}
+  .ch-sdot{position:absolute;left:0;top:3px;width:9px;height:9px;background:#58b8ff;border:2px solid rgba(88,184,255,.25);border-radius:50%}
+  .ch-shead{display:flex;gap:8px;align-items:baseline}
+  .ch-slab{font-size:11.5px;color:#cfe9f1;font-weight:700}
+  .ch-sspan{font-size:10px;color:#58b8ff;font-weight:600}
+  .ch-sdet{font-size:10px;color:#8aa5b5;line-height:1.6;margin-top:3px}
+  .ch-src{font-size:9.5px;color:#5d8598;padding-top:8px}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo"><div class="sigil">玑</div><div><b>玄玑</b><small>REEF CONSERVATION MODEL</small></div></div>
+    <div class="nav-label">专业研判专家</div>
+    <div class="nav" id="nav"></div>
+    <div class="side-foot">
+      模型 <b>玄玑 v<span id="verS">0.1.0</span></b><br>
+      知识底座 <b id="docsS">—</b> 条 · 后端 <b id="beS">—</b><br>
+      判定由确定性规则生成，LLM 仅做语言组织
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div><h1 id="exTitle">专业研判工作台</h1><p id="exDesc">加载中…</p></div>
+      <div class="badges"><span class="badge" id="badgeBasis">依据口径</span><span class="badge blue">GB/T 45025-2024 · NOAA CRW</span></div>
+    </header>
+
+    <div class="work">
+      <section class="panel">
+        <h2>研判参数</h2>
+        <label class="upload" id="upZone">
+          <span class="ic">▣</span>
+          <span class="t">上传水下影像 · 证据自动注入研判</span>
+          <span class="s">图像 → 覆盖度/白化/属种/敌害证据 → 领域推理</span>
+          <input type="file" id="imgFile" accept="image/*">
+          <img class="thumb" id="imgThumb" style="display:none">
+        </label>
+        <div id="form"></div>
+        <button class="run" onclick="run()">运行研判</button>
+        <div class="basis-box">依据口径：<b id="basisTxt">—</b></div>
+      </section>
+
+      <section class="panel report" id="report">
+        <div class="empty"><div><div class="big">◈</div>选择专家并填写参数，点击「运行研判」<br>输出含等级判定、指标、响应动作与可追溯依据</div></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+const $=(id)=>document.getElementById(id)
+const esc=(s)=>String(s==null?'':s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+let FLOWS=[], current=null, LAST_ANALYSIS=null
+
+async function init(){
+  const s=await fetch('/xuanji/status').then(r=>r.json())
+  $('verS').textContent=s.version; $('docsS').textContent=s.knowledge.docs; $('beS').textContent=s.backend
+  const d=await fetch('/workbench/flows').then(r=>r.json())
+  FLOWS=d.flows
+  $('nav').innerHTML=FLOWS.map((f,i)=>`<button class="${i===0?'on':''}" data-id="${f.id}" onclick="pick('${f.id}')"><span class="ic">${f.icon}</span>${esc(f.name)}</button>`).join('')
+  pick(FLOWS[0].id)
+  $('imgFile').addEventListener('change',uploadImg)
+}
+
+function pick(id){
+  current=FLOWS.find(f=>f.id===id)
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.id===id))
+  $('exTitle').textContent=current.name
+  $('exDesc').textContent=current.desc
+  $('badgeBasis').textContent='依据 '+current.basis.split('·')[0].trim()
+  $('basisTxt').textContent=current.basis
+  $('form').innerHTML=current.fields.map(f=>{
+    const v=f.default
+    if(f.type==='select') return `<div class="field"><label>${esc(f.label)}</label><select id="f_${f.key}">${f.options.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>${f.help?`<div class="hint">${esc(f.help)}</div>`:''}</div>`
+    return `<div class="field"><label>${esc(f.label)}</label><div class="unit"><input id="f_${f.key}" type="number" value="${v}" step="any"><span>${esc(f.unit||'')}</span></div>${f.help?`<div class="hint">${esc(f.help)}</div>`:''}</div>`
+  }).join('')
+  $('report').innerHTML='<div class="empty"><div><div class="big">◈</div>参数已就绪，点击「运行研判」<br>输出含等级判定、指标、响应动作与可追溯依据</div></div>'
+}
+
+async function uploadImg(){
+  const file=$('imgFile').files[0]
+  if(!file) return
+  const rd=new FileReader()
+  rd.onload=async(ev)=>{
+    $('imgThumb').src=ev.target.result; $('imgThumb').style.display='block'
+    $('report').innerHTML='<div class="loading">视觉工具链解析影像中…（覆盖度 / 白化 / 属种 / 敌害 / 热压力）</div>'
+    const fd=new FormData(); fd.append('file',file); fd.append('siteName','珊瑚礁监测区')
+    try{
+      const a=await fetch('/analyze',{method:'POST',body:fd}).then(x=>x.json())
+      if(!a.success && !a.cover){ $('report').innerHTML='<div class="loading">影像识别未通过：'+esc(a.error||'未知原因')+'</div>'; return }
+      LAST_ANALYSIS=a
+      // 自动切到影像联合研判专家
+      if(FLOWS.some(f=>f.id==='perceive')) pick('perceive')
+      $('report').innerHTML='<div class="loading">影像证据已就绪，点击「运行研判」开始联合研判</div>'
+    }catch(e){ $('report').innerHTML='<div class="loading">影像识别失败：'+esc(e.message)+'</div>' }
+  }
+  rd.readAsDataURL(file)
+}
+
+async function run(){
+  const inputs={}
+  current.fields.forEach(f=>{ const el=$('f_'+f.key); if(el) inputs[f.key]=f.type==='number'?Number(el.value):el.value })
+  const body={flow:current.id,inputs,polish:true}
+  if(LAST_ANALYSIS) body.analysis=LAST_ANALYSIS
+  $('report').innerHTML='<div class="loading">专家研判中…（确定性规则计算 + 证据检索 + 语言组织）</div>'
+  const r=await fetch('/workbench/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(x=>x.json())
+  if(!r.ok){ $('report').innerHTML='<div class="loading">研判失败：'+esc(r.error)+'</div>'; return }
+  render(r)
+}
+
+function renderChart(c){
+  if(!c||!c.kind) return ''
+  const T={good:'#2E8B6B',info:'#2E6EAE',warn:'#D98A17',bad:'#C0392B',muted:'#8B9AAA'}
+  let body=''
+  if(c.kind==='bars'){
+    body=(c.series||[]).map(s=>`<div class="ch-brow"><span class="ch-blab">${esc(s.label)}</span>
+      <span class="ch-track"><span class="ch-fill" style="width:${s.pct||0}%;background:${T[s.tone]||T.info}"></span></span>
+      <span class="ch-bval">${esc(s.display||'')}</span></div>`).join('')
+  }else if(c.kind==='line'){
+    const ticks=(c.series||[]).map(s=>`<span class="ch-tick" style="height:${s.pct||0}%;background:${T[s.tone]||T.info}" title="${esc(s.label)}：${s.value}"></span>`).join('')
+    const bands=(c.bands||[]).map(b=>`<div class="ch-band" style="bottom:${b.pct||0}%">${esc(b.label)}</div>`).join('')
+    body=`<div class="ch-lbox">${bands}${ticks}</div><div class="ch-laxis"><span>1985</span><span>2026</span></div>`
+  }else if(c.kind==='scale'){
+    const m=c.marker||{}
+    const bands=(c.bands||[]).map(b=>`<div class="ch-sband" style="left:${b.pct||0}%">${esc(b.label)}</div>`).join('')
+    body=`<div class="ch-strack">${bands}<div class="ch-smark" style="left:${m.pct||0}%"><span class="ch-smv">${esc(m.value||'')}</span></div></div>
+      <div class="ch-smlab">当前判定：${esc(m.label||'')}</div>`
+  }else if(c.kind==='timeline'){
+    body=(c.stages||[]).map(s=>`<div class="ch-stage"><span class="ch-sdot"></span>
+      <div class="ch-shead"><span class="ch-slab">${esc(s.label)}</span><span class="ch-sspan">${esc(s.span)}</span></div>
+      <div class="ch-sdet">${esc(s.detail)}</div></div>`).join('')
+  }
+  return `<div class="chart-box"><h5>◈ ${esc(c.title)}</h5><p class="ch-sub">${esc(c.subtitle||'')}</p>${body}<p class="ch-src">数据口径：${esc(c.sourceNote||'')}</p></div>`
+}
+
+function render(d){
+  const g=d.grade||{}
+  const metrics=d.metrics||[], acts=d.actions||[], finds=d.findings||[]
+  $('report').innerHTML=`
+    <div class="grade-bar">
+      <div class="gauge ${g.color||'muted'}">${esc(g.label||'—')}</div>
+      <div class="grade-txt"><h3>${esc(d.headline||'')}</h3><p>${esc(d.expert||'')} · ${d.latencyMs||0} ms · ${(d.sources||[]).length} 条依据${d.narrative?' · 含语言解读':''}</p></div>
+    </div>
+    ${d.narrative?`<div class="sec"><h4>技术解读</h4><div class="narr">${esc(d.narrative)}</div></div>`:''}
+    ${renderChart(d.chart)}
+    ${(d.evidence||[]).length?`<div class="evidence-box"><h5>◈ 影像证据（视觉工具链抽取 · ${d.multimodal?'已注入':'展示'}</h5>${(d.evidence||[]).map(e=>`<div class="ev-chip"><b>${esc(e.name)}</b><span class="v">${esc(e.value)}${e.unit?' '+esc(e.unit):''}</span><span class="cf">${Math.round((e.confidence||0)*100)}% · ${esc(e.source)}</span></div>`).join('')}${(d.inputProvenance&&Object.keys(d.inputProvenance).length)?`<div style="font-size:10px;color:#5d8598;margin-top:7px">输入来源：${Object.entries(d.inputProvenance).map(([k,v])=>esc(k)+'←'+esc(v)).join(' · ')}</div>`:''}</div>`:''}
+    <div class="sec"><h4>研判要点</h4>${finds.map(f=>`<div class="find">${esc(f.text)}<span class="cite">【${esc(f.basis)}】</span></div>`).join('')}</div>
+    <div class="sec"><h4>指标与判定</h4><table><thead><tr><th>指标</th><th>数值</th><th>判定</th><th>口径说明</th></tr></thead><tbody>
+      ${metrics.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.value)} ${esc(m.unit||'')}</td><td><span class="st">${esc(m.status)}</span></td><td class="hint">${esc(m.hint||m.basis||'')}</td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="sec"><h4>响应动作</h4><div class="acts">${acts.map(a=>`<div class="act"><span class="pr ${esc(a.priority)}">${esc(a.priority)}</span><div>${esc(a.item)}<span class="cite">【${esc(a.basis)}】</span></div></div>`).join('')}</div></div>
+    ${(d.caveats||[]).length?`<div class="sec"><h4>局限与前提</h4>${d.caveats.map(c=>`<div class="cav">${esc(c)}</div>`).join('')}</div>`:''}
+    <div class="sec"><h4>依据溯源（点击：黄=结论直接引用，青=检索证据）</h4><div class="srcs">${(d.sources||[]).map(s=>`<span class="src ${s.exact?'exact':''}" title="${esc(s.title)}｜${esc(s.source)}">${esc(s.id)}</span>`).join('')}</div></div>`
+}
+init()
+</script>
+</body>
+</html>
