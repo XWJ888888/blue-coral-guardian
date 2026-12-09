@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- 海葵 · 伪3D（放射触手 + 体积渐变 + 发光柱芯） -->
+  <defs>
+    <radialGradient id="anSh" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#052B3F" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#052B3F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="anT1" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#8A3E86"/>
+      <stop offset=".55" stop-color="#C86AAE"/>
+      <stop offset="1" stop-color="#F0A9D4"/>
+    </linearGradient>
+    <linearGradient id="anT2" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#6E2F76"/>
+      <stop offset=".6" stop-color="#A85598"/>
+      <stop offset="1" stop-color="#DD8FC0"/>
+    </linearGradient>
+    <radialGradient id="anDisc" cx=".5" cy=".42" r=".62">
+      <stop offset="0" stop-color="#FFD9EC"/>
+      <stop offset=".5" stop-color="#E393C4"/>
+      <stop offset="1" stop-color="#8A3E86"/>
+    </radialGradient>
+    <radialGradient id="anGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFB7DC" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#FFB7DC" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="100" cy="172" rx="66" ry="12" fill="url(#anSh)"/>
+
+  <!-- 外圈触手（深） -->
+  <g fill="url(#anT2)" stroke-linecap="round">
+    <path d="M100 118 C70 112 48 96 34 70 L42 62 C60 82 80 98 104 106 Z"/>
+    <path d="M100 118 C130 112 152 96 166 70 L158 62 C140 82 120 98 96 106 Z"/>
+    <path d="M84 122 C58 124 36 136 20 158 L30 166 C46 142 66 128 88 122 Z"/>
+    <path d="M116 122 C142 124 164 136 180 158 L170 166 C154 142 134 128 112 122 Z"/>
+    <path d="M92 116 C82 96 78 74 80 50 L92 48 C92 70 96 90 104 108 Z"/>
+    <path d="M108 116 C118 96 122 74 120 50 L108 48 C108 70 104 90 96 108 Z"/>
+  </g>
+
+  <!-- 中圈触手（亮） -->
+  <g fill="url(#anT1)" stroke-linecap="round">
+    <path d="M100 122 C84 108 76 88 78 62 L90 60 C90 82 94 100 104 114 Z"/>
+    <path d="M100 122 C116 108 124 88 122 62 L110 60 C110 82 106 100 96 114 Z"/>
+    <path d="M96 124 C80 122 64 126 48 140 L54 150 C68 136 84 130 100 130 Z"/>
+    <path d="M104 124 C120 122 136 126 152 140 L146 150 C132 136 116 130 100 130 Z"/>
+    <path d="M90 120 C76 132 66 146 62 164 L74 168 C80 150 90 136 100 128 Z"/>
+    <path d="M110 120 C124 132 134 146 138 164 L126 168 C120 150 110 136 100 128 Z"/>
+  </g>
+
+  <!-- 光晕 -->
+  <circle cx="100" cy="108" r="46" fill="url(#anGlow)"/>
+
+  <!-- 中心盘 -->
+  <ellipse cx="100" cy="112" rx="34" ry="28" fill="url(#anDisc)"/>
+  <ellipse cx="100" cy="110" rx="24" ry="18" fill="#FFF0F7" opacity=".8"/>
+  <ellipse cx="100" cy="112" rx="13" ry="10" fill="#C86AAE"/>
+  <ellipse cx="100" cy="112" rx="7" ry="5" fill="#8A3E86"/>
+
+  <!-- 触手尖端高光 -->
+  <g fill="#FFE3F2">
+    <circle cx="80" cy="50" r="2.6" opacity=".9"/>
+    <circle cx="120" cy="50" r="2.6" opacity=".9"/>
+    <circle cx="38" cy="66" r="2.4" opacity=".8"/>
+    <circle cx="162" cy="66" r="2.4" opacity=".8"/>
+    <circle cx="24" cy="160" r="2" opacity=".7"/>
+    <circle cx="176" cy="160" r="2" opacity=".7"/>
+    <circle cx="66" cy="166" r="2" opacity=".7"/>
+    <circle cx="134" cy="166" r="2" opacity=".7"/>
+  </g>
+</svg>

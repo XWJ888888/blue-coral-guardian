@@ -1,0 +1,521 @@
+
+/* ==== app.wxss ==== */
+/* ============ 蓝珊小程序 全局样式 ============ */
+/* 设计变量与官网（蓝珊APP.html）保持一致 */
+
+/* ===== 海洋科技风设计 token（2026-12 高级化升级）=====
+ * 升级方向（对标 NOAA Coral Reef Watch / Apple 系海洋产品的克制高级感）：
+ * · 主色更深更稳（深海军蓝），品牌感与可读性同时提升
+ * · 文字对比度拉高：标题近黑墨色，层级一眼分明（更清晰）
+ * · 点缀色克制：暖金只用于认证/成就类重点，珊瑚色低饱和
+ * · 卡片阴影更柔更薄：大圆角 + 低透明度深蓝投影（更大气的层次） */
+.coral-page{
+  --primary: #1E5AA6;        /* 深海军蓝（主色） */
+  --primary-dark: #143D75;   /* 墨蓝，标题/重点 */
+  --primary-light: #4E86C8;  /* 灰蓝，图标底纹 */
+  --accent: #3E9BC9;         /* 冰蓝（偏青，替代荧光青） */
+  --coral: #C97856;          /* 低饱和珊瑚色 */
+  --coral-light: #E0A58C;
+  --bg: #F0F5FA;             /* 冷雾蓝白 */
+  --card: #FFFFFF;           /* 纯白卡片 */
+  --text: #14212E;           /* 近黑墨色，主文字（高对比） */
+  --text2: #4A5A6A;          /* 次要文字 */
+  --text3: #8B9AAA;          /* 浅灰 */
+  --border: #DFE8F0;         /* 极淡灰蓝分隔线 */
+  --green: #3E8E6D;
+  --gold: #C9A45C;
+  --radius: calc(32 * var(--rpx));
+  background: linear-gradient(180deg, #E8F1FA 0%, var(--bg) 30%, #F7FAFD 100%);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  font-size: calc(28 * var(--rpx));
+  line-height: 1.5;
+}
+
+/* ============ 通用布局 ============ */
+.page-body { padding-bottom: calc(140 * var(--rpx)); }
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 calc(6 * var(--rpx)) calc(40 * var(--rpx)) rgba(16, 42, 77, 0.08);
+}
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(40 * var(--rpx)) calc(40 * var(--rpx)) calc(24 * var(--rpx));
+  font-size: calc(34 * var(--rpx));
+  font-weight: 700;
+}
+.section-title .more {
+  font-size: calc(26 * var(--rpx));
+  color: var(--text3);
+  font-weight: 400;
+}
+
+/* ============ 通用按钮 ============ */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  border-radius: calc(24 * var(--rpx));
+  font-size: calc(30 * var(--rpx));
+  font-weight: 600;
+  text-align: center;
+  padding: calc(24 * var(--rpx));
+  box-shadow: 0 calc(8 * var(--rpx)) calc(40 * var(--rpx)) rgba(30, 136, 229, 0.3);
+}
+.btn-primary:active { transform: scale(0.97); }
+.btn-outline {
+  background: var(--card);
+  color: var(--primary);
+  border: calc(3 * var(--rpx)) solid var(--primary);
+  border-radius: calc(24 * var(--rpx));
+  font-size: calc(30 * var(--rpx));
+  font-weight: 600;
+  text-align: center;
+  padding: calc(24 * var(--rpx));
+}
+.btn-outline:active { transform: scale(0.97); }
+.btn-disabled { opacity: 0.5; }
+
+/* ============ 标签 ============ */
+.tag {
+  display: inline-block;
+  padding: calc(4 * var(--rpx)) calc(16 * var(--rpx));
+  background: rgba(30, 136, 229, 0.08);
+  color: var(--primary);
+  border-radius: calc(12 * var(--rpx));
+  font-size: calc(20 * var(--rpx));
+  font-weight: 500;
+}
+.tag-green { background: rgba(76, 175, 80, 0.08); color: var(--green); }
+.tag-coral { background: rgba(255, 112, 67, 0.08); color: var(--coral); }
+
+/* ============ 进度条 ============ */
+.progress-bar {
+  height: calc(12 * var(--rpx));
+  background: var(--border);
+  border-radius: calc(6 * var(--rpx));
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: calc(6 * var(--rpx));
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 0.8s ease;
+}
+
+/* ============ 页面自定义导航头（Tab页使用） ============ */
+.custom-header {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: calc(1 * var(--rpx)) solid rgba(232, 237, 245, 0.6);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.custom-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(20 * var(--rpx)) calc(40 * var(--rpx));
+}
+.custom-header-row .logo {
+  font-size: calc(38 * var(--rpx));          /* 品牌名再放一号：36 → 38 */
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* 品牌区：🪸 在左，右侧两行（中文名 + Reef-Blue）左对齐 */
+.custom-header-row .logo-wrap { display: flex; align-items: center; }
+.custom-header-row .logo-emoji { font-size: calc(64 * var(--rpx)); line-height: 1; margin-right: calc(10 * var(--rpx)); }
+.custom-header-row .logo-texts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;      /* 蓝珊 与 Reef-Blue 左对齐 */
+}
+.custom-header-row .logo-wrap .logo { font-size: calc(42 * var(--rpx)); line-height: 1.1; }   /* 中文名再大一点 */
+.custom-header-row .logo-sub {
+  font-size: calc(20 * var(--rpx));
+  color: var(--text3);
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  margin-top: calc(2 * var(--rpx));
+}
+.custom-header-row .sub { font-size: calc(24 * var(--rpx)); color: var(--text3); }
+
+/* ============ 通用动画 ============ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(calc(32 * var(--rpx))); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up { animation: fadeInUp 0.35s ease both; }
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 海洋场景动画（替代官网 SVG 动画，纯 CSS 实现） */
+@keyframes sway {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+@keyframes sway2 {
+  0%, 100% { transform: rotate(3deg); }
+  50% { transform: rotate(-3deg); }
+}
+/* 鱼群游动：方向 + 朝向必须配套，否则就是「倒着游」。
+   🐟 和 🐡 的头在 Windows(Segoe UI Emoji) 与 iOS 上**都朝左**，所以：
+     · 向右游（.swim）  = 先水平镜像 scaleX(-1)，再向右平移
+     · 向左游（.swimR / .reverse）= 不镜像，直接向左平移
+   ⚠️ 别用 🐠：它头朝左还是朝右随平台变（Windows 朝左、iOS 朝右），
+      一套 CSS 摆不平，会再次出现「有的鱼倒着游」。
+   ⚠️ 因此凡是用 .swim 的元素都必须是「头朝左」的 emoji（🐟 / 🐡）。 */
+/* 鱼群横游：首尾都在视口外 + 淡入淡出，循环时不会「跳回起点」。
+   translate3d 提升为合成层，避免低端机逐帧重排造成的卡顿。 */
+@keyframes swim {
+  0%   { transform: translate3d(calc(-90 * var(--rpx)), 0, 0) scaleX(-1); opacity: 0; }
+  9%   { opacity: .85; }
+  88%  { opacity: .85; }
+  100% { transform: translate3d(calc(760 * var(--rpx)), 0, 0) scaleX(-1); opacity: 0; }
+}
+@keyframes swimR {
+  0%   { transform: translate3d(calc(760 * var(--rpx)), 0, 0); opacity: 0; }
+  9%   { opacity: .85; }
+  88%  { opacity: .85; }
+  100% { transform: translate3d(calc(-90 * var(--rpx)), 0, 0); opacity: 0; }
+}
+@keyframes bubbleUp {
+  0% { transform: translateY(0) scale(1); opacity: 0.6; }
+  100% { transform: translateY(calc(-400 * var(--rpx))) scale(0.3); opacity: 0; }
+}
+@keyframes kelpSway {
+  0%, 100% { transform: rotate(-6deg) scaleY(1); }
+  50% { transform: rotate(6deg) scaleY(1.02); }
+}
+@keyframes floatSoft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(calc(-12 * var(--rpx))); }
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ============ 海洋场景通用元素 ============ */
+.ocean-fish {
+  position: absolute;
+  font-size: calc(40 * var(--rpx));
+  opacity: 0.8;
+  animation: swim 12s linear infinite;
+}
+.ocean-fish.reverse { animation-name: swimR; }
+.ocean-coral {
+  position: absolute;
+  bottom: calc(20 * var(--rpx));
+  animation: sway 5s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+.ocean-bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  animation: bubbleUp linear infinite;
+}
+
+/* ============ 弹窗（页面内半屏弹窗） ============ */
+.mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+}
+.sheet {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  max-height: 80vh;
+  /* 网页版是"手机框"（480px 居中）：弹层也要跟着框住，否则会在桌面浏览器里
+     横向铺满整个窗口、看着像"超出屏幕"。小程序端屏幕即框，不受影响。 */
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  background: #fff;
+  border-radius: calc(48 * var(--rpx)) calc(48 * var(--rpx)) 0 0;
+  z-index: 101;
+  overflow-y: auto;
+  animation: sheetUp 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes sheetUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.sheet-handle {
+  width: calc(72 * var(--rpx));
+  height: calc(8 * var(--rpx));
+  background: #DDD;
+  border-radius: calc(4 * var(--rpx));
+  margin: calc(24 * var(--rpx)) auto;
+}
+.sheet-header {
+  padding: 0 calc(40 * var(--rpx)) calc(32 * var(--rpx));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sheet-header .title { font-size: calc(36 * var(--rpx)); font-weight: 700; }
+.sheet-close {
+  width: calc(64 * var(--rpx));
+  height: calc(64 * var(--rpx));
+  border-radius: 50%;
+  background: #F0F0F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(32 * var(--rpx));
+  color: #666;
+}
+.sheet-body { padding: 0 calc(40 * var(--rpx)) calc(60 * var(--rpx)); }
+
+/* ============ 时间线（生长记录等） ============ */
+.timeline { padding-left: calc(32 * var(--rpx)); border-left: calc(4 * var(--rpx)) solid var(--border); }
+.timeline-item { position: relative; padding: 0 0 calc(40 * var(--rpx)) calc(32 * var(--rpx)); }
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: calc(-14 * var(--rpx));
+  top: calc(8 * var(--rpx));
+  width: calc(24 * var(--rpx));
+  height: calc(24 * var(--rpx));
+  border-radius: 50%;
+  background: var(--primary);
+  border: calc(4 * var(--rpx)) solid #fff;
+  box-shadow: 0 0 0 calc(4 * var(--rpx)) var(--primary);
+}
+.timeline-item .time { font-size: calc(22 * var(--rpx)); color: var(--text3); }
+.timeline-item .desc { font-size: calc(26 * var(--rpx)); color: var(--text2); margin-top: calc(4 * var(--rpx)); }
+
+/* ============ 空状态 / 加载 ============ */
+.loading-dots { text-align: center; padding: calc(40 * var(--rpx)); color: var(--text3); font-size: calc(26 * var(--rpx)); }
+.empty-tip { text-align: center; padding: calc(60 * var(--rpx)); color: var(--text3); font-size: calc(26 * var(--rpx)); }
+
+/* ============ 英文排版适配（.lang-en） ============
+ * 英文普遍比中文长 2–4 倍，中文版里「刚好放得下」的定宽/单行元素会挤、换行或溢出。
+ * 页面根元素带 lang-{{lang}}（由 tools/i18n_build.py 自动注入），这里统一兜底：
+ * 允许折行、收紧行高、给按钮多留横向空间、数字用等宽字形。
+ * 用 .lang-en 前缀（两个类）提高优先级，确保能压过页面级单类选择器。 */
+.lang-en { letter-spacing: 0; word-break: break-word; }
+
+/* 1) 标题 / 标签 / 说明：不再硬撑一行，允许折行 */
+.lang-en .section-title,
+.lang-en .about-card-title,
+.lang-en .about-name,
+.lang-en .about-slogan,
+.lang-en .growth-section-title,
+.lang-en .carbon-info-title,
+.lang-en .va-progress-title,
+.lang-en .ai-tech-title,
+.lang-en .upload-title,
+.lang-en .bind-title,
+.lang-en .res-head-title,
+.lang-en .res-head-badge,
+.lang-en .top3-title,
+.lang-en .qa-title,
+.lang-en .pb-k,
+.lang-en .cr-k,
+.lang-en .site-label,
+.lang-en .dn-section-label,
+.lang-en .shop-points-label,
+.lang-en .shop-points-tip,
+.lang-en .res-sub,
+.lang-en .login-brand,
+.lang-en .lbl,
+.lang-en .cd-ring-label {
+  white-space: normal;
+  line-height: 1.28;
+  word-break: break-word;
+}
+
+/* 2) 键值行：标签最多占一半，剩下的留给值，避免英文标签把值挤成两行 */
+.lang-en .cr-k,
+.lang-en .pb-k,
+.lang-en .lbl { flex: 0 1 auto; max-width: 52%; }
+
+/* 3) 按钮 / 选项卡：英文更长，允许折行并多留横向空间（高度不动，避免整体跳动） */
+.lang-en .login-btn,
+.lang-en .login-tab,
+.lang-en .bind-cancel,
+.lang-en .cd-action-btn,
+.lang-en .va-cert-btn,
+.lang-en .profile-top-btn,
+.lang-en .adopt-type-tab,
+.lang-en .site-chip,
+.lang-en .btn {
+  white-space: normal;
+  line-height: 1.26;
+  padding-left: calc(14 * var(--rpx));
+  padding-right: calc(14 * var(--rpx));
+}
+
+/* 4) 数字/统计：等宽字形，英文下更齐 */
+.lang-en .stat-num,
+.lang-en .stat-label,
+.lang-en .prob-val,
+.lang-en .prob-name,
+.lang-en .site-chip.year { font-variant-numeric: tabular-nums; }
+
+.coral-page img{max-width:100%;vertical-align:middle;}
+
+/* ==== index.wxss ==== */
+/* 自定义底部导航（还原官网底部导航样式：SVG图标 + 选中态顶部指示条） */
+.tab-bar {
+  display: flex;
+  background: rgba(255, 255, 255, 0.97);
+  border-top: calc(1 * var(--rpx)) solid #E8EDF5;
+  padding: calc(10 * var(--rpx)) 0 calc(calc(10 * var(--rpx)) + env(safe-area-inset-bottom));
+  box-shadow: 0 calc(-4 * var(--rpx)) calc(24 * var(--rpx)) rgba(0, 0, 0, 0.06);
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(12 * var(--rpx)) 0;
+  position: relative;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  top: calc(-10 * var(--rpx));
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(40 * var(--rpx));
+  height: calc(6 * var(--rpx));
+  background: var(--primary);
+  border-radius: 0 0 calc(6 * var(--rpx)) calc(6 * var(--rpx));
+}
+
+.tab-label {
+  font-size: calc(20 * var(--rpx));
+  margin-top: calc(6 * var(--rpx));
+  color: #9AA5B4;
+  font-weight: 500;
+  transition: color 0.25s ease;
+}
+
+.tab-item.active .tab-label {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* 图标：SVG mask 上色（与官网一致的矢量图标） */
+.tab-icon {
+  width: calc(48 * var(--rpx));
+  height: calc(48 * var(--rpx));
+  background-color: #9AA5B4;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.tab-icon.active {
+  background-color: var(--primary);
+  transform: scale(1.1);
+}
+
+.icon-home {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z'/%3E%3C/svg%3E");
+}
+
+.icon-adopt {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z'/%3E%3C/svg%3E");
+}
+
+.icon-book {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z'/%3E%3C/svg%3E");
+}
+
+.icon-ai {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/%3E%3C/svg%3E");
+}
+
+.icon-user {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E");
+}
+
+.coral-page img{max-width:100%;vertical-align:middle;}
+
+/* ============ 海洋科技风视觉增强（低饱和 / 克制 / 高级感） ============ */
+:root{
+  /* 品牌渐变：低饱和深海蓝，仅用于小面积按钮/图标，不铺满背景 */
+  --brand-grad: linear-gradient(135deg,#2E6EAE 0%,#3D87D6 100%);
+  --brand-grad-soft: linear-gradient(135deg,#3D87D6,#5FA3DC);
+  /* 顶部轻量品牌区：浅雾蓝 → 冷白 */
+  --hero-grad: linear-gradient(165deg,#E3F0FC 0%,#F3F9FE 46%,#FBFDFF 100%);
+  --shadow-card: 0 calc(6*var(--rpx)) calc(24*var(--rpx)) rgba(46,110,174),.06);
+  --shadow-btn: 0 calc(6*var(--rpx)) calc(18*var(--rpx)) rgba(61,135,214,.20);
+}
+/* 卡片更轻盈有层次：纯白底 + 极淡灰蓝描边 */
+.card{
+  box-shadow: var(--shadow-card);
+  border: calc(1*var(--rpx)) solid rgba(61,135,214,.07);
+}
+/* 主按钮：深海蓝实色渐变，柔光克制 */
+.btn-primary,.btn-start,.primary-btn,.login-btn,.btn-upload-new{
+  background: var(--brand-grad-soft);
+  box-shadow: var(--shadow-btn);
+  letter-spacing: calc(1*var(--rpx));
+}
+/* 顶部导航：恢复清爽白底（主流 App 规范）。
+ * 早期 v2.2 曾把它改成深蓝渐变，但 .logo 是透明渐变字、.sub 是灰蓝色，
+ * 在深蓝底上几乎看不见（用户反馈"蓝珊两个字看不清"）。白底 + 品牌蓝渐变字
+ * 对比清晰、也更专业规范。 */
+.custom-header,.custom-nav{
+  background: linear-gradient(180deg, rgba(244,248,252,.97), rgba(255,255,255,.97));
+  backdrop-filter: saturate(120%) blur(10px);
+  -webkit-backdrop-filter: saturate(120%) blur(10px);
+  border-bottom: calc(1*var(--rpx)) solid rgba(61,135,214,.07);
+}
+/* 若个别页面 nav 内文字为白色（为深蓝底设计），在白底上强制回深色，避免白字白底 */
+.custom-header .logo-sub,
+.custom-nav .logo-sub { color: var(--text3); }
+/* 分区标题统一左侧蓝条 */
+.section-title{
+  position:relative;
+  padding-left: calc(18*var(--rpx));
+}
+.section-title::before{
+  content:"";position:absolute;left:0;top:20%;height:60%;width:calc(6*var(--rpx));
+  border-radius:calc(3*var(--rpx));background:var(--primary);
+}
+/* 登录/注册模式切换 */
+.login-switch{
+  margin-top: calc(24*var(--rpx));text-align:center;color:var(--primary);
+  font-size:calc(26*var(--rpx));font-weight:600;padding:calc(12*var(--rpx));
+}
+
+/* 网页端原生表单控件兜底：去默认边框/高亮，融入浅底 */
+.coral-page input, .coral-page textarea,
+.coral-page select, .coral-page button {
+  font-family: inherit;
+}
+.coral-page input, .coral-page textarea {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #2B3B52;
+}
+.coral-page input::placeholder, .coral-page textarea::placeholder { color: #A8B4C2; }

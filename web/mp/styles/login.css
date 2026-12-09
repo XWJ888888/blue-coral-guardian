@@ -1,0 +1,272 @@
+/* ============ 登录页 ============ */
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #eaf3ff 0%, var(--bg) 30%);
+  padding-bottom: calc(60 * var(--rpx));
+}
+
+/* 版本选择：公众版 / 专业版 */
+.edition-switch {
+  display: flex; gap: calc(16 * var(--rpx));
+  margin-bottom: calc(30 * var(--rpx));
+}
+.edition-tab {
+  flex: 1; text-align: center; padding: calc(22 * var(--rpx)) calc(10 * var(--rpx));
+  border-radius: calc(20 * var(--rpx)); background: var(--bg);
+  border: calc(3 * var(--rpx)) solid transparent; transition: all .2s;
+}
+.edition-tab .edition-ic { font-size: calc(40 * var(--rpx)); line-height: 1; }
+.edition-tab .edition-name { font-size: calc(28 * var(--rpx)); font-weight: 700; color: var(--text2); margin-top: calc(8 * var(--rpx)); }
+.edition-tab .edition-desc { font-size: calc(19 * var(--rpx)); color: var(--text3); margin-top: calc(4 * var(--rpx)); }
+.edition-tab.active {
+  background: linear-gradient(135deg, rgba(61,135,214,.12), rgba(0,188,212,.08));
+  border-color: var(--primary);
+  box-shadow: 0 calc(6 * var(--rpx)) calc(18 * var(--rpx)) rgba(61,135,214,.14);
+}
+.edition-tab.active .edition-name { color: var(--primary-dark); }
+.edition-tab.active .edition-desc { color: var(--primary); }
+.edition-tab.pro.active {
+  background: linear-gradient(135deg, #2E6EAE, #3A6A97);
+  border-color: #2E6EAE;
+}
+.edition-tab.pro.active .edition-name,
+.edition-tab.pro.active .edition-desc { color: #fff; }
+
+/* 专业版提示条 */
+.edition-pro-tip {
+  font-size: calc(21 * var(--rpx)); color: var(--primary-dark); line-height: 1.6;
+  background: linear-gradient(135deg, rgba(61,135,214,.08), rgba(130,187,232,.06));
+  border-left: calc(6 * var(--rpx)) solid var(--primary);
+  padding: calc(16 * var(--rpx)) calc(20 * var(--rpx));
+  border-radius: calc(12 * var(--rpx)); margin-bottom: calc(24 * var(--rpx));
+}
+
+/* 游客体验入口 */
+.guest-entry {
+  text-align: center; font-size: calc(24 * var(--rpx)); color: var(--primary);
+  padding: calc(24 * var(--rpx)); margin-top: calc(-16 * var(--rpx));
+  font-weight: 600;
+}
+
+/* 品牌区：浅雾蓝 → 冷白轻量渐变 + 极淡水纹，深海蓝文字克制强调 */
+.login-hero {
+  position: relative;
+  padding: calc(96 * var(--rpx)) calc(40 * var(--rpx)) calc(132 * var(--rpx));
+  background:
+    radial-gradient(ellipse 100% 70% at 50% 116%, rgba(130,187,232,.20) 0%, rgba(130,187,232,0) 64%),
+    linear-gradient(165deg, #E8F1F9 0%, #F1F7FC 50%, #FBFDFF 100%);
+  text-align: center;
+  overflow: hidden;
+}
+.login-bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(126, 166, 196, 0.12);
+  border: calc(1*var(--rpx)) solid rgba(110,151,190,.18);
+  animation: bubbleUp 8s linear infinite;
+}
+.lb-1 { width: calc(64 * var(--rpx)); height: calc(64 * var(--rpx)); top: 24%; left: 12%; }
+.lb-2 { width: calc(36 * var(--rpx)); height: calc(36 * var(--rpx)); top: 40%; right: 18%; animation-delay: 2s; }
+.lb-3 { width: calc(24 * var(--rpx)); height: calc(24 * var(--rpx)); top: 60%; left: 70%; animation-delay: 4s; }
+.login-fish {
+  position: absolute;
+  font-size: calc(36 * var(--rpx));
+  opacity: 0.5;
+  animation: swim 13s linear infinite;
+}
+.login-fish.reverse { animation: swimR 15s linear infinite; }
+.lf-1 { top: calc(40 * var(--rpx)); left: 0; }
+.lf-2 { top: calc(120 * var(--rpx)); }
+
+.login-logo {
+  position: relative;
+  z-index: 2;
+  font-size: calc(110 * var(--rpx));
+  animation: floatSoft 4s ease-in-out infinite;
+}
+.login-brand {
+  position: relative;
+  z-index: 2;
+  color: var(--primary-dark);
+  font-size: calc(56 * var(--rpx));
+  font-weight: 700;
+  margin-top: calc(16 * var(--rpx));
+  letter-spacing: calc(4 * var(--rpx));
+}
+.login-slogan {
+  position: relative;
+  z-index: 2;
+  color: var(--text2);
+  font-size: calc(24 * var(--rpx));
+  margin-top: calc(12 * var(--rpx));
+}
+
+/* 表单卡 */
+.login-card {
+  position: relative;
+  z-index: 2;
+  margin: calc(-90 * var(--rpx)) calc(40 * var(--rpx)) 0;
+  padding: calc(40 * var(--rpx)) calc(36 * var(--rpx));
+}
+
+/* Tab 切换 */
+.login-tabs {
+  display: flex;
+  background: var(--bg);
+  border-radius: calc(24 * var(--rpx));
+  padding: calc(8 * var(--rpx));
+  margin-bottom: calc(36 * var(--rpx));
+}
+.login-tab {
+  flex: 1;
+  text-align: center;
+  padding: calc(18 * var(--rpx));
+  border-radius: calc(20 * var(--rpx));
+  font-size: calc(28 * var(--rpx));
+  font-weight: 600;
+  color: var(--text2);
+  transition: all 0.25s;
+}
+.login-tab.active {
+  background: #fff;
+  color: var(--primary);
+  box-shadow: 0 calc(4 * var(--rpx)) calc(16 * var(--rpx)) rgba(30, 136, 229, 0.15);
+}
+
+/* 输入项 */
+.form-item {
+  display: flex;
+  align-items: center;
+  gap: calc(20 * var(--rpx));
+  background: var(--bg);
+  border-radius: calc(24 * var(--rpx));
+  padding: 0 calc(28 * var(--rpx));
+  margin-bottom: calc(24 * var(--rpx));
+  border: calc(3 * var(--rpx)) solid transparent;
+}
+.form-icon { font-size: calc(34 * var(--rpx)); }
+.form-input {
+  flex: 1;
+  height: calc(96 * var(--rpx));
+  font-size: calc(28 * var(--rpx));
+  /* 网页端：去掉浏览器原生 input 边框，与浅底容器顺承 */
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #2B3B52;
+  font-family: inherit;
+}
+.form-input::placeholder { color: #A8B4C2; }
+
+/* 登录按钮 */
+.login-btn {
+  margin-top: calc(12 * var(--rpx));
+  padding: calc(26 * var(--rpx));
+  border-radius: calc(28 * var(--rpx));
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  font-size: calc(32 * var(--rpx));
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 calc(12 * var(--rpx)) calc(40 * var(--rpx)) rgba(30, 136, 229, 0.35);
+}
+.wx-btn {
+  background: linear-gradient(135deg, #07C160, #10D06C);
+  box-shadow: 0 calc(12 * var(--rpx)) calc(40 * var(--rpx)) rgba(9, 187, 7, 0.3);
+}
+.login-tip {
+  font-size: calc(22 * var(--rpx));
+  color: var(--text3);
+  line-height: 1.7;
+  text-align: center;
+  margin-top: calc(24 * var(--rpx));
+}
+
+/* 微信登录区 */
+.wx-login-area {
+  text-align: center;
+  padding: calc(24 * var(--rpx)) 0 calc(8 * var(--rpx));
+}
+.wx-icon-wrap {
+  width: calc(120 * var(--rpx));
+  height: calc(120 * var(--rpx));
+  margin: 0 auto;
+  border-radius: 50%;
+  background: rgba(9, 187, 7, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(64 * var(--rpx));
+}
+.wx-desc {
+  font-size: calc(26 * var(--rpx));
+  color: var(--text2);
+  margin: calc(24 * var(--rpx)) 0 calc(32 * var(--rpx));
+}
+
+/* 绑定模式 */
+.bind-title {
+  font-size: calc(34 * var(--rpx));
+  font-weight: 700;
+  margin-bottom: calc(12 * var(--rpx));
+}
+.bind-desc {
+  font-size: calc(22 * var(--rpx));
+  color: var(--text3);
+  line-height: 1.7;
+  margin-bottom: calc(32 * var(--rpx));
+}
+.bind-cancel {
+  text-align: center;
+  font-size: calc(26 * var(--rpx));
+  color: var(--text3);
+  margin-top: calc(24 * var(--rpx));
+  padding: calc(8 * var(--rpx));
+}
+
+/* 协议 */
+.login-agreement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: calc(8 * var(--rpx));
+  margin-top: calc(48 * var(--rpx));
+  padding: 0 calc(40 * var(--rpx));
+}
+.agree-check {
+  width: calc(34 * var(--rpx));
+  height: calc(34 * var(--rpx));
+  border-radius: 50%;
+  border: calc(3 * var(--rpx)) solid var(--text3);
+  color: #fff;
+  font-size: calc(22 * var(--rpx));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: calc(8 * var(--rpx));
+  box-sizing: border-box;
+}
+.agree-check.checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.agree-text { font-size: calc(22 * var(--rpx)); color: var(--text3); }
+.agree-link { font-size: calc(22 * var(--rpx)); color: var(--primary); }
+
+.coral-page img{max-width:100%;vertical-align:middle;}
+
+/* ============ 注册模式切换 ============ */
+.login-switch{
+  margin-top: calc(24*var(--rpx));
+  text-align:center;
+  color:var(--primary);
+  font-size:calc(27*var(--rpx));
+  font-weight:600;
+  padding:calc(14*var(--rpx));
+  border-top:calc(1*var(--rpx)) solid rgba(61,135,214,.12);
+}
+.login-btn{
+  background:linear-gradient(135deg,#3D87D6,#5FA3DC);
+  box-shadow:0 calc(8*var(--rpx)) calc(22*var(--rpx)) rgba(61,135,214,.22);
+}

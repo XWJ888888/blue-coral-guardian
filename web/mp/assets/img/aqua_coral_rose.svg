@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- 万花筒/团花珊瑚 · 伪3D（旋转花瓣团簇） -->
+  <defs>
+    <radialGradient id="roA" cx=".5" cy=".55" r=".6">
+      <stop offset="0" stop-color="#B7E3F2"/>
+      <stop offset=".55" stop-color="#6FA9D8"/>
+      <stop offset="1" stop-color="#3F6FA8"/>
+    </radialGradient>
+    <linearGradient id="roB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#DFF3FA"/>
+      <stop offset="1" stop-color="#5E93C4"/>
+    </linearGradient>
+    <radialGradient id="roSh" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#052B3F" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#052B3F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="100" cy="180" rx="62" ry="12" fill="url(#roSh)"/>
+  <!-- 底座 -->
+  <path d="M70 172 C80 166 120 166 130 172 C120 178 80 178 70 172 Z" fill="#3F6FA8"/>
+  <!-- 花瓣（两圈旋转） -->
+  <g fill="url(#roB)" opacity=".92">
+    <ellipse cx="100" cy="122" rx="16" ry="34" transform="rotate(0 100 132)"/>
+    <ellipse cx="100" cy="122" rx="16" ry="34" transform="rotate(60 100 132)"/>
+    <ellipse cx="100" cy="122" rx="16" ry="34" transform="rotate(120 100 132)"/>
+    <ellipse cx="100" cy="122" rx="16" ry="34" transform="rotate(180 100 132)"/>
+    <ellipse cx="100" cy="122" rx="16" ry="34" transform="rotate(240 100 132)"/>
+    <ellipse cx="100" cy="122" rx="16" ry="34" transform="rotate(300 100 132)"/>
+  </g>
+  <g fill="url(#roA)" opacity=".95">
+    <ellipse cx="100" cy="138" rx="12" ry="24" transform="rotate(30 100 148)"/>
+    <ellipse cx="100" cy="138" rx="12" ry="24" transform="rotate(90 100 148)"/>
+    <ellipse cx="100" cy="138" rx="12" ry="24" transform="rotate(150 100 148)"/>
+    <ellipse cx="100" cy="138" rx="12" ry="24" transform="rotate(210 100 148)"/>
+    <ellipse cx="100" cy="138" rx="12" ry="24" transform="rotate(270 100 148)"/>
+    <ellipse cx="100" cy="138" rx="12" ry="24" transform="rotate(330 100 148)"/>
+  </g>
+  <!-- 中心圆盘 + 息肉 -->
+  <circle cx="100" cy="132" r="16" fill="#4E7FB2"/>
+  <g fill="#CBE8F5">
+    <circle cx="100" cy="132" r="7"/>
+  </g>
+  <g stroke="#DFF3FA" stroke-width="2.2" stroke-linecap="round" opacity=".95">
+    <path d="M100 126 C98 120 100 116 102 112"/>
+    <path d="M106 130 C112 128 116 128 120 126"/>
+    <path d="M104 138 C108 142 112 144 116 148"/>
+    <path d="M96 138 C92 142 90 146 86 150"/>
+    <path d="M94 128 C90 124 86 122 82 120"/>
+  </g>
+  <g fill="#FFFFFF" opacity=".9">
+    <circle cx="102" cy="112" r="2.4"/><circle cx="120" cy="126" r="2.2"/>
+    <circle cx="116" cy="148" r="2.2"/><circle cx="86" cy="150" r="2.2"/><circle cx="82" cy="120" r="2.2"/>
+  </g>
+</svg>

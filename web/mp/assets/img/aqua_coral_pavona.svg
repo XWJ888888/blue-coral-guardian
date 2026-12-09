@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- 十字牡丹/波纹板叶珊瑚 · 伪3D（层叠波浪褶皱板） -->
+  <defs>
+    <linearGradient id="pvA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F2E3A8"/>
+      <stop offset=".5" stop-color="#D9C273"/>
+      <stop offset="1" stop-color="#A88E4E"/>
+    </linearGradient>
+    <linearGradient id="pvB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FAF0C4"/>
+      <stop offset="1" stop-color="#B99B58"/>
+    </linearGradient>
+    <radialGradient id="pvHi" cx=".4" cy=".3" r=".8">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".34"/>
+      <stop offset=".6" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pvSh" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#052B3F" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#052B3F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="100" cy="180" rx="68" ry="12" fill="url(#pvSh)"/>
+  <!-- 底层大板叶（波浪边缘） -->
+  <path d="M30 152 C36 132 52 122 62 128 C70 116 88 112 100 118 C112 110 132 112 140 124 C152 118 166 128 170 144 C172 152 164 158 152 156 C138 162 116 164 100 162 C80 164 56 162 44 156 C34 158 28 158 30 152 Z" fill="url(#pvA)"/>
+  <!-- 波浪褶皱脊 -->
+  <g stroke="#A88E4E" stroke-width="2.4" opacity=".6" fill="none" stroke-linecap="round">
+    <path d="M40 148 C56 136 72 138 84 130 C100 122 118 128 132 122 C144 118 156 126 162 138"/>
+    <path d="M36 142 C54 132 68 134 82 126"/>
+    <path d="M118 128 C132 120 148 126 158 136"/>
+  </g>
+  <!-- 上层小板叶（十字叠放） -->
+  <path d="M52 116 C60 100 78 92 100 94 C122 92 140 100 148 116 C138 128 120 134 100 134 C80 134 62 128 52 116 Z" fill="url(#pvB)"/>
+  <g stroke="#B99B58" stroke-width="2" opacity=".65" fill="none" stroke-linecap="round">
+    <path d="M60 114 C72 104 86 100 100 100"/>
+    <path d="M100 100 C114 100 128 104 140 114"/>
+    <path d="M74 122 C82 114 92 110 100 110"/>
+    <path d="M100 110 C108 110 118 114 126 122"/>
+    <path d="M100 96 C100 106 100 116 100 128"/>
+  </g>
+  <!-- 顶部波浪凸起（十字褶） -->
+  <path d="M78 100 C82 90 92 86 100 90 C108 86 118 90 122 100 C114 108 108 104 100 100 C92 104 86 108 78 100 Z" fill="#FAF0C4"/>
+  <!-- 珊瑚杯 -->
+  <g fill="#8E7642" opacity=".8">
+    <circle cx="72" cy="112" r="2.6"/><circle cx="90" cy="106" r="2.6"/><circle cx="110" cy="106" r="2.6"/>
+    <circle cx="128" cy="112" r="2.6"/><circle cx="100" cy="120" r="2.6"/><circle cx="62" cy="140" r="2.4"/>
+    <circle cx="138" cy="140" r="2.4"/>
+  </g>
+  <path d="M52 116 C60 100 78 92 100 94 C122 92 140 100 148 116 C138 128 120 134 100 134 C80 134 62 128 52 116 Z" fill="url(#pvHi)"/>
+</svg>

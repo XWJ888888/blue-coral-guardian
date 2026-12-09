@@ -1,0 +1,90 @@
+/* ============================================================
+   珊瑚天敌预警 · 独立研判画面
+   沿用 APP 海洋科研蓝白体系；所有尺寸 calc(N * var(--rpx))
+   ============================================================ */
+.ca-page { min-height:100vh; background:linear-gradient(180deg,#Eaf3fb 0%,#F5f9fc 30%,#F5f9fc 100%); padding:calc(24 * var(--rpx)) calc(22 * var(--rpx)) calc(160 * var(--rpx)); box-sizing:border-box; }
+
+/* Hero */
+.ca-hero { padding:calc(16 * var(--rpx)) calc(6 * var(--rpx)) calc(24 * var(--rpx)); }
+.ca-badge { display:inline-block; font-size:calc(19 * var(--rpx)); font-weight:800; letter-spacing:calc(1 * var(--rpx)); color:#fff; background:linear-gradient(135deg,#C62828,#8E1B1B); padding:calc(8 * var(--rpx)) calc(20 * var(--rpx)); border-radius:calc(100 * var(--rpx)); box-shadow:0 calc(3 * var(--rpx)) calc(10 * var(--rpx)) rgba(198,40,40,.2); }
+.ca-title { font-size:calc(44 * var(--rpx)); font-weight:900; color:var(--primary-dark); margin-top:calc(18 * var(--rpx)); letter-spacing:calc(1 * var(--rpx)); }
+.ca-sub { font-size:calc(22 * var(--rpx)); color:var(--text2); margin-top:calc(8 * var(--rpx)); }
+
+/* 状态 */
+.ca-loading { padding:calc(80 * var(--rpx)) 0; text-align:center; }
+.ca-muted { font-size:calc(24 * var(--rpx)); color:var(--text2); }
+.ca-err { margin-top:calc(40 * var(--rpx)); padding:calc(28 * var(--rpx)); background:#FFF3F3; border:calc(1 * var(--rpx)) solid #FFCDD2; border-radius:calc(16 * var(--rpx)); text-align:center; }
+.ca-err-t { font-size:calc(23 * var(--rpx)); color:#C62828; }
+
+/* 空态 */
+.ca-empty { margin-top:calc(40 * var(--rpx)); padding:calc(44 * var(--rpx)) calc(32 * var(--rpx)); background:#fff; border-radius:calc(20 * var(--rpx)); box-shadow:0 calc(4 * var(--rpx)) calc(18 * var(--rpx)) rgba(31,45,61,.06); text-align:center; }
+.ca-empty-t { font-size:calc(32 * var(--rpx)); font-weight:800; color:var(--primary-dark); }
+.ca-empty-d { font-size:calc(23 * var(--rpx)); color:var(--text2); line-height:1.7; margin:calc(18 * var(--rpx)) 0 calc(30 * var(--rpx)); }
+
+/* 按钮 */
+.ca-btn { display:block; width:100%; padding:calc(22 * var(--rpx)); margin-top:calc(18 * var(--rpx)); background:linear-gradient(135deg,#1D7C86,#13445C); color:#fff; font-size:calc(26 * var(--rpx)); font-weight:800; text-align:center; border-radius:calc(14 * var(--rpx)); box-shadow:0 calc(3 * var(--rpx)) calc(10 * var(--rpx)) rgba(19,68,92,.18); }
+.ca-btn-ghost { background:#fff; color:var(--primary-dark); border:calc(2 * var(--rpx)) solid rgba(61,135,214,.35); box-shadow:none; }
+.ca-btn.busy { opacity:.65; }
+.ca-btns { display:flex; gap:calc(18 * var(--rpx)); margin-top:calc(34 * var(--rpx)); }
+.ca-btns .ca-btn { flex:1; margin-top:0; }
+
+/* 研判主体 */
+.ca-report { margin-top:calc(8 * var(--rpx)); }
+.ca-sec-title { font-size:calc(26 * var(--rpx)); font-weight:800; color:var(--primary-dark); margin:calc(34 * var(--rpx)) 0 calc(16 * var(--rpx)); padding-left:calc(16 * var(--rpx)); border-left:calc(6 * var(--rpx)) solid var(--primary); line-height:1.2; }
+
+/* 命中画面 */
+.ca-shot { position:relative; border-radius:calc(16 * var(--rpx)); overflow:hidden; background:#0d1b2a; box-shadow:0 calc(4 * var(--rpx)) calc(16 * var(--rpx)) rgba(13,27,42,.18); }
+.ca-img { width:100%; height:calc(440 * var(--rpx)); display:block; }
+.ca-shot-tag { position:absolute; left:calc(16 * var(--rpx)); bottom:calc(16 * var(--rpx)); font-size:calc(20 * var(--rpx)); font-weight:700; color:#fff; background:rgba(198,40,40,.88); padding:calc(8 * var(--rpx)) calc(16 * var(--rpx)); border-radius:calc(8 * var(--rpx)); }
+.ca-shot-note { display:block; font-size:calc(19 * var(--rpx)); color:var(--text2); margin-top:calc(10 * var(--rpx)); line-height:1.5; }
+
+/* 严重度仪表 */
+.ca-grade { display:flex; align-items:center; gap:calc(22 * var(--rpx)); padding:calc(28 * var(--rpx)); border-radius:calc(18 * var(--rpx)); background:#fff; box-shadow:0 calc(4 * var(--rpx)) calc(16 * var(--rpx)) rgba(31,45,61,.07); border-left:calc(10 * var(--rpx)) solid #999; }
+.ca-grade.g-green  { border-left-color:#2E7D32; background:linear-gradient(135deg,#F1F8F2,#fff); }
+.ca-grade.g-blue   { border-left-color:#1976D2; background:linear-gradient(135deg,#EFF6FE,#fff); }
+.ca-grade.g-amber  { border-left-color:#EF6C00; background:linear-gradient(135deg,#FFF6EC,#fff); }
+.ca-grade.g-red    { border-left-color:#C62828; background:linear-gradient(135deg,#FFF1F1,#fff); }
+.ca-grade-l { flex:none; font-size:calc(34 * var(--rpx)); font-weight:900; color:#1a2b3c; }
+.ca-grade-m { flex:1; min-width:0; }
+.ca-risk { display:block; font-size:calc(22 * var(--rpx)); font-weight:800; color:var(--primary); margin-bottom:calc(6 * var(--rpx)); }
+.ca-grade-short { font-size:calc(22 * var(--rpx)); color:var(--text2); line-height:1.5; }
+.ca-capnote { margin-top:calc(14 * var(--rpx)); padding:calc(18 * var(--rpx)) calc(20 * var(--rpx)); background:#FFF9E6; border:calc(1 * var(--rpx)) solid #FFE082; border-radius:calc(12 * var(--rpx)); font-size:calc(21 * var(--rpx)); color:#8A6100; line-height:1.6; }
+
+/* 取食压力 */
+.ca-feed { margin-top:calc(16 * var(--rpx)); padding:calc(24 * var(--rpx)); background:#fff; border-radius:calc(16 * var(--rpx)); box-shadow:0 calc(2 * var(--rpx)) calc(10 * var(--rpx)) rgba(31,45,61,.05); }
+.ca-feed-t { font-size:calc(23 * var(--rpx)); font-weight:800; color:var(--primary-dark); }
+.ca-feed-v { display:block; font-size:calc(28 * var(--rpx)); font-weight:800; color:#C62828; margin:calc(10 * var(--rpx)) 0; }
+.ca-feed-note { font-size:calc(19 * var(--rpx)); color:var(--text2); line-height:1.5; }
+
+/* 因子分解 */
+.ca-factor { padding:calc(22 * var(--rpx)); margin-bottom:calc(16 * var(--rpx)); background:#fff; border-radius:calc(14 * var(--rpx)); box-shadow:0 calc(2 * var(--rpx)) calc(10 * var(--rpx)) rgba(31,45,61,.05); }
+.ca-f-top { display:flex; justify-content:space-between; align-items:center; }
+.ca-f-n { font-size:calc(25 * var(--rpx)); font-weight:800; color:var(--primary-dark); }
+.ca-f-w { font-size:calc(19 * var(--rpx)); color:var(--text2); }
+.ca-f-bar { height:calc(12 * var(--rpx)); background:#E8EEF5; border-radius:calc(100 * var(--rpx)); margin:calc(14 * var(--rpx)) 0 calc(10 * var(--rpx)); overflow:hidden; }
+.ca-f-fill { height:100%; background:linear-gradient(90deg,#1D7C86,#3D87D6); border-radius:calc(100 * var(--rpx)); }
+.ca-f-v { font-size:calc(23 * var(--rpx)); font-weight:700; color:#13445C; }
+.ca-f-note { display:block; font-size:calc(19 * var(--rpx)); color:var(--text2); margin-top:calc(8 * var(--rpx)); line-height:1.5; }
+.ca-f-basis { display:block; font-size:calc(18 * var(--rpx)); color:#1D7C86; margin-top:calc(8 * var(--rpx)); }
+
+/* 响应动作 */
+.ca-action { display:flex; align-items:flex-start; gap:calc(16 * var(--rpx)); padding:calc(20 * var(--rpx)); margin-bottom:calc(12 * var(--rpx)); background:#fff; border-radius:calc(12 * var(--rpx)); box-shadow:0 calc(2 * var(--rpx)) calc(8 * var(--rpx)) rgba(31,45,61,.05); }
+.ca-pr { flex:none; font-size:calc(19 * var(--rpx)); font-weight:800; color:#fff; padding:calc(6 * var(--rpx)) calc(14 * var(--rpx)); border-radius:calc(8 * var(--rpx)); background:#607D8B; }
+.ca-pr-立即 { background:#C62828; }
+.ca-pr-短期 { background:#EF6C00; }
+.ca-pr-日常 { background:#2E7D32; }
+.ca-act-t { flex:1; font-size:calc(23 * var(--rpx)); color:#1a2b3c; line-height:1.6; }
+
+/* 区域态势 */
+.ca-stats { padding:calc(24 * var(--rpx)); background:#fff; border-radius:calc(14 * var(--rpx)); box-shadow:0 calc(2 * var(--rpx)) calc(10 * var(--rpx)) rgba(31,45,61,.05); }
+.ca-stat-line { display:block; font-size:calc(23 * var(--rpx)); color:var(--text2); line-height:1.9; }
+
+/* 局限与依据 */
+.ca-caveat { padding:calc(18 * var(--rpx)) calc(20 * var(--rpx)); margin-bottom:calc(10 * var(--rpx)); background:#F4F7FA; border-radius:calc(10 * var(--rpx)); }
+.ca-cav-t { font-size:calc(20 * var(--rpx)); color:#5a6b7c; line-height:1.6; }
+.ca-basis { padding:calc(22 * var(--rpx)); margin-top:calc(20 * var(--rpx)); background:#EAF4F6; border-radius:calc(14 * var(--rpx)); }
+.ca-basis-t { font-size:calc(23 * var(--rpx)); font-weight:800; color:#13445C; margin-bottom:calc(10 * var(--rpx)); }
+.ca-basis-l { display:block; font-size:calc(19 * var(--rpx)); color:#1D7C86; line-height:1.7; }
+
+/* 页脚 */
+.ca-foot { margin-top:calc(44 * var(--rpx)); padding:calc(20 * var(--rpx)); text-align:center; font-size:calc(18 * var(--rpx)); color:#90A0B0; line-height:1.6; }

@@ -1,0 +1,231 @@
+/* ================= 水族箱页 ================= */
+.aqua-page {
+  padding: calc(32 * var(--rpx)) calc(32 * var(--rpx)) calc(60 * var(--rpx));
+}
+
+/* 动画场景 */
+.aqua-scene {
+  height: calc(400 * var(--rpx));
+  background: linear-gradient(180deg, #2E6EAE, #3D87D6, #4E97D6);
+  border-radius: calc(32 * var(--rpx));
+  position: relative;
+  overflow: hidden;
+  margin-bottom: calc(32 * var(--rpx));
+}
+.aqua-floor {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: calc(80 * var(--rpx));
+  background: linear-gradient(0deg, rgba(13, 71, 161, 0.6), transparent);
+}
+.aq-emoji {
+  position: absolute;
+  font-size: calc(56 * var(--rpx));
+}
+.aqua-coral1 {
+  bottom: calc(20 * var(--rpx));
+  left: 15%;
+  animation: sway 4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+.aqua-coral2 {
+  bottom: calc(16 * var(--rpx));
+  left: 50%;
+  animation: sway2 5s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+.aqua-coral3 {
+  bottom: calc(24 * var(--rpx));
+  right: 15%;
+  animation: sway 3.5s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+.aqua-fish1 {
+  top: 25%;
+  animation: swim 10s linear infinite;
+}
+.aqua-fish2 {
+  top: 55%;
+  animation: swimR 12s linear infinite;
+  animation-delay: 2s;
+}
+.aqua-fish3 {
+  top: 40%;
+  animation: swim 8s linear infinite;
+  animation-delay: 4s;
+  font-size: calc(44 * var(--rpx));
+}
+.aq-bubble {
+  position: absolute;
+  bottom: calc(60 * var(--rpx));
+  width: calc(16 * var(--rpx));
+  height: calc(16 * var(--rpx));
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  animation: bubbleUp 5s linear infinite;
+}
+.aq-bubble.b1 { left: 20%; }
+.aq-bubble.b2 { left: 35%; animation-delay: 1.5s; width: calc(12 * var(--rpx)); height: calc(12 * var(--rpx)); }
+.aq-bubble.b3 { left: 62%; animation-delay: 3s; width: calc(10 * var(--rpx)); height: calc(10 * var(--rpx)); }
+.aq-bubble.b4 { left: 80%; animation-delay: 0.8s; width: calc(14 * var(--rpx)); height: calc(14 * var(--rpx)); }
+
+/* 水质数据 */
+.aqua-data-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: calc(20 * var(--rpx));
+  margin-bottom: calc(32 * var(--rpx));
+}
+.aqua-data-item {
+  background: rgba(30, 136, 229, 0.06);
+  border-radius: calc(24 * var(--rpx));
+  padding: calc(24 * var(--rpx));
+  text-align: center;
+}
+.aqua-data-item .val {
+  font-size: calc(36 * var(--rpx));
+  font-weight: 700;
+  color: var(--primary);
+}
+.aqua-data-item .lbl {
+  font-size: calc(22 * var(--rpx));
+  color: var(--text3);
+  margin-top: calc(4 * var(--rpx));
+}
+
+/* AI 诊断卡 */
+.aqua-ai-card {
+  background: rgba(30, 136, 229, 0.04);
+  border-radius: calc(28 * var(--rpx));
+  padding: calc(28 * var(--rpx));
+  margin-bottom: calc(32 * var(--rpx));
+}
+.aqua-ai-head {
+  display: flex;
+  align-items: center;
+  gap: calc(20 * var(--rpx));
+  margin-bottom: calc(20 * var(--rpx));
+}
+.aqua-ai-icon {
+  width: calc(72 * var(--rpx));
+  height: calc(72 * var(--rpx));
+  border-radius: calc(20 * var(--rpx));
+  background: linear-gradient(135deg, rgba(30, 136, 229, 0.1), rgba(0, 188, 212, 0.1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(36 * var(--rpx));
+}
+.aqua-ai-title {
+  font-size: calc(26 * var(--rpx));
+  font-weight: 600;
+}
+.aqua-ai-sub {
+  font-size: calc(22 * var(--rpx));
+  color: var(--text3);
+}
+.aqua-ai-row {
+  display: flex;
+  gap: calc(16 * var(--rpx));
+}
+.aqua-ai-item {
+  flex: 1;
+  background: #fff;
+  border-radius: calc(20 * var(--rpx));
+  padding: calc(20 * var(--rpx));
+  text-align: center;
+}
+.aqua-ai-status {
+  font-size: calc(32 * var(--rpx));
+  font-weight: 700;
+}
+.aqua-ai-status.good { color: var(--green); }
+.aqua-ai-status.warn { color: #E8C46A; }
+.aqua-ai-name {
+  font-size: calc(20 * var(--rpx));
+  color: var(--text3);
+  margin-top: calc(4 * var(--rpx));
+}
+.aqua-ai-btn {
+  width: 100%;
+  margin-top: calc(20 * var(--rpx));
+  padding: calc(20 * var(--rpx)) 0;
+  border: none;
+  border-radius: calc(20 * var(--rpx));
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  font-size: calc(26 * var(--rpx));
+  font-weight: 600;
+  line-height: 1.2;
+}
+.aqua-ai-btn::after { border: none; }
+
+/* 操作按钮行 */
+.aqua-btn-row {
+  display: flex;
+  gap: calc(20 * var(--rpx));
+}
+.aqua-btn {
+  flex: 1;
+  padding: calc(24 * var(--rpx)) 0;
+  border-radius: calc(24 * var(--rpx));
+  font-size: calc(26 * var(--rpx));
+  font-weight: 600;
+  line-height: 1.2;
+}
+.aqua-btn::after { border: none; }
+.aqua-btn.primary {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  box-shadow: 0 calc(8 * var(--rpx)) calc(32 * var(--rpx)) rgba(30, 136, 229, 0.25);
+}
+.aqua-btn.secondary {
+  background: var(--card);
+  color: var(--primary);
+  border: calc(3 * var(--rpx)) solid var(--primary);
+}
+.btn-hover { transform: scale(0.97); opacity: 0.9; }
+
+.coral-page img{max-width:100%;vertical-align:middle;}
+
+/* ---------- 3D 建模升级（SVG 资产 + 光柱 + DIY 入口） ---------- */
+.aqua-light{position:absolute;top:0;width:calc(46 * var(--rpx));height:72%;
+ background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.05) 70%,transparent);
+ transform:skewX(-14deg);filter:blur(calc(3 * var(--rpx)));pointer-events:none;
+ animation:aqLight 6s ease-in-out infinite alternate}
+.aqua-light.l2{left:58%;width:calc(30 * var(--rpx));transform:skewX(-20deg);animation-delay:2.5s;opacity:.7}
+.aqua-light.l1{left:14%}
+@keyframes aqLight{0%{opacity:.5;transform:skewX(-10deg)}100%{opacity:.9;transform:skewX(-19deg)}}
+.aq3d{position:absolute;pointer-events:none}
+.aq3d.coral1{left:8%;bottom:14%;width:calc(96 * var(--rpx));height:calc(96 * var(--rpx));
+ filter:drop-shadow(0 calc(4 * var(--rpx)) calc(6 * var(--rpx)) rgba(4,34,48,.35));
+ animation:aqSway 5.2s ease-in-out infinite;transform-origin:50% 100%}
+.aq3d.coral2{right:12%;bottom:12%;width:calc(104 * var(--rpx));height:calc(104 * var(--rpx));
+ filter:drop-shadow(0 calc(4 * var(--rpx)) calc(6 * var(--rpx)) rgba(4,34,48,.35));
+ animation:aqSway 6.4s ease-in-out infinite reverse;transform-origin:50% 100%}
+.aq3d.anemone{left:44%;bottom:10%;width:calc(72 * var(--rpx));height:calc(72 * var(--rpx));
+ animation:aqSway 4.6s ease-in-out infinite;transform-origin:50% 100%}
+.aq3d.fish1{left:6%;top:18%;width:calc(94 * var(--rpx));height:calc(60 * var(--rpx));
+ filter:drop-shadow(0 calc(3 * var(--rpx)) calc(4 * var(--rpx)) rgba(4,34,48,.25));
+ animation:aqSwim1 11s ease-in-out infinite}
+.aq3d.fish2{right:10%;top:34%;width:calc(66 * var(--rpx));height:calc(43 * var(--rpx));
+ filter:drop-shadow(0 calc(3 * var(--rpx)) calc(4 * var(--rpx)) rgba(4,34,48,.25));
+ animation:aqSwim2 14s ease-in-out infinite}
+.aq3d.fish3{left:20%;top:8%;width:calc(50 * var(--rpx));height:calc(32 * var(--rpx));
+ filter:drop-shadow(0 calc(2 * var(--rpx)) calc(4 * var(--rpx)) rgba(4,34,48,.25));
+ animation:aqSwim3 9s ease-in-out infinite}
+/* flip 依赖动画关键帧内 scaleX 切换方向（鱼头朝右 SVG），容器级静态翻转会被动画 transform 覆盖导致反向，故移除 */
+@keyframes aqSway{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+@keyframes aqSwim1{0%{transform:translate(0,0) scaleX(1)}42%{transform:translate(760%,-26%) scaleX(1)}50%{transform:translate(800%,0) scaleX(-1)}92%{transform:translate(4%,-20%) scaleX(-1)}100%{transform:translate(0,0) scaleX(1)}}
+@keyframes aqSwim2{0%{transform:scaleX(-1) translate(0,0)}45%{transform:scaleX(-1) translate(-700%,-20%)}55%{transform:scaleX(1) translate(-140%,6%)}95%{transform:scaleX(1) translate(30%,-12%)}100%{transform:scaleX(-1) translate(0,0)}}
+@keyframes aqSwim3{0%{transform:translate(0,0) scaleX(1)}40%{transform:translate(820%,-16%) scaleX(1)}52%{transform:translate(880%,12%) scaleX(-1)}90%{transform:translate(-8%,-24%) scaleX(-1)}100%{transform:translate(0,0) scaleX(1)}}
+.aqua-diy-entry{position:absolute;right:calc(10 * var(--rpx));top:calc(10 * var(--rpx));z-index:6;
+ display:flex;align-items:center;gap:calc(8 * var(--rpx));
+ background:linear-gradient(135deg,rgba(13,71,161,.92),rgba(61,135,214,.88));
+ border:1px solid rgba(255,255,255,.55);border-radius:999px;
+ padding:calc(8 * var(--rpx)) calc(14 * var(--rpx));box-shadow:0 calc(4 * var(--rpx)) calc(14 * var(--rpx)) rgba(7,44,94,.4);
+ cursor:pointer}
+.aqua-diy-ico{font-size:calc(20 * var(--rpx))}
+.aqua-diy-t1{font-size:calc(15 * var(--rpx));font-weight:700;color:#fff;line-height:1.25}
+.aqua-diy-t2{font-size:calc(10 * var(--rpx));color:rgba(255,255,255,.82);line-height:1.2}
+.aqua-diy-arrow{font-size:calc(18 * var(--rpx));color:#fff;font-weight:700;margin-left:calc(2 * var(--rpx))}

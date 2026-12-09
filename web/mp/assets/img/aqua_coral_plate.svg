@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- 蘑菇/盘形珊瑚 · 伪3D（椭圆盘 + 放射肋） -->
+  <defs>
+    <linearGradient id="plA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFC9A3"/>
+      <stop offset=".5" stop-color="#F09A66"/>
+      <stop offset="1" stop-color="#C25F4E"/>
+    </linearGradient>
+    <linearGradient id="plB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E2785B"/>
+      <stop offset="1" stop-color="#8F3D3E"/>
+    </linearGradient>
+    <radialGradient id="plHi" cx=".38" cy=".3" r=".8">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"/>
+      <stop offset=".55" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="plSh" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#052B3F" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#052B3F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="100" cy="182" rx="70" ry="12" fill="url(#plSh)"/>
+  <!-- 盘底座 -->
+  <path d="M88 168 L84 150 L116 150 L112 168 Z" fill="url(#plB)"/>
+  <!-- 盘体侧缘 -->
+  <ellipse cx="100" cy="142" rx="66" ry="22" fill="url(#plB)"/>
+  <!-- 盘面 -->
+  <ellipse cx="100" cy="132" rx="68" ry="24" fill="url(#plA)"/>
+  <!-- 放射肋 -->
+  <g stroke="#C25F4E" stroke-width="2.4" opacity=".55" fill="none" stroke-linecap="round">
+    <path d="M100 132 L42 122"/><path d="M100 132 L58 112"/><path d="M100 132 L80 108"/>
+    <path d="M100 132 L100 108"/><path d="M100 132 L120 108"/><path d="M100 132 L142 112"/>
+    <path d="M100 132 L158 122"/>
+  </g>
+  <g stroke="#FFDCC0" stroke-width="1.4" opacity=".8" fill="none" stroke-linecap="round">
+    <path d="M100 130 L52 118"/><path d="M100 130 L70 112"/><path d="M100 130 L110 110"/>
+    <path d="M100 130 L132 112"/><path d="M100 130 L150 120"/>
+  </g>
+  <!-- 盘面小珊瑚杯 -->
+  <g fill="#FFE3C8">
+    <circle cx="72" cy="124" r="3" opacity=".9"/><circle cx="92" cy="118" r="2.4" opacity=".75"/>
+    <circle cx="114" cy="121" r="3" opacity=".9"/><circle cx="134" cy="126" r="2.4" opacity=".7"/>
+    <circle cx="100" cy="138" r="2.2" opacity=".65"/><circle cx="60" cy="132" r="2" opacity=".6"/>
+  </g>
+  <ellipse cx="100" cy="132" rx="68" ry="24" fill="url(#plHi)"/>
+</svg>

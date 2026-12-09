@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 90">
+  <defs>
+    <linearGradient id="bodyY" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe57a"/>
+      <stop offset="50%" stop-color="#ffc82e"/>
+      <stop offset="100%" stop-color="#e09a10"/>
+    </linearGradient>
+    <linearGradient id="finY" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd95c"/>
+      <stop offset="100%" stop-color="#dd9412"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="-2 70 45;2 70 45;-2 70 45" dur="1.7s" repeatCount="indefinite"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-18 24 45;18 24 45;-18 24 45" dur="0.7s" repeatCount="indefinite"/>
+      <path d="M26 45 L4 28 Q0 45 4 62 Z" fill="url(#finY)"/>
+    </g>
+    <ellipse cx="72" cy="45" rx="40" ry="23" fill="url(#bodyY)"/>
+    <path d="M40 24 Q34 45 40 66" stroke="#2b2b2b" stroke-width="4.6" fill="none" stroke-linecap="round" opacity="0.85"/>
+    <ellipse cx="66" cy="34" rx="17" ry="6" fill="#ffffff" opacity="0.3"/>
+    <path d="M62 22 Q66 8 80 11 Q80 19 72 25 Z" fill="url(#finY)" stroke="#8a5c06" stroke-width="1.1"/>
+    <path d="M66 68 Q70 80 82 77 Q80 70 72 66 Z" fill="url(#finY)" stroke="#8a5c06" stroke-width="1"/>
+    <path d="M104 42 L118 45 L104 49 Z" fill="#c77f0a"/>
+    <circle cx="97" cy="39" r="5.4" fill="#ffffff"/>
+    <circle cx="99" cy="40" r="2.9" fill="#1c1c1c"/>
+    <circle cx="98" cy="38.7" r="0.9" fill="#ffffff"/>
+    <path d="M104 52 q6 3 10 1" stroke="#8a5c06" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

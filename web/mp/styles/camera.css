@@ -1,0 +1,263 @@
+/* ============ 实时海景页 ============ */
+.cam-view {
+  position: relative;
+  height: calc(700 * var(--rpx));
+  background: #2E6EAE;
+  overflow: hidden;
+}
+.cam-img { width: 100%; height: 100%; }
+
+.cam-live {
+  position: absolute;
+  left: calc(24 * var(--rpx));
+  top: calc(24 * var(--rpx));
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--rpx));
+  padding: calc(8 * var(--rpx)) calc(20 * var(--rpx));
+  background: rgba(211, 47, 47, 0.85);
+  color: #fff;
+  font-size: calc(20 * var(--rpx));
+  font-weight: 700;
+  border-radius: calc(24 * var(--rpx));
+  letter-spacing: calc(2 * var(--rpx));
+}
+.cam-live-dot {
+  width: calc(14 * var(--rpx));
+  height: calc(14 * var(--rpx));
+  border-radius: 50%;
+  background: #fff;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.cam-location {
+  position: absolute;
+  left: calc(24 * var(--rpx));
+  bottom: calc(24 * var(--rpx));
+  color: #fff;
+  font-size: calc(24 * var(--rpx));
+  font-weight: 600;
+  text-shadow: 0 calc(2 * var(--rpx)) calc(8 * var(--rpx)) rgba(0, 0, 0, 0.6);
+}
+.cam-coord {
+  position: absolute;
+  right: calc(24 * var(--rpx));
+  bottom: calc(24 * var(--rpx));
+  color: rgba(255, 255, 255, 0.85);
+  font-size: calc(20 * var(--rpx));
+  font-family: monospace;
+  text-shadow: 0 calc(2 * var(--rpx)) calc(8 * var(--rpx)) rgba(0, 0, 0, 0.6);
+}
+
+.cam-bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  animation: bubbleUp linear infinite;
+}
+.cb-1 { left: 20%; bottom: calc(60 * var(--rpx)); width: calc(14 * var(--rpx)); height: calc(14 * var(--rpx)); animation-duration: 6s; }
+.cb-2 { left: 55%; bottom: calc(40 * var(--rpx)); width: calc(10 * var(--rpx)); height: calc(10 * var(--rpx)); animation-duration: 8s; animation-delay: 2s; }
+.cb-3 { left: 78%; bottom: calc(80 * var(--rpx)); width: calc(12 * var(--rpx)); height: calc(12 * var(--rpx)); animation-duration: 7s; animation-delay: 4s; }
+
+/* 指标 */
+.cam-metrics {
+  display: flex;
+  gap: calc(20 * var(--rpx));
+  padding: calc(32 * var(--rpx));
+}
+.cam-metric {
+  flex: 1;
+  padding: calc(28 * var(--rpx)) calc(16 * var(--rpx));
+  text-align: center;
+}
+.cam-metric-icon { font-size: calc(44 * var(--rpx)); }
+.cam-metric-label {
+  font-size: calc(24 * var(--rpx));
+  color: var(--text2);
+  font-weight: 600;
+  margin-top: calc(12 * var(--rpx));
+}
+
+/* 说明 */
+.cam-note {
+  margin: 0 calc(32 * var(--rpx)) calc(48 * var(--rpx));
+  padding: calc(32 * var(--rpx));
+}
+.cam-note-title {
+  font-size: calc(28 * var(--rpx));
+  font-weight: 700;
+}
+.cam-note-text {
+  font-size: calc(24 * var(--rpx));
+  color: var(--text2);
+  line-height: 1.7;
+  margin-top: calc(14 * var(--rpx));
+}
+.cam-refresh {
+  margin-top: calc(24 * var(--rpx));
+  padding: calc(20 * var(--rpx));
+  border-radius: calc(24 * var(--rpx));
+  border: calc(3 * var(--rpx)) solid var(--primary);
+  color: var(--primary);
+  font-size: calc(26 * var(--rpx));
+  font-weight: 600;
+  text-align: center;
+}
+
+.coral-page img{max-width:100%;vertical-align:middle;}
+
+/* ============ 第19轮：模式切换 + 视频识别 + 摄像头接入 ============ */
+.cam-modes {
+  display: flex;
+  gap: calc(14 * var(--rpx));
+  margin-bottom: calc(24 * var(--rpx));
+}
+.cam-mode {
+  flex: 1;
+  text-align: center;
+  padding: calc(18 * var(--rpx)) 0;
+  border-radius: calc(16 * var(--rpx));
+  background: #EAF3FB;
+  color: #3D6E92;
+  font-size: calc(26 * var(--rpx));
+  font-weight: 600;
+}
+.cam-mode.on {
+  background: #1E88E5;
+  color: #fff;
+}
+.cam-extra { margin-top: calc(24 * var(--rpx)); }
+.cam-x-card {
+  background: #fff;
+  border-radius: calc(20 * var(--rpx));
+  padding: calc(28 * var(--rpx));
+  margin-bottom: calc(24 * var(--rpx));
+}
+.cam-x-title {
+  font-size: calc(30 * var(--rpx));
+  font-weight: 700;
+  color: #17314A;
+  margin-bottom: calc(16 * var(--rpx));
+}
+.cam-x-desc {
+  font-size: calc(24 * var(--rpx));
+  color: #5E7A8E;
+  line-height: 1.6;
+  margin-bottom: calc(20 * var(--rpx));
+}
+.btn-x-main {
+  text-align: center;
+  padding: calc(22 * var(--rpx)) 0;
+  background: #1E88E5;
+  color: #fff;
+  font-size: calc(28 * var(--rpx));
+  font-weight: 700;
+  border-radius: calc(16 * var(--rpx));
+}
+.btn-x-main.btn-hover, .btn-x-main[hover-class] { opacity: 0.85; }
+.cam-x-progress {
+  margin-top: calc(18 * var(--rpx));
+  font-size: calc(24 * var(--rpx));
+  color: #1E88E5;
+}
+.cam-x-error {
+  margin-top: calc(18 * var(--rpx));
+  font-size: calc(24 * var(--rpx));
+  color: #C0392B;
+}
+.cam-x-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: calc(20 * var(--rpx)) calc(24 * var(--rpx));
+  background: #F1F7FC;
+  border-radius: calc(14 * var(--rpx));
+  font-size: calc(26 * var(--rpx));
+  margin-bottom: calc(18 * var(--rpx));
+}
+.cam-x-row {
+  display: flex;
+  justify-content: space-between;
+  padding: calc(10 * var(--rpx)) 0;
+  font-size: calc(26 * var(--rpx));
+}
+.cam-x-label { color: #3D6E92; }
+.cam-x-val { color: #17314A; font-weight: 600; }
+.cam-x-peak {
+  margin-top: calc(16 * var(--rpx));
+  font-size: calc(24 * var(--rpx));
+  color: #5E7A8E;
+  line-height: 1.6;
+}
+.cam-x-alert {
+  background: #FDECEA;
+  border: calc(2 * var(--rpx)) solid #C0392B;
+  border-radius: calc(20 * var(--rpx));
+  padding: calc(28 * var(--rpx));
+  margin-bottom: calc(24 * var(--rpx));
+}
+.cam-x-alert-title {
+  font-size: calc(30 * var(--rpx));
+  font-weight: 800;
+  color: #C0392B;
+  margin-bottom: calc(14 * var(--rpx));
+}
+.cam-x-alert-text {
+  font-size: calc(24 * var(--rpx));
+  color: #7A2E23;
+  line-height: 1.6;
+  margin-bottom: calc(10 * var(--rpx));
+}
+.btn-x-report {
+  text-align: center;
+  padding: calc(20 * var(--rpx)) 0;
+  background: #C0392B;
+  color: #fff;
+  font-size: calc(28 * var(--rpx));
+  font-weight: 700;
+  border-radius: calc(16 * var(--rpx));
+  margin-top: calc(14 * var(--rpx));
+}
+.cam-x-cam {
+  padding: calc(18 * var(--rpx)) 0;
+  border-bottom: calc(1 * var(--rpx)) solid #EAF3FB;
+}
+.cam-x-cam:last-of-type { border-bottom: none; }
+.cam-x-cam-head { display: flex; justify-content: space-between; }
+.cam-x-cam-name { font-size: calc(28 * var(--rpx)); font-weight: 700; color: #17314A; }
+.cam-x-cam-type { font-size: calc(22 * var(--rpx)); color: #8296A5; text-transform: uppercase; }
+.cam-x-cam-url {
+  font-size: calc(22 * var(--rpx));
+  color: #5E7A8E;
+  word-break: break-all;
+  margin: calc(8 * var(--rpx)) 0;
+}
+.cam-x-cam-actions { display: flex; gap: calc(16 * var(--rpx)); }
+.btn-x-mini {
+  padding: calc(12 * var(--rpx)) calc(28 * var(--rpx));
+  background: #1E88E5;
+  color: #fff;
+  font-size: calc(24 * var(--rpx));
+  border-radius: calc(12 * var(--rpx));
+}
+.btn-x-mini.danger { background: #C0392B; }
+.cam-x-status {
+  margin-top: calc(20 * var(--rpx));
+  padding-top: calc(20 * var(--rpx));
+  border-top: calc(1 * var(--rpx)) dashed #D8E5EF;
+}
+
+/* ===== 第20轮：真实摄像头接入（品牌预设表单） ===== */
+.cam-brands { display: flex; flex-wrap: wrap; gap: calc(12 * var(--rpx)); margin: calc(18 * var(--rpx)) 0 calc(8 * var(--rpx)); }
+.cam-brand { padding: calc(10 * var(--rpx)) calc(22 * var(--rpx)); border-radius: calc(999 * var(--rpx)); font-size: calc(22 * var(--rpx)); color: #5a6b7f;
+  background: rgba(30,136,229,0.06); border: calc(1 * var(--rpx)) solid rgba(30,136,229,0.18); }
+.cam-brand.on { color: #fff; background: linear-gradient(135deg,#0d47a1,#1976d2);
+  border-color: transparent; font-weight: 600; }
+.cam-hint { font-size: calc(20 * var(--rpx)); color: #7b8a9c; margin: calc(4 * var(--rpx)) 0 calc(14 * var(--rpx)); }
+.cam-form-row { display: flex; gap: calc(12 * var(--rpx)); margin: 0 0 calc(14 * var(--rpx)); }
+.cam-x-input.cam-grow { flex: 1; }
+.cam-x-input.cam-port { width: calc(150 * var(--rpx)); flex: none; }
+.cam-preview { background: rgba(11,31,58,0.05); border-radius: calc(14 * var(--rpx)); padding: calc(14 * var(--rpx)) calc(18 * var(--rpx)); margin-bottom: calc(16 * var(--rpx)); }
+.cam-preview-label { display: block; font-size: calc(20 * var(--rpx)); color: #7b8a9c; margin-bottom: calc(6 * var(--rpx)); }
+.cam-preview-url { display: block; font-size: calc(22 * var(--rpx)); color: #0d47a1; word-break: break-all; font-weight: 600; }
+.cam-x-alert-note { margin-top: calc(12 * var(--rpx)); font-size: calc(20 * var(--rpx)); color: #b0621f;
+  background: rgba(255,193,7,0.1); border-radius: calc(10 * var(--rpx)); padding: calc(10 * var(--rpx)) calc(14 * var(--rpx)); }

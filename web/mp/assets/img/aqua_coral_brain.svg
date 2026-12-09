@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- 脑珊瑚 · 伪3D（穹顶体积渐变 + 脑纹沟回 + 顶部高光） -->
+  <defs>
+    <radialGradient id="bnBody" cx=".38" cy=".3" r=".95">
+      <stop offset="0" stop-color="#F2C48A"/>
+      <stop offset=".42" stop-color="#D99055"/>
+      <stop offset=".78" stop-color="#A8603C"/>
+      <stop offset="1" stop-color="#6E3A2A"/>
+    </radialGradient>
+    <radialGradient id="bnHi" cx=".34" cy=".22" r=".5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".4"/>
+      <stop offset=".7" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bnSh" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#052B3F" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#052B3F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="100" cy="172" rx="80" ry="14" fill="url(#bnSh)"/>
+
+  <!-- 穹顶主体 -->
+  <path d="M22 158 C22 108 52 66 100 66 C148 66 178 108 178 158 C178 166 168 170 152 170 L48 170 C32 170 22 166 22 158 Z" fill="url(#bnBody)"/>
+
+  <!-- 脑纹沟回（弯曲双线模拟沟谷） -->
+  <g fill="none" stroke="#5E3020" stroke-opacity=".52" stroke-linecap="round">
+    <path d="M40 150 C50 128 60 116 78 108" stroke-width="3.2"/>
+    <path d="M44 156 C56 136 68 122 84 114" stroke-width="2.6"/>
+    <path d="M62 152 C72 132 86 118 104 112" stroke-width="3.2"/>
+    <path d="M70 158 C82 140 96 126 114 118" stroke-width="2.6"/>
+    <path d="M92 156 C102 136 118 122 136 116" stroke-width="3.2"/>
+    <path d="M100 160 C114 144 130 132 148 126" stroke-width="2.6"/>
+    <path d="M122 154 C132 140 146 130 160 126" stroke-width="3.2"/>
+    <path d="M96 112 C90 100 86 88 86 76" stroke-width="3"/>
+    <path d="M108 112 C106 100 106 88 108 78" stroke-width="2.6"/>
+    <path d="M84 110 C76 100 68 92 56 88" stroke-width="2.6"/>
+    <path d="M118 114 C128 104 138 98 150 94" stroke-width="2.6"/>
+    <path d="M64 118 C58 106 52 98 42 94" stroke-width="2.6"/>
+    <path d="M132 122 C144 116 154 112 166 110" stroke-width="2.6"/>
+  </g>
+  <g fill="none" stroke="#F4B877" stroke-opacity=".4" stroke-linecap="round">
+    <path d="M42 152 C52 132 62 118 80 110" stroke-width="1.6"/>
+    <path d="M64 154 C74 136 88 122 106 114" stroke-width="1.6"/>
+    <path d="M94 158 C104 140 120 126 138 118" stroke-width="1.6"/>
+    <path d="M124 156 C134 142 148 132 162 128" stroke-width="1.6"/>
+    <path d="M86 112 C80 100 76 88 76 76" stroke-width="1.6"/>
+    <path d="M100 114 C98 102 98 90 100 80" stroke-width="1.6"/>
+  </g>
+
+  <!-- 顶部高光 + 边缘反光 -->
+  <path d="M22 158 C22 108 52 66 100 66 C148 66 178 108 178 158 C178 166 168 170 152 170 L48 170 C32 170 22 166 22 158 Z" fill="url(#bnHi)"/>
+  <path d="M34 122 C40 96 60 76 88 70" fill="none" stroke="#FFE3B8" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M166 130 C160 106 144 84 120 72" fill="none" stroke="#FFD9A0" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/>
+</svg>

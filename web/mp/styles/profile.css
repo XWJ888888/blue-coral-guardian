@@ -1,0 +1,326 @@
+/* ============ 我的页 ============ */
+
+/* 头部：浅雾蓝 → 冷白轻量渐变，深海蓝文字克制强调 */
+.profile-header {
+  position: relative;
+  padding-bottom: calc(48 * var(--rpx));
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 120%, rgba(130,187,232),.16) 0%, rgba(130,187,232),0) 66%),
+    linear-gradient(165deg, #EAF4FC 0%, #F3F9FE 55%, #FBFDFF 100%);
+  overflow: hidden;
+  text-align: center;
+}
+.profile-bubbles { position: absolute; inset: 0; }
+.profile-bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(126, 166, 196, 0.12);
+  animation: bubbleUp 9s linear infinite;
+}
+.pb-1 { width: calc(80 * var(--rpx)); height: calc(80 * var(--rpx)); top: 20%; left: 10%; }
+.pb-2 { width: calc(48 * var(--rpx)); height: calc(48 * var(--rpx)); top: 50%; left: 75%; animation-delay: 1.5s; }
+.pb-3 { width: calc(32 * var(--rpx)); height: calc(32 * var(--rpx)); top: 30%; left: 55%; animation-delay: 3s; }
+.pb-4 { width: calc(64 * var(--rpx)); height: calc(64 * var(--rpx)); top: 65%; left: 25%; animation-delay: 4s; }
+
+.profile-top-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  gap: calc(20 * var(--rpx));
+  padding-bottom: calc(12 * var(--rpx));
+  padding-left: calc(32 * var(--rpx));
+  padding-right: calc(32 * var(--rpx));
+}
+.profile-top-btn {
+  width: calc(64 * var(--rpx));
+  height: calc(64 * var(--rpx));
+  border-radius: 50%;
+  background: rgba(46, 92, 138, 0.08);
+  color: var(--primary-dark);
+  font-size: calc(32 * var(--rpx));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-avatar-wrap {
+  position: relative;
+  z-index: 2;
+  width: calc(140 * var(--rpx));
+  height: calc(140 * var(--rpx));
+  margin: calc(8 * var(--rpx)) auto 0;
+}
+.profile-avatar {
+  width: calc(140 * var(--rpx));
+  height: calc(140 * var(--rpx));
+  border-radius: 50%;
+  background: rgba(126, 166, 196, 0.14);
+  border: calc(4 * var(--rpx)) solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 calc(4*var(--rpx)) calc(16*var(--rpx)) rgba(61,135,214,.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(64 * var(--rpx));
+}
+.profile-avatar-edit {
+  position: absolute;
+  right: calc(-4 * var(--rpx));
+  bottom: calc(-4 * var(--rpx));
+  width: calc(48 * var(--rpx));
+  height: calc(48 * var(--rpx));
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(24 * var(--rpx));
+  box-shadow: 0 calc(4 * var(--rpx)) calc(16 * var(--rpx)) rgba(0, 0, 0, 0.15);
+}
+.profile-name {
+  position: relative;
+  z-index: 2;
+  color: var(--primary-dark);
+  font-size: calc(36 * var(--rpx));
+  font-weight: 700;
+  margin-top: calc(20 * var(--rpx));
+}
+.profile-id {
+  position: relative;
+  z-index: 2;
+  color: var(--text2);
+  font-size: calc(22 * var(--rpx));
+  margin-top: calc(8 * var(--rpx));
+}
+.profile-level-badge {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  margin-top: calc(16 * var(--rpx));
+  padding: calc(8 * var(--rpx)) calc(24 * var(--rpx));
+  background: rgba(46, 92, 138, 0.08);
+  border: calc(2 * var(--rpx)) solid rgba(46, 92, 138, 0.16);
+  color: var(--primary);
+  border-radius: calc(28 * var(--rpx));
+  font-size: calc(22 * var(--rpx));
+  font-weight: 600;
+}
+
+/* 统计卡 */
+.profile-stats {
+  display: flex;
+  margin: calc(-36 * var(--rpx)) calc(32 * var(--rpx)) 0;
+  position: relative;
+  z-index: 3;
+  padding: calc(32 * var(--rpx)) calc(16 * var(--rpx));
+}
+.profile-stat { flex: 1; text-align: center; }
+.profile-stat .num {
+  font-size: calc(40 * var(--rpx));
+  font-weight: 700;
+  color: var(--primary);
+}
+.profile-stat .lbl {
+  font-size: calc(22 * var(--rpx));
+  color: var(--text3);
+  margin-top: calc(6 * var(--rpx));
+}
+
+/* 菜单 */
+.profile-menu-group-title {
+  padding: calc(32 * var(--rpx)) calc(40 * var(--rpx)) calc(16 * var(--rpx));
+  font-size: calc(26 * var(--rpx));
+  font-weight: 700;
+  color: var(--text2);
+}
+.profile-menu { margin: 0 calc(32 * var(--rpx)); padding: 0 calc(8 * var(--rpx)); }
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: calc(24 * var(--rpx));
+  padding: calc(26 * var(--rpx)) calc(20 * var(--rpx));
+  border-bottom: calc(2 * var(--rpx)) solid var(--border);
+  background: transparent;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  line-height: inherit;
+  font-size: inherit;
+  border-radius: 0;
+}
+.menu-item:last-child { border-bottom: none; }
+.menu-hover { background: rgba(30, 136, 229, 0.04); }
+.contact-btn { border: none; }
+.contact-btn::after { border: none; }
+.menu-icon {
+  width: calc(84 * var(--rpx));
+  height: calc(84 * var(--rpx));
+  border-radius: calc(24 * var(--rpx));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(40 * var(--rpx));
+  flex-shrink: 0;
+}
+.menu-item-text { flex: 1; min-width: 0; }
+.menu-label { font-size: calc(28 * var(--rpx)); font-weight: 600; color: var(--text); }
+.menu-desc { font-size: calc(22 * var(--rpx)); color: var(--text3); margin-top: calc(4 * var(--rpx)); }
+.menu-badge {
+  font-size: calc(20 * var(--rpx));
+  padding: calc(4 * var(--rpx)) calc(16 * var(--rpx));
+  border-radius: calc(20 * var(--rpx));
+  background: var(--coral);
+  color: #fff;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.menu-badge.green { background: var(--green); }
+.menu-arrow {
+  font-size: calc(36 * var(--rpx));
+  color: var(--text3);
+  flex-shrink: 0;
+}
+
+/* 退出登录 */
+.logout-btn {
+  margin: calc(32 * var(--rpx)) calc(32 * var(--rpx)) 0;
+  padding: calc(24 * var(--rpx));
+  text-align: center;
+  border-radius: calc(24 * var(--rpx));
+  background: var(--card);
+  color: var(--coral);
+  font-size: calc(30 * var(--rpx));
+  font-weight: 600;
+  box-shadow: 0 calc(4 * var(--rpx)) calc(32 * var(--rpx)) rgba(30, 136, 229, 0.07);
+}
+
+/* 珊瑚社区 */
+.comments-section { padding: 0 calc(32 * var(--rpx)) calc(40 * var(--rpx)); }
+.comment-input-area {
+  display: flex;
+  gap: calc(16 * var(--rpx));
+  margin-bottom: calc(24 * var(--rpx));
+}
+.comment-input {
+  flex: 1;
+  height: calc(76 * var(--rpx));
+  padding: 0 calc(28 * var(--rpx));
+  background: var(--card);
+  border-radius: calc(38 * var(--rpx));
+  font-size: calc(26 * var(--rpx));
+  box-shadow: 0 calc(4 * var(--rpx)) calc(32 * var(--rpx)) rgba(30, 136, 229, 0.07);
+  box-sizing: border-box;
+}
+.comment-send {
+  width: calc(130 * var(--rpx));
+  height: calc(76 * var(--rpx));
+  border-radius: calc(38 * var(--rpx));
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  font-size: calc(26 * var(--rpx));
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.comment-item {
+  display: flex;
+  gap: calc(20 * var(--rpx));
+  background: var(--card);
+  border-radius: calc(24 * var(--rpx));
+  padding: calc(24 * var(--rpx));
+  margin-bottom: calc(16 * var(--rpx));
+  box-shadow: 0 calc(4 * var(--rpx)) calc(32 * var(--rpx)) rgba(30, 136, 229, 0.07);
+}
+.comment-avatar {
+  width: calc(72 * var(--rpx));
+  height: calc(72 * var(--rpx));
+  border-radius: 50%;
+  background: rgba(30, 136, 229, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(36 * var(--rpx));
+  flex-shrink: 0;
+}
+.comment-body { flex: 1; min-width: 0; }
+.comment-meta {
+  display: flex;
+  align-items: baseline;
+  gap: calc(16 * var(--rpx));
+}
+.comment-meta .name { font-size: calc(26 * var(--rpx)); font-weight: 600; }
+.comment-meta .time { font-size: calc(20 * var(--rpx)); color: var(--text3); }
+.comment-body .text {
+  font-size: calc(24 * var(--rpx));
+  color: var(--text2);
+  line-height: 1.7;
+  margin-top: calc(8 * var(--rpx));
+}
+.comment-delete {
+  width: calc(48 * var(--rpx));
+  height: calc(48 * var(--rpx));
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text3);
+  font-size: calc(24 * var(--rpx));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.coral-page img{max-width:100%;vertical-align:middle;}
+
+/* ===== v2.3 头像编辑弹窗 ===== */
+.avatar-mask {
+  position: fixed; inset: 0; z-index: 900;
+  background: rgba(15,40,70,0.45);
+  opacity: 0; pointer-events: none; transition: opacity .22s ease;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.avatar-mask.show { opacity: 1; pointer-events: auto; }
+.avatar-sheet {
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: calc(32 * var(--rpx)) calc(32 * var(--rpx)) 0 0;
+  padding: calc(28 * var(--rpx)) calc(32 * var(--rpx)) calc(40 * var(--rpx));
+  transform: translateY(28%);
+  transition: transform .25s cubic-bezier(.2,.8,.3,1);
+  box-shadow: 0 -8px 40px rgba(30,80,140,0.18);
+}
+.avatar-mask.show .avatar-sheet { transform: translateY(0); }
+.avatar-sheet-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: calc(20 * var(--rpx)); }
+.avatar-sheet-title { font-size: calc(32 * var(--rpx)); font-weight: 700; color: var(--text1); }
+.avatar-sheet-close {
+  width: calc(56 * var(--rpx)); height: calc(56 * var(--rpx));
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: #EEF4FB; color: var(--text2);
+  font-size: calc(36 * var(--rpx)); line-height: 1;
+}
+.avatar-preview {
+  width: calc(140 * var(--rpx)); height: calc(140 * var(--rpx));
+  margin: 0 auto calc(24 * var(--rpx));
+  border-radius: 50%;
+  background: linear-gradient(160deg, #EAF3FD, #DCEBFB);
+  border: calc(4 * var(--rpx)) solid #FFFFFF;
+  box-shadow: 0 6px 22px rgba(61,135,214,0.22);
+  display: flex; align-items: center; justify-content: center;
+  font-size: calc(60 * var(--rpx)); overflow: hidden;
+}
+.avatar-preview-img { width: 100%; height: 100%; }
+.avatar-grid { display: flex; flex-wrap: wrap; gap: calc(20 * var(--rpx)); }
+.avatar-cell {
+  width: calc(120 * var(--rpx)); height: calc(120 * var(--rpx));
+  border-radius: calc(24 * var(--rpx));
+  background: #F1F7FD;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: calc(48 * var(--rpx));
+  border: calc(3 * var(--rpx)) solid transparent;
+  transition: all .15s ease;
+}
+.avatar-cell.on { background: rgba(61,135,214,0.10); border-color: rgba(61,135,214,0.45); }
+.avatar-cell.upload { font-size: calc(40 * var(--rpx)); }
+.avatar-cell-label { font-size: calc(20 * var(--rpx)); color: var(--text2); margin-top: calc(6 * var(--rpx)); }
+.avatar-hint { margin-top: calc(24 * var(--rpx)); font-size: calc(22 * var(--rpx)); color: var(--text3); text-align: center; }
+.profile-avatar-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }

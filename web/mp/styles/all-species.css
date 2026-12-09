@@ -1,0 +1,142 @@
+/* ============ 全部种类页 ============ */
+.as-intro {
+  display: flex;
+  align-items: center;
+  gap: calc(20 * var(--rpx));
+  margin: calc(24 * var(--rpx)) calc(32 * var(--rpx));
+  padding: calc(28 * var(--rpx)) calc(32 * var(--rpx));
+}
+.as-intro-icon { font-size: calc(48 * var(--rpx)); }
+.as-intro-text {
+  font-size: calc(26 * var(--rpx));
+  color: var(--text2);
+  font-weight: 500;
+}
+.as-section-title {
+  padding: calc(24 * var(--rpx)) calc(40 * var(--rpx)) calc(20 * var(--rpx));
+  font-size: calc(32 * var(--rpx));
+  font-weight: 700;
+}
+
+/* 热门：双列 */
+.as-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(20 * var(--rpx));
+  padding: 0 calc(32 * var(--rpx));
+}
+.as-card {
+  width: calc((100% - calc(20 * var(--rpx))) / 2);
+  overflow: hidden;
+}
+.as-imgwrap { position: relative; height: calc(220 * var(--rpx)); }
+.as-img { width: 100%; height: 100%; }
+.as-hot-badge {
+  position: absolute;
+  right: calc(16 * var(--rpx));
+  top: calc(16 * var(--rpx));
+  padding: calc(4 * var(--rpx)) calc(14 * var(--rpx));
+  background: var(--coral);
+  color: #fff;
+  font-size: calc(18 * var(--rpx));
+  font-weight: 700;
+  border-radius: calc(12 * var(--rpx));
+}
+.as-body { padding: calc(20 * var(--rpx)) calc(24 * var(--rpx)) calc(26 * var(--rpx)); }
+.as-name { font-size: calc(30 * var(--rpx)); font-weight: 700; }
+.as-latin {
+  font-size: calc(20 * var(--rpx));
+  color: var(--primary);
+  font-style: italic;
+  margin-top: calc(4 * var(--rpx));
+}
+.as-desc {
+  font-size: calc(22 * var(--rpx));
+  color: var(--text2);
+  line-height: 1.6;
+  margin-top: calc(10 * var(--rpx));
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.as-dist { font-size: calc(20 * var(--rpx)); color: var(--text3); margin-top: calc(10 * var(--rpx)); }
+
+/* 全部：列表 */
+.as-list { padding: 0 calc(32 * var(--rpx)) calc(40 * var(--rpx)); }
+.as-row {
+  display: flex;
+  gap: calc(24 * var(--rpx));
+  padding: calc(20 * var(--rpx));
+  margin-bottom: calc(20 * var(--rpx));
+}
+.as-row-img {
+  width: calc(150 * var(--rpx));
+  height: calc(150 * var(--rpx));
+  border-radius: calc(20 * var(--rpx));
+  flex-shrink: 0;
+  background: var(--border);
+}
+.as-row-body { flex: 1; min-width: 0; }
+.as-row-name { font-size: calc(28 * var(--rpx)); font-weight: 700; }
+.as-row-latin {
+  font-size: calc(20 * var(--rpx));
+  color: var(--primary);
+  font-style: italic;
+  font-weight: 400;
+  margin-left: calc(8 * var(--rpx));
+}
+.as-row-desc {
+  font-size: calc(22 * var(--rpx));
+  color: var(--text2);
+  line-height: 1.6;
+  margin-top: calc(8 * var(--rpx));
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.as-row-dist { font-size: calc(20 * var(--rpx)); color: var(--text3); margin-top: calc(8 * var(--rpx)); }
+
+.coral-page img{max-width:100%;vertical-align:middle;}
+
+/* ============ 种类搜索框 ============ */
+.as-search-wrap { padding: 0 calc(32 * var(--rpx)) calc(8 * var(--rpx)); }
+.as-search-box {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--rpx));
+  height: calc(76 * var(--rpx));
+  padding: 0 calc(24 * var(--rpx));
+  background: #fff;
+  border: calc(2 * var(--rpx)) solid var(--border);
+  border-radius: calc(38 * var(--rpx));
+  box-shadow: 0 calc(2 * var(--rpx)) calc(12 * var(--rpx)) rgba(13,71,161,0.06);
+}
+.as-search-icon { font-size: calc(30 * var(--rpx)); flex-shrink: 0; }
+.as-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  font-size: calc(26 * var(--rpx));
+  color: var(--text1);
+  background: transparent;
+  border: none;
+  outline: none;
+}
+.as-search-clear {
+  flex-shrink: 0;
+  width: calc(44 * var(--rpx));
+  height: calc(44 * var(--rpx));
+  line-height: calc(44 * var(--rpx));
+  text-align: center;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--text2);
+  font-size: calc(24 * var(--rpx));
+}
+.as-search-hint {
+  padding: calc(16 * var(--rpx)) calc(8 * var(--rpx)) calc(4 * var(--rpx));
+  font-size: calc(22 * var(--rpx));
+  color: var(--text3);
+}
