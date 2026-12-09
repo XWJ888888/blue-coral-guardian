@@ -23,7 +23,7 @@
 
 面向珊瑚礁保育的**「识别 → 研判 → 报告」一体化系统**。用户上传照片后，自动完成：
 
-拍摄质量闸门 → 珊瑚个体检测 → 40 类底质语义分割 → 白化四级判读 → 952 种珊瑚种级鉴别 → NOAA 气候热压力耦合 → GB/T 45025-2024 国标研判 → 中英可视化报告。
+拍摄质量闸门 → 珊瑚个体检测 → 40 类底质语义分割 → 白化五级判读 → 952 种珊瑚种级鉴别 → NOAA 气候热压力耦合 → GB/T 45025-2024 国标研判 → 中英可视化报告。
 
 系统同时提供**网页版**（深度使用 + 内嵌 AI 问答）、**APP 版 H5**（移动端识别/科普）与**开放 API**。AI 只替代人眼读取照片（把白化/覆盖/属种读成数字），国标规定的站位布设、多时相监测等专业步骤仍按标准执行，输出定位为**决策支持参考**，不构成认证结论。
 
@@ -72,7 +72,7 @@
 | 1 | 拍摄质量闸门 | 拦截不可用影像 | 规则引擎（非学习模型），仙本那实拍标定 |
 | 2 | YOLOv9c | 个体检测/计数/空间先验 | 本地标注集约 659MB，毫秒级 |
 | 3 | SegFormer-B2 | 40 类底质逐像素分割 | Coralscapes，mIoU 0.548（论文值） |
-| 4 | NOAA 微调 ViT + Beit 共识 | 白化四级判读 | NOAA 7,289 训练 / 1,560 测试，**90.0%** |
+| 4 | NOAA 微调 ViT + Beit 共识 | 白化五级判读 | NOAA 7,289 训练 / 1,560 测试，**90.0%** |
 | 5 | **v17 端到端种级头** | **952 种**种级鉴别 | MobileNetV3-Small + SubCenter-ArcFace + SWA + MixUp，46,852 张，top-1 68.6% |
 | 6 | BioCLIP 三路融合 | 种级回退路径 | 线性探针 + kNN + 零样本，保证唯一 top-1 结论 |
 | 7 | Agent（ReAct · 7 工具） | 自主研判编排 | 规则+工具编排，全轨迹留痕 |
@@ -159,19 +159,22 @@ D:/coral-venv/Scripts/python.exe scripts/serve_fusion.py --host 0.0.0.0 --port 8
 
 打开 `http://127.0.0.1:8000/`（APP 版）或 `/index.html`（网页版）或 `/console.html`（工作台）。
 
-### 5.4 可选：为 AI 问答接入大模型（DeepSeek 等）
+### 5.4 AI 问答大模型增强（DeepSeek，已启用 / 可随时关闭）
 
-APP 问答默认走本地知识库 + 联网检索，不依赖外部 API。如需让回答更自然流畅，可接入任意 OpenAI 兼容端点（如 DeepSeek）做**表达层增强**——只润色语言、不编造事实，且不可用时自动回退到本地答案。
+APP 问答以本地知识库 + 联网检索为事实底座，不依赖外部 API 也能独立工作；本机已通过 `CODE/.env` 接入 DeepSeek 做**表达层增强**——只润色语言、不编造事实，API 不可用时自动回退本地答案，断网不影响使用。
 
-**key 通过环境变量注入，绝不写入代码或仓库**：
+**配置写在 `CODE/.env`（该文件已被 `.gitignore` 忽略，密钥不会进仓库）**：
 
 ```bash
-set CORAL_LLM_BASE=https://api.deepseek.com/v1
-set CORAL_LLM_KEY=<你的API Key>
-set CORAL_LLM_MODEL=deepseek-chat
+CORAL_LLM_BASE=https://api.deepseek.com
+CORAL_LLM_KEY=你的API_Key
+CORAL_LLM_MODEL=deepseek-chat
+CORAL_LLM_ENABLE=1
 ```
 
-增强层 `scripts/agent/llm_bridge.py` 把本地检索结果作为事实依据交给 LLM 组织语言，回答中不会包含依据之外的数字或结论。设 `CORAL_LLM_ENABLE=0` 可随时关闭。
+服务启动时 `scripts/serve_fusion.py` 会自动读取 `.env`（仅在进程未显式设置同名变量时注入）；也可用系统环境变量直接覆盖。设 `CORAL_LLM_ENABLE=0` 即关闭增强，问答立即回退到本地知识库。
+
+增强层 `scripts/agent/llm_bridge.py` 把本地检索结果作为事实依据交给 LLM 组织语言：只允许使用依据中出现的数字、物种与结论，不得编造；超时或 key 失效时静默回退，不向用户暴露内部错误。
 
 ### 5.5 主要接口
 
