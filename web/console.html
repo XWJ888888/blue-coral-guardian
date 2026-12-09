@@ -516,8 +516,9 @@ async function boot(){
     const sp = m.speciesEval || {};
     if(b.accuracy){ $("#mBleach").textContent = (b.accuracy*100).toFixed(1)+"%";
       $("#mBleachSub").textContent = `F1 ${(b.f1*100).toFixed(1)}% · 召回 ${(b.recall*100).toFixed(1)}% · n=${b.n}`; }
-    if(sp.probeTop1){ $("#mSpec").textContent = (sp.probeTop1*100).toFixed(0)+"%";
-      $("#mSpecSub").textContent = `top-3 ${(sp.probeTop3*100).toFixed(0)}% · ${sp.species} 种 · n=${sp.testImages}`; }
+    if(sp.probeTop1){ $("#mSpec").textContent = (sp.probeTop1*100).toFixed(1)+"%";
+      const testN = sp.testImages || ((sp.split||"").match(/留出测试集\s*([\d,]+)\s*张/)||[])[1] || sp.images || "—";
+      $("#mSpecSub").textContent = `top-3 ${(sp.probeTop3*100).toFixed(1)}% · ${sp.species} 种 · n=${testN}`; }
     else if(sp.zeroShotTop1){ $("#mSpec").textContent = (sp.zeroShotTop1*100).toFixed(0)+"%";
       $("#mSpecSub").textContent = `零样本 · top-3 ${(sp.zeroShotTop3*100).toFixed(0)}%`; }
     else { $("#mSpec").textContent = "待评测"; $("#mSpecSub").textContent = "运行 train_species_probe.py"; }
