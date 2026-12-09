@@ -34,6 +34,27 @@ import torch
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
+
+# 本地可选配置：从 CODE/.env 读取环境变量（文件已被 .gitignore 忽略，密钥不进仓库）
+# 仅在本进程尚未显式设置对应变量时注入，方便本地启用 DeepSeek 等增强层。
+def _load_local_dotenv():
+    _f = ROOT / ".env"
+    if not _f.exists():
+        return
+    try:
+        for _line in _f.read_text(encoding="utf-8").splitlines():
+            _line = _line.strip()
+            if not _line or _line.startswith("#") or "=" not in _line:
+                continue
+            _k, _v = _line.split("=", 1)
+            _k, _v = _k.strip(), _v.strip().strip('"').strip("'")
+            if _k and _k not in os.environ:
+                os.environ[_k] = _v
+    except Exception:
+        pass
+
+_load_local_dotenv()
+
 SEG_DIR = ROOT / "weights" / "segformer_coralscapes"
 SEG_DIR_INV = ROOT / "weights" / "segformer_coralscapes_degradinv"
 SPECIES_CKPT = ROOT / "weights" / "species_ip" / "best.pt"
