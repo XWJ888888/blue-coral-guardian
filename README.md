@@ -6,7 +6,7 @@
 
 ![网页版首页](docs/screenshots/01-web-home.png)
 
-## 核心指标（v17 生产口径，均与 `data/agent/metrics.json` 一致）
+## 核心指标
 
 | 模块 | 核心指标 | 口径 |
 |---|---|---|
