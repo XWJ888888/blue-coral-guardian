@@ -282,6 +282,16 @@ def build_router(deps: dict | None = None, runtime: "AgentRuntime | None" = None
                 pass
             answer = CH.no_image_answer(intent["intent"], question, hits,
                                         context=payload.get("context"))
+        # 可选 LLM 增强：DeepSeek/OpenAI 兼容端点润色本地答案；
+        # 未配置或不可用时原样返回，问答始终可用。
+        try:
+            from . import llm_bridge as _LLM
+            if _LLM.available():
+                answer = await run_in_threadpool(
+                    _LLM.enhance, question, answer,
+                    str(payload.get("context") or ""))
+        except Exception:
+            pass
         CH.remember(sess, "assistant", answer)
         return _json_safe({"sessionId": sess, "answer": answer,
                            "intent": intent, "imagesAnalyzed": len(results),
